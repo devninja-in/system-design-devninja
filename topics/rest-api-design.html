@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>REST API Design | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="REST is a set of conventions for building HTTP APIs that are predictable, cacheable, and easy to evolve. Done well, a REST API feels like a well-organized filing cabinet. Done badly, it is a maze.">
+<meta property="og:title" content="REST API Design | System Design by DevNinja">
+<meta property="og:description" content="REST is a set of conventions for building HTTP APIs that are predictable, cacheable, and easy to evolve. Done well, a REST API feels like a well-organized filing cabinet. Done badly, it is a maze.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="active" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-networking">Networking and Communication</a><span class="sep">/</span><span>REST API Design</span></div>
+    <h1>REST API Design</h1>
+    <div class="article-meta">Chapter 02 · Networking and Communication</div>
+    <p class="lede">REST is a set of conventions for building HTTP APIs that are predictable, cacheable, and easy to evolve. Done well, a REST API feels like a well-organized filing cabinet. Done badly, it is a maze.</p>
+    
+<h2 id="what-rest-actually-is-and-is-not">What REST actually is (and is not)</h2>
+<p>REST stands for Representational State Transfer. Roy Fielding coined it in 2000. It is not a protocol, it is a set of architectural constraints that, when followed, give you APIs that are easy to consume, cache, and evolve. Most APIs that call themselves REST follow some of the rules. The fully strict version (HATEOAS, hypermedia) is rare in practice. What everyone means by REST today is "JSON over HTTP, organized around resources, using HTTP methods sensibly".</p>
+
+<h2 id="the-core-ideas">The core ideas</h2>
+<ol>
+<li><strong>Resources.</strong> Everything is a resource: a user, an order, a comment. Each has a URL.</li>
+<li><strong>Standard methods.</strong> Use GET to read, POST to create, PUT/PATCH to update, DELETE to delete. Do not invent verbs in the URL.</li>
+<li><strong>Stateless.</strong> Each request carries everything needed. Servers do not remember sessions between calls; they look them up from a token.</li>
+<li><strong>JSON representations.</strong> Resources are returned as JSON (mostly).</li>
+<li><strong>Cacheable.</strong> Responses signal whether and how long they can be cached.</li>
+</ol>
+
+<h2 id="designing-the-url-structure">Designing the URL structure</h2>
+<p>URLs name resources, not actions. Use nouns, plural, in lower case, with hyphens.</p>
+<p><strong>Good:</strong></p>
+<pre><code>GET    /users           list users
+GET    /users/42        get user 42
+POST   /users           create user
+PATCH  /users/42        update user 42
+DELETE /users/42        delete user 42
+
+GET    /users/42/orders         list orders for user 42
+GET    /orders/9911/items       items in order 9911</code></pre>
+<p><strong>Avoid:</strong></p>
+<pre><code>POST /getUser
+GET  /createOrder?userId=42
+POST /users/42/delete</code></pre>
+<p>Verbs in URLs make APIs feel like RPC and are harder to evolve. Stick to nouns and let the HTTP method express the action.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">RESOURCE-ORIENTED URLS</text>
+
+  <rect x="40" y="60" width="620" height="40" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="60" y="86" fill="#7c5cff" font-family="JetBrains Mono,monospace" font-size="13">GET    /products/123/reviews</text>
+  <text x="380" y="86" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">→ list of reviews for product 123</text>
+
+  <rect x="40" y="110" width="620" height="40" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="60" y="136" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="13">POST   /products/123/reviews</text>
+  <text x="380" y="136" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">→ create a new review</text>
+
+  <rect x="40" y="160" width="620" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="60" y="186" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="13">PATCH  /reviews/9911</text>
+  <text x="380" y="186" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">→ partially update review 9911</text>
+</svg>
+<div class="caption">Same noun (review), different methods. The URL identifies the resource, the method describes the action.</div>
+</div>
+
+<h2 id="versioning">Versioning</h2>
+<p>APIs change. Clients out in the wild do not. You need a way to evolve without breaking them. Three common approaches:</p>
+<ul>
+<li><strong>URL versioning:</strong> <code>/v1/users</code>, <code>/v2/users</code>. Simplest. Easy to route.</li>
+<li><strong>Header versioning:</strong> <code>Accept: application/vnd.myapi.v2+json</code>. Cleaner URLs but harder to test in a browser.</li>
+<li><strong>Date-based:</strong> <code>X-API-Version: 2024-06-01</code> (Stripe style). Powerful but more work to maintain.</li>
+</ul>
+<p>Pick one and stick to it. URL versioning is fine for most teams.</p>
+
+<h2 id="pagination">Pagination</h2>
+<p>Never return unbounded lists. They will grow until they break. Three pagination styles:</p>
+<ul>
+<li><strong>Offset/limit:</strong> <code>?offset=100&limit=20</code>. Simple, but bad on large datasets and unstable when items shift.</li>
+<li><strong>Cursor-based:</strong> <code>?cursor=eyJpZCI6Mzh9</code>. Stable, scales well. The standard for high-traffic APIs.</li>
+<li><strong>Keyset:</strong> <code>?after_id=42&limit=20</code>. Like cursor, simpler shape, requires a stable sort.</li>
+</ul>
+
+<h2 id="filtering-sorting-and-sparse-fields">Filtering, sorting, and sparse fields</h2>
+<p>Common conventions:</p>
+<ul>
+<li><code>?status=active</code> filter</li>
+<li><code>?sort=-created_at</code> sort by created_at descending</li>
+<li><code>?fields=id,name,email</code> only return certain fields</li>
+<li><code>?include=author,comments</code> sideload related resources</li>
+</ul>
+<p>These are not REST commandments, just common patterns. Whatever you choose, document it and stay consistent across endpoints.</p>
+
+<h2 id="error-responses-that-help">Error responses that help</h2>
+<p>A 400 with no body is hostile. Always return a structured error.</p>
+<pre><code>{
+  "error": {
+    "code": "validation_failed",
+    "message": "Email is invalid",
+    "field": "email",
+    "trace_id": "abc-123"
+  }
+}</code></pre>
+<p>Include a code (machine-readable), a message (human-readable), and a trace ID so support can find the request in logs.</p>
+
+<div class="callout tip">
+<strong>The smell test for an API</strong>
+Read the URL alone, no docs. Can a stranger guess what it does? "DELETE /accounts/42/sessions/current" is obvious. "POST /api/handle" is not. Good APIs feel like they were designed to be read.
+</div>
+
+<h2 id="hateoas-briefly">HATEOAS, briefly</h2>
+<p>The strict REST original includes HATEOAS: each response embeds links to related resources, so the client navigates by following links rather than building URLs. Almost no production API does this fully. The exceptions (GitHub, PayPal partly) usually have very long-lived clients. For most teams, plain JSON with documented URLs is enough. Do not let HATEOAS guilt push you into over-engineering.</p>
+
+<p>REST is mostly about discipline. Pick conventions, document them, apply them everywhere. The first ten endpoints set the precedent for the next thousand. Get them right.</p>
+
+    <div class="prev-next">
+      <a href="http-https.html"><div class="label">← Previous</div><div class="title">HTTP and HTTPS</div></a>
+      <a class="right" href="grpc-graphql.html"><div class="label">Next →</div><div class="title">gRPC and GraphQL</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#what-rest-actually-is-and-is-not">What REST actually is (and is not)</a></li><li class="toc-h2"><a href="#the-core-ideas">The core ideas</a></li><li class="toc-h2"><a href="#designing-the-url-structure">Designing the URL structure</a></li><li class="toc-h2"><a href="#versioning">Versioning</a></li><li class="toc-h2"><a href="#pagination">Pagination</a></li><li class="toc-h2"><a href="#filtering-sorting-and-sparse-fields">Filtering, sorting, and sparse fields</a></li><li class="toc-h2"><a href="#error-responses-that-help">Error responses that help</a></li><li class="toc-h2"><a href="#hateoas-briefly">HATEOAS, briefly</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

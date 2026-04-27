@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is System Design? | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="System design is the craft of choosing the right pieces and gluing them together so a software product survives traffic, failure, and time. It is less about writing code and more about making decisions you can defend two years later.">
+<meta property="og:title" content="What is System Design? | System Design by DevNinja">
+<meta property="og:description" content="System design is the craft of choosing the right pieces and gluing them together so a software product survives traffic, failure, and time. It is less about writing code and more about making decisions you can defend two years later.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="active" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-foundations">Foundations</a><span class="sep">/</span><span>What is System Design?</span></div>
+    <h1>What is System Design?</h1>
+    <div class="article-meta">Chapter 01 · Foundations</div>
+    <p class="lede">System design is the craft of choosing the right pieces and gluing them together so a software product survives traffic, failure, and time. It is less about writing code and more about making decisions you can defend two years later.</p>
+    
+<h2 id="so-what-is-system-design-really">So what is system design, really?</h2>
+<p>Picture this. You wrote a clean little app over the weekend. Maybe a URL shortener. It works on your laptop. You deploy it. Ten people use it. Smooth. Now your friend tweets about it and overnight it has fifty thousand users. Your single server starts melting. The database is on fire. Half the requests time out. Your laptop finally crashes when you try to ssh in.</p>
+<p>Welcome to system design. The discipline starts the moment "it works on my machine" stops being enough.</p>
+<p>System design is the practice of structuring software so it can handle real-world load, failure, and change. We are not talking about which framework to use or how to indent your braces. We are talking about questions like: where does the data live? What happens when one server dies? How do we add a feature without breaking the existing ones? How do we keep the lights on at 3 AM when something inevitably goes wrong?</p>
+
+<h2 id="why-bother-learning-it">Why bother learning it?</h2>
+<p>Three honest reasons.</p>
+<p><strong>One, your career.</strong> Mid and senior engineering interviews almost always include a system design round. Not because the interviewer cares about your knowledge of Kafka, but because they want to know if you can reason about trade-offs out loud. You will not get the senior title without this skill.</p>
+<p><strong>Two, the bugs you do not want.</strong> The worst production bugs are not syntax errors. They are subtle race conditions, cascading failures, data inconsistencies between services. These all come from architectural choices made (or not made) months earlier. Good system design prevents entire categories of bugs from ever existing.</p>
+<p><strong>Three, talking to other engineers.</strong> Once you understand the vocabulary (consistent hashing, idempotency, eventual consistency, circuit breakers), you can read any architecture diagram and contribute to any technical discussion. Without it, you nod along while pretending to follow.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="700" height="320" fill="transparent"/>
+
+  <!-- Client side -->
+  <text x="60" y="30" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">USERS</text>
+  <circle cx="80" cy="80" r="22" fill="none" stroke="#7c5cff" stroke-width="2"/>
+  <circle cx="80" cy="140" r="22" fill="none" stroke="#7c5cff" stroke-width="2"/>
+  <circle cx="80" cy="200" r="22" fill="none" stroke="#7c5cff" stroke-width="2"/>
+  <text x="80" y="245" fill="#6b7280" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">millions</text>
+
+  <!-- Edge -->
+  <text x="200" y="30" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">EDGE</text>
+  <rect x="170" y="60" width="100" height="48" rx="8" fill="#161a23" stroke="#2a3142"/>
+  <text x="220" y="88" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13" text-anchor="middle">CDN</text>
+  <rect x="170" y="130" width="100" height="48" rx="8" fill="#161a23" stroke="#2a3142"/>
+  <text x="220" y="158" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13" text-anchor="middle">Load Balancer</text>
+
+  <!-- App layer -->
+  <text x="360" y="30" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">APP TIER</text>
+  <rect x="330" y="60" width="100" height="38" rx="6" fill="#11141b" stroke="url(#g1)" stroke-width="1.5"/>
+  <text x="380" y="83" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="12" text-anchor="middle">API server</text>
+  <rect x="330" y="110" width="100" height="38" rx="6" fill="#11141b" stroke="url(#g1)" stroke-width="1.5"/>
+  <text x="380" y="133" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="12" text-anchor="middle">API server</text>
+  <rect x="330" y="160" width="100" height="38" rx="6" fill="#11141b" stroke="url(#g1)" stroke-width="1.5"/>
+  <text x="380" y="183" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="12" text-anchor="middle">API server</text>
+
+  <!-- Cache and queue -->
+  <text x="510" y="30" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">CACHE / ASYNC</text>
+  <rect x="490" y="60" width="100" height="38" rx="6" fill="#161a23" stroke="#34d399"/>
+  <text x="540" y="83" fill="#34d399" font-family="Inter,sans-serif" font-size="12" text-anchor="middle">Cache</text>
+  <rect x="490" y="110" width="100" height="38" rx="6" fill="#161a23" stroke="#fbbf24"/>
+  <text x="540" y="133" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12" text-anchor="middle">Queue</text>
+
+  <!-- Storage -->
+  <text x="510" y="200" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">STORAGE</text>
+  <ellipse cx="540" cy="240" rx="50" ry="14" fill="none" stroke="#7c5cff" stroke-width="1.5"/>
+  <line x1="490" y1="240" x2="490" y2="270" stroke="#7c5cff" stroke-width="1.5"/>
+  <line x1="590" y1="240" x2="590" y2="270" stroke="#7c5cff" stroke-width="1.5"/>
+  <ellipse cx="540" cy="270" rx="50" ry="14" fill="none" stroke="#7c5cff" stroke-width="1.5"/>
+  <text x="540" y="293" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">Database</text>
+
+  <!-- arrows -->
+  <line x1="105" y1="80" x2="165" y2="80" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="105" y1="140" x2="165" y2="140" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="105" y1="200" x2="165" y2="155" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="270" y1="155" x2="328" y2="130" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="430" y1="80" x2="488" y2="80" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="430" y1="130" x2="488" y2="130" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="430" y1="180" x2="490" y2="240" stroke="#6b7280" stroke-width="1.5"/>
+</svg>
+<div class="caption">A typical web system: users hit an edge layer that fans out to a horizontal app tier, which talks to caches, queues, and a database.</div>
+</div>
+
+<h2 id="the-five-concerns-every-system-has">The five concerns every system has</h2>
+<p>Every system, no matter how simple or complex, must answer five questions. If you can answer these confidently for your design, you have done good work.</p>
+
+<h3 id="1-scalability">1. Scalability</h3>
+<p>Can the system handle ten times the traffic? A hundred times? You do this by adding more machines (horizontal) or bigger machines (vertical). Real systems do both, but lean heavily on horizontal because there is no biggest machine. We will spend a whole chapter on this.</p>
+
+<h3 id="2-availability">2. Availability</h3>
+<p>If a server, a region, or a database goes down, does the user notice? Availability is measured in nines. Three nines (99.9%) is about 9 hours of downtime a year. Five nines (99.999%) is about 5 minutes. Each extra nine costs roughly ten times more to engineer.</p>
+
+<h3 id="3-consistency">3. Consistency</h3>
+<p>If I update my profile photo, does my friend see the new one immediately? Or could they see the old one for ten seconds? In a single-machine app, consistency is free. The moment you have two replicas of any data, consistency becomes a deliberate choice with trade-offs.</p>
+
+<h3 id="4-latency">4. Latency</h3>
+<p>How long between a user pressing a button and seeing a response? Anything over 100ms feels sluggish to a human. Anything over 1 second feels broken. Latency is dictated by speed of light (you can not go faster than 30ms across the planet), distance, and how many hops your request makes inside your system.</p>
+
+<h3 id="5-cost">5. Cost</h3>
+<p>The least sexy concern, the one most often forgotten. Every architectural choice has a bill. A microservice that handles 100 requests a second on its own dedicated cluster is technically beautiful and financially absurd.</p>
+
+<div class="callout tip">
+<strong>The senior architect mindset</strong>
+You will rarely optimize all five at once. They trade off against each other. CAP theorem (which we cover later) says you literally cannot have perfect consistency and perfect availability in a partition. The job is to know which two or three matter most for the product you are building, and consciously sacrifice the others.
+</div>
+
+<h2 id="how-a-system-design-conversation-actually-goes">How a system design conversation actually goes</h2>
+<p>If you watch a senior engineer work through a design problem (and you should, often), you will see a repeating loop:</p>
+<ol>
+<li><strong>Clarify the requirements.</strong> What does the system actually need to do? What does it not need to do? What is the scale we are designing for?</li>
+<li><strong>Estimate the load.</strong> Numbers. Reads per second, writes per second, total storage in 5 years. Without numbers, every design is reasonable.</li>
+<li><strong>Sketch the high-level pieces.</strong> Boxes and arrows. Client, API, database, cache, queue. Ugly is fine.</li>
+<li><strong>Walk through one user flow end to end.</strong> Pick the most common operation. Show how it goes through every box.</li>
+<li><strong>Identify the bottlenecks.</strong> Where will it break first? The database? A single service? A network hop?</li>
+<li><strong>Apply patterns to fix the bottlenecks.</strong> Cache, shard, replicate, queue, batch. Each pattern has a cost.</li>
+<li><strong>Discuss what you would not do.</strong> The things you considered and rejected, with reasoning.</li>
+</ol>
+<p>Notice what is not on this list. Picking a programming language. Choosing AWS over GCP. Drawing a perfect UML diagram. Those are details. They come later, if at all.</p>
+
+<h2 id="how-to-use-this-guide">How to use this guide</h2>
+<p>The chapters are ordered. Each one builds on the previous. If you are starting from scratch, read in order. If you have a specific topic you need, jump straight to it; we cross-reference everything.</p>
+<p>Each topic ends with a real-world example, the trade-offs, and what you should walk away knowing. The case studies chapter is where everything comes together. By the time you have worked through the WhatsApp design, you will have used almost every concept in the book.</p>
+<p>One more thing. System design is not memorization. Two architects given the same problem will draw different diagrams and both can be right. What matters is whether you can defend your choices when someone pushes back. That is what we are training here. Let's go.</p>
+
+    <div class="prev-next">
+      <div></div>
+      <a class="right" href="functional-non-functional-requirements.html"><div class="label">Next →</div><div class="title">Functional vs Non-Functional Requirements</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#so-what-is-system-design-really">So what is system design, really?</a></li><li class="toc-h2"><a href="#why-bother-learning-it">Why bother learning it?</a></li><li class="toc-h2"><a href="#the-five-concerns-every-system-has">The five concerns every system has</a></li><li class="toc-h3"><a href="#1-scalability">1. Scalability</a></li><li class="toc-h3"><a href="#2-availability">2. Availability</a></li><li class="toc-h3"><a href="#3-consistency">3. Consistency</a></li><li class="toc-h3"><a href="#4-latency">4. Latency</a></li><li class="toc-h3"><a href="#5-cost">5. Cost</a></li><li class="toc-h2"><a href="#how-a-system-design-conversation-actually-goes">How a system design conversation actually goes</a></li><li class="toc-h2"><a href="#how-to-use-this-guide">How to use this guide</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

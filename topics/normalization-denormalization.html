@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Normalization and Denormalization | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Normalization is about putting each fact in exactly one place. Denormalization is about putting it in many places to make reads fast. Pick by the read/write ratio you actually have, not by what the textbook says.">
+<meta property="og:title" content="Normalization and Denormalization | System Design by DevNinja">
+<meta property="og:description" content="Normalization is about putting each fact in exactly one place. Denormalization is about putting it in many places to make reads fast. Pick by the read/write ratio you actually have, not by what the textbook says.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="active" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-databases">Databases</a><span class="sep">/</span><span>Normalization and Denormalization</span></div>
+    <h1>Normalization and Denormalization</h1>
+    <div class="article-meta">Chapter 03 · Databases</div>
+    <p class="lede">Normalization is about putting each fact in exactly one place. Denormalization is about putting it in many places to make reads fast. Pick by the read/write ratio you actually have, not by what the textbook says.</p>
+    
+<h2 id="two-opposite-philosophies">Two opposite philosophies</h2>
+<p>Normalization is the discipline of removing duplication from your schema. Each fact (user's email, a product's price) lives in exactly one place. If that fact changes, you update one row. The trade-off: you need joins to assemble useful data.</p>
+<p>Denormalization is the opposite. You store duplicate or computed data on purpose, because joins are too expensive. The trade-off: writes get harder. When the underlying fact changes, you have to update many rows.</p>
+<p>Most production schemas live somewhere on the spectrum. Pure normalization is too slow. Pure denormalization is too error-prone. The art is knowing where to be.</p>
+
+<h2 id="normalization-in-five-minutes">Normalization, in five minutes</h2>
+<p>Codd's normal forms (1NF, 2NF, 3NF, BCNF) are the formal rules. The simplified version:</p>
+<ul>
+<li><strong>1NF:</strong> no repeating columns. Atomic values per cell. No comma-separated lists in one column.</li>
+<li><strong>2NF:</strong> every non-key column depends on the whole primary key, not part of it.</li>
+<li><strong>3NF:</strong> no transitive dependencies. Non-key columns depend only on the key, not on other non-key columns.</li>
+</ul>
+<p>For 95% of OLTP applications, getting to 3NF is enough. Don't memorize the rules; learn the smell. If you ever find yourself wanting to update the same fact in multiple rows, your schema is under-normalized.</p>
+
+<h2 id="an-example-progression">An example progression</h2>
+<p>Imagine you have orders and want to store the customer's name on each order.</p>
+
+<h3 id="bad-denormalized-for-no-reason">Bad (denormalized for no reason)</h3>
+<pre><code>orders(id, customer_name, customer_email, customer_address, items, total)</code></pre>
+<p>If a customer changes their email, you update every order they ever placed. Worse, the customer table doesn't even exist. There's no source of truth.</p>
+
+<h3 id="normalized">Normalized</h3>
+<pre><code>customers(id, name, email, address)
+orders(id, customer_id, total)
+order_items(id, order_id, product_id, qty, price)</code></pre>
+<p>Customer's email lives in one place. Joins assemble the order view.</p>
+
+<h3 id="smartly-denormalized">Smartly denormalized</h3>
+<pre><code>customers(id, name, email, address)
+orders(id, customer_id, customer_name_at_time_of_order, total, ...)
+order_items(...)</code></pre>
+<p>Why duplicate the name on the order? Because the order is a historical record. If the customer changes their name later, you still want to know what name was on the receipt. The duplication is intentional and immutable.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="180" y="30" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="14" font-weight="700">NORMALIZED</text>
+
+  <rect x="60" y="50" width="240" height="50" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="70" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">customers</text>
+  <text x="180" y="88" text-anchor="middle" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">id, name, email</text>
+
+  <rect x="60" y="115" width="240" height="50" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="135" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">orders</text>
+  <text x="180" y="153" text-anchor="middle" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">id, customer_id, total</text>
+
+  <rect x="60" y="180" width="240" height="50" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="200" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">order_items</text>
+  <text x="180" y="218" text-anchor="middle" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">id, order_id, product_id, qty</text>
+
+  <text x="180" y="255" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">3-table join to render an order</text>
+
+  <text x="520" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">DENORMALIZED VIEW</text>
+
+  <rect x="400" y="50" width="240" height="180" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="520" y="75" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">orders_view</text>
+  <text x="420" y="100" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">id</text>
+  <text x="420" y="118" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">customer_id</text>
+  <text x="420" y="136" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">customer_name</text>
+  <text x="420" y="154" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">customer_email</text>
+  <text x="420" y="172" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">total</text>
+  <text x="420" y="190" fill="#9aa3b2" font-family="JetBrains Mono,monospace" font-size="11">items_json</text>
+  <text x="520" y="220" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">single read, no joins</text>
+</svg>
+<div class="caption">Same data, two shapes. Normalized for write integrity, denormalized for read speed.</div>
+</div>
+
+<h2 id="when-to-denormalize">When to denormalize</h2>
+<p>Denormalize when:</p>
+<ul>
+<li><strong>Reads vastly outnumber writes.</strong> A 1000:1 read:write ratio justifies precomputing materialized views.</li>
+<li><strong>Joins are too expensive.</strong> Cross-shard joins, joins over huge tables, queries that hit the database 1000 times for one user view.</li>
+<li><strong>You need historical accuracy.</strong> Order receipts, invoices, audit logs. Even after the source data changes, the historical record stays the same.</li>
+<li><strong>You are using a NoSQL database.</strong> Document stores expect denormalized data; embed related data in the document.</li>
+</ul>
+
+<h2 id="materialized-views-the-disciplined-denormalization">Materialized views: the disciplined denormalization</h2>
+<p>A materialized view is a denormalized table the database maintains for you. You declare the query; the DB stores the result and updates it on schedule (or on demand). Postgres, Oracle, and BigQuery all support them. You get the read speed of denormalization without writing the sync code.</p>
+
+<div class="callout warn">
+<strong>The denormalization trap</strong>
+Every duplicated field needs to be kept in sync. If you forget one place, you get inconsistencies that show up six months later as "why does the user dashboard show a different name than the profile page?". Invest in tests and migration scripts whenever you denormalize.
+</div>
+
+<h2 id="nosql-changes-the-math">NoSQL changes the math</h2>
+<p>Document databases like MongoDB nudge you toward denormalization. Embedding the customer's name inside each order document is the natural shape. Joins are weak (or nonexistent). The trade-off is the same as before; you just pay it earlier and more often. Choose what to embed by reading patterns, not gut feel.</p>
+
+<h2 id="the-senior-heuristic">The senior heuristic</h2>
+<p>Start normalized. Measure. When a specific query is too slow, denormalize for that query. Track the duplications you introduce so future engineers know where to update. Resist the temptation to denormalize speculatively for performance you have not measured.</p>
+
+<p>Database design is a long game. Schemas are sticky. Spend the time to get the basic shape right, allow for evolution, and remember: clean schemas keep dev teams happy and production stable for years.</p>
+
+    <div class="prev-next">
+      <a href="consistent-hashing.html"><div class="label">← Previous</div><div class="title">Consistent Hashing</div></a>
+      <a class="right" href="horizontal-vertical-scaling.html"><div class="label">Next →</div><div class="title">Horizontal vs Vertical Scaling</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#two-opposite-philosophies">Two opposite philosophies</a></li><li class="toc-h2"><a href="#normalization-in-five-minutes">Normalization, in five minutes</a></li><li class="toc-h2"><a href="#an-example-progression">An example progression</a></li><li class="toc-h3"><a href="#bad-denormalized-for-no-reason">Bad (denormalized for no reason)</a></li><li class="toc-h3"><a href="#normalized">Normalized</a></li><li class="toc-h3"><a href="#smartly-denormalized">Smartly denormalized</a></li><li class="toc-h2"><a href="#when-to-denormalize">When to denormalize</a></li><li class="toc-h2"><a href="#materialized-views-the-disciplined-denormalization">Materialized views: the disciplined denormalization</a></li><li class="toc-h2"><a href="#nosql-changes-the-math">NoSQL changes the math</a></li><li class="toc-h2"><a href="#the-senior-heuristic">The senior heuristic</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

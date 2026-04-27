@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reverse Proxy and Forward Proxy | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A reverse proxy is the front door of your service. It hides what's behind it, terminates SSL, caches responses, and routes traffic. Often the most under-appreciated component in a system.">
+<meta property="og:title" content="Reverse Proxy and Forward Proxy | System Design by DevNinja">
+<meta property="og:description" content="A reverse proxy is the front door of your service. It hides what's behind it, terminates SSL, caches responses, and routes traffic. Often the most under-appreciated component in a system.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="active" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-scaling">Scaling Systems</a><span class="sep">/</span><span>Reverse Proxy and Forward Proxy</span></div>
+    <h1>Reverse Proxy and Forward Proxy</h1>
+    <div class="article-meta">Chapter 04 · Scaling Systems</div>
+    <p class="lede">A reverse proxy is the front door of your service. It hides what's behind it, terminates SSL, caches responses, and routes traffic. Often the most under-appreciated component in a system.</p>
+    
+<h2 id="reverse-vs-forward-proxy">Reverse vs forward proxy</h2>
+<p>The word "proxy" gets thrown around. There are two distinct kinds and they sit on opposite sides of the network.</p>
+<p>A <strong>forward proxy</strong> sits between a client and the internet. The client knows about it. Used to filter outbound traffic, hide client IPs, or work around restrictions. Corporate firewalls, school networks, VPNs.</p>
+<p>A <strong>reverse proxy</strong> sits between the internet and your servers. The client does not know about it. The client thinks it is talking to your application. The proxy forwards the request to the real server behind it.</p>
+<p>System design discussions are almost always about reverse proxies. The forward kind is a network admin's concern.</p>
+
+<h2 id="what-a-reverse-proxy-does-for-you">What a reverse proxy does for you</h2>
+<ol>
+<li><strong>Hides backend topology.</strong> Clients hit one address; you can have any number of servers behind it.</li>
+<li><strong>SSL termination.</strong> Same as load balancer. Decrypt once, talk plain to backends.</li>
+<li><strong>Caching.</strong> Cache popular responses at the proxy. Backend servers see less load.</li>
+<li><strong>Compression.</strong> Gzip responses on the way out so clients download less.</li>
+<li><strong>Rate limiting and abuse protection.</strong> First line of defense.</li>
+<li><strong>Path-based routing.</strong> Send <code>/api</code> to the API tier, <code>/static</code> to the asset server, <code>/admin</code> to a separate cluster.</li>
+<li><strong>Header injection.</strong> Add tracing headers, hide internal headers from clients.</li>
+</ol>
+
+<div class="diagram">
+<svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="80" cy="120" r="22" fill="none" stroke="#7c5cff" stroke-width="2"/>
+  <text x="80" y="160" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">internet</text>
+
+  <rect x="200" y="95" width="160" height="50" rx="8" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="280" y="115" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="13" font-weight="700">Reverse Proxy</text>
+  <text x="280" y="133" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">SSL · cache · routing</text>
+
+  <rect x="450" y="40" width="160" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="530" y="65" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="12">api.internal:3000</text>
+
+  <rect x="450" y="100" width="160" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="530" y="125" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="12">static.internal:8080</text>
+
+  <rect x="450" y="160" width="160" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="530" y="185" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="12">admin.internal:9000</text>
+
+  <line x1="102" y1="120" x2="200" y2="120" stroke="#6b7280"/>
+  <line x1="360" y1="115" x2="450" y2="60" stroke="#22d3ee" marker-end="url(#rpA)"/>
+  <line x1="360" y1="120" x2="450" y2="120" stroke="#22d3ee" marker-end="url(#rpA)"/>
+  <line x1="360" y1="125" x2="450" y2="180" stroke="#22d3ee" marker-end="url(#rpA)"/>
+
+  <text x="280" y="200" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">/api/* → api server</text>
+  <text x="280" y="215" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">/static/* → static</text>
+
+  <defs><marker id="rpA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+</svg>
+<div class="caption">A reverse proxy fronts multiple internal services. The client sees one host.</div>
+</div>
+
+<h2 id="reverse-proxy-vs-load-balancer-vs-api-gateway">Reverse proxy vs load balancer vs API gateway</h2>
+<p>People use these terms interchangeably. They overlap but are not the same.</p>
+<ul>
+<li><strong>Reverse proxy:</strong> the general concept. Sits in front of servers, forwards requests.</li>
+<li><strong>Load balancer:</strong> a reverse proxy specialized in distributing load across many copies of the same service.</li>
+<li><strong>API gateway:</strong> a reverse proxy specialized for API traffic. Adds auth, rate limits, schema validation, request transformation. We cover this in the microservices chapter.</li>
+</ul>
+<p>NGINX, Envoy, HAProxy can all play any of these roles depending on configuration.</p>
+
+<h2 id="common-tools">Common tools</h2>
+<p><strong>NGINX.</strong> The workhorse. Fast, well-documented, runs anywhere. Default for static + reverse proxy.</p>
+<p><strong>HAProxy.</strong> Excellent for high-performance L4/L7 load balancing.</p>
+<p><strong>Envoy.</strong> Modern, used in service meshes. Strong observability, gRPC support, dynamic config.</p>
+<p><strong>Traefik.</strong> Auto-discovery for containers. Popular in Kubernetes setups.</p>
+<p><strong>Caddy.</strong> Automatic HTTPS via Let's Encrypt. Simple config.</p>
+
+<div class="callout tip">
+<strong>Run a reverse proxy even for one server</strong>
+A reverse proxy in front of a single backend gives you SSL, gzip, header tweaks, request logging, and rate limits for almost no work. You will be glad you have it the first time you need to swap backends or add caching.
+</div>
+
+<h2 id="the-x-forwarded-for-header">The X-Forwarded-For header</h2>
+<p>Once you put a proxy in front, your backend sees the proxy's IP, not the client's. The proxy adds an <code>X-Forwarded-For</code> header containing the original client IP. Make sure your application reads it; otherwise all your audit logs say "request came from 127.0.0.1" forever. Bonus: validate this header lest someone spoof their IP.</p>
+
+    <div class="prev-next">
+      <a href="load-balancing.html"><div class="label">← Previous</div><div class="title">Load Balancing</div></a>
+      <a class="right" href="cdn.html"><div class="label">Next →</div><div class="title">Content Delivery Networks (CDN)</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#reverse-vs-forward-proxy">Reverse vs forward proxy</a></li><li class="toc-h2"><a href="#what-a-reverse-proxy-does-for-you">What a reverse proxy does for you</a></li><li class="toc-h2"><a href="#reverse-proxy-vs-load-balancer-vs-api-gateway">Reverse proxy vs load balancer vs API gateway</a></li><li class="toc-h2"><a href="#common-tools">Common tools</a></li><li class="toc-h2"><a href="#the-x-forwarded-for-header">The X-Forwarded-For header</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Back-of-the-Envelope Estimation | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Back-of-the-envelope numbers turn vague requirements into concrete designs. You learn six rules of thumb, do quick math, and suddenly know whether you need one server or a thousand.">
+<meta property="og:title" content="Back-of-the-Envelope Estimation | System Design by DevNinja">
+<meta property="og:description" content="Back-of-the-envelope numbers turn vague requirements into concrete designs. You learn six rules of thumb, do quick math, and suddenly know whether you need one server or a thousand.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="active" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-foundations">Foundations</a><span class="sep">/</span><span>Back-of-the-Envelope Estimation</span></div>
+    <h1>Back-of-the-Envelope Estimation</h1>
+    <div class="article-meta">Chapter 01 · Foundations</div>
+    <p class="lede">Back-of-the-envelope numbers turn vague requirements into concrete designs. You learn six rules of thumb, do quick math, and suddenly know whether you need one server or a thousand.</p>
+    
+<h2 id="why-architects-do-napkin-math">Why architects do napkin math</h2>
+<p>"It depends" is the most useless phrase in system design. So is "a lot of users". The job of estimation is to convert vague phrases into numbers, because numbers force decisions. Once you can say "10K writes per second, growing 2x a year, 1KB per write", you can compute everything else: storage, bandwidth, server count, cache size. The estimation is rough on purpose. We are not trying to be precise, we are trying to be approximately right.</p>
+<p>If your estimate is off by 2x, you will probably still build the right thing. If it is off by 100x, you will build the wrong thing. The whole point is to make sure you are in the right order of magnitude.</p>
+
+<h2 id="the-numbers-every-engineer-should-know">The numbers every engineer should know</h2>
+<p>Memorize these. They show up in every estimation problem.</p>
+
+<h3 id="powers-of-2-storage">Powers of 2 (storage)</h3>
+<table>
+<tr><th>Suffix</th><th>Value</th><th>What it represents</th></tr>
+<tr><td>KB</td><td>10³ ≈ 2¹⁰</td><td>1,000 bytes (a paragraph of text)</td></tr>
+<tr><td>MB</td><td>10⁶ ≈ 2²⁰</td><td>1 million bytes (a small image)</td></tr>
+<tr><td>GB</td><td>10⁹ ≈ 2³⁰</td><td>1 billion bytes (a movie)</td></tr>
+<tr><td>TB</td><td>10¹²</td><td>1,000 GB</td></tr>
+<tr><td>PB</td><td>10¹⁵</td><td>1,000 TB</td></tr>
+</table>
+
+<h3 id="latency-numbers-jeff-dean-s-classic-list-simplified">Latency numbers (Jeff Dean's classic list, simplified)</h3>
+<table>
+<tr><th>Operation</th><th>Time</th></tr>
+<tr><td>L1 cache reference</td><td>0.5 ns</td></tr>
+<tr><td>L2 cache reference</td><td>7 ns</td></tr>
+<tr><td>Main memory reference</td><td>100 ns</td></tr>
+<tr><td>Read 1 MB from memory</td><td>250 µs</td></tr>
+<tr><td>SSD random read</td><td>150 µs</td></tr>
+<tr><td>Round trip in same datacenter</td><td>500 µs</td></tr>
+<tr><td>Read 1 MB from SSD</td><td>1 ms</td></tr>
+<tr><td>HDD seek</td><td>10 ms</td></tr>
+<tr><td>Round trip across continents</td><td>150 ms</td></tr>
+</table>
+<p>The headline insight: memory is 100x faster than SSD, SSD is 100x faster than disk seek, and a round trip across the world is 100x slower than a round trip in the datacenter. Caching exists because of these gaps.</p>
+
+<h3 id="time-math">Time math</h3>
+<p>Seconds in a day: 86,400. Round to <strong>100K</strong>. Seconds in a month: ~2.5 million. Seconds in a year: ~30 million. These three numbers will save you ten minutes of math in every estimation problem.</p>
+
+<h2 id="the-estimation-recipe">The estimation recipe</h2>
+<p>Given a system, follow these five steps in order.</p>
+<ol>
+<li><strong>Estimate users.</strong> Daily active users (DAU). Often given. If not, derive from monthly active users assuming DAU ≈ 30% of MAU.</li>
+<li><strong>Estimate per-user activity.</strong> How many reads and writes does a user make per day? Be specific by feature.</li>
+<li><strong>Convert to QPS.</strong> Total daily ops divided by 100K seconds. Multiply by 2-3 for peak.</li>
+<li><strong>Estimate storage.</strong> Per-write size × writes per day × retention period.</li>
+<li><strong>Estimate bandwidth.</strong> Per-read size × reads per second.</li>
+</ol>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="700" height="280" fill="transparent"/>
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">ESTIMATION FUNNEL</text>
+
+  <rect x="240" y="50" width="220" height="40" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="350" y="75" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">DAU (e.g. 100M)</text>
+
+  <rect x="220" y="105" width="260" height="40" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="350" y="130" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">× actions/user/day (e.g. 5 tweets)</text>
+
+  <rect x="200" y="160" width="300" height="40" rx="8" fill="#11141b" stroke="#22d3ee"/>
+  <text x="350" y="185" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">÷ 100K seconds = 5K writes/sec</text>
+
+  <rect x="180" y="215" width="340" height="40" rx="8" fill="#11141b" stroke="#34d399"/>
+  <text x="350" y="240" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">× peak factor 2-3 = 10-15K writes/sec peak</text>
+
+  <line x1="350" y1="90" x2="350" y2="105" stroke="#6b7280"/>
+  <line x1="350" y1="145" x2="350" y2="160" stroke="#6b7280"/>
+  <line x1="350" y1="200" x2="350" y2="215" stroke="#6b7280"/>
+</svg>
+<div class="caption">From DAU to peak QPS in four steps. Each step you make a clear assumption that anyone can challenge.</div>
+</div>
+
+<h2 id="worked-example-twitter-like-service">Worked example: Twitter-like service</h2>
+<p>Let's design for 200M DAU. The PM tells you the average user posts 2 tweets a day and reads 200 tweets a day. Ready?</p>
+
+<h3 id="writes-per-second">Writes per second</h3>
+<p>200M users × 2 tweets = 400M tweets/day. Divide by 100K seconds = <strong>4,000 writes/sec average</strong>. Peak is roughly 3x → <strong>12K writes/sec peak</strong>.</p>
+
+<h3 id="reads-per-second">Reads per second</h3>
+<p>200M users × 200 tweet reads = 40 billion reads/day. Divide by 100K = <strong>400K reads/sec average</strong>. Peak ~ <strong>1.2M reads/sec</strong>.</p>
+<p>Read to write ratio is 100:1. That tells you immediately you need to optimize hard for reads. Caching becomes mandatory, not optional.</p>
+
+<h3 id="storage">Storage</h3>
+<p>Each tweet ~ 300 bytes (text) + 100 bytes (metadata). Round to 500 bytes. With media references: ~1 KB. Daily writes: 400M × 1 KB = <strong>400 GB/day</strong>. Yearly: ~150 TB. With 3x replication: ~450 TB/year. Over 5 years: ~2 PB.</p>
+
+<h3 id="bandwidth">Bandwidth</h3>
+<p>Reads: 400K/sec × 1 KB = <strong>400 MB/sec read bandwidth</strong>. That's just text. Add images and the number can 10x or 100x.</p>
+
+<p>From those four lines of math, you now know:</p>
+<ul>
+<li>You need a horizontally scaled write tier (12K/sec is too much for one DB).</li>
+<li>You need aggressive read caching (1.2M reads/sec).</li>
+<li>You need sharded storage (PB-scale data).</li>
+<li>You need a CDN (high read bandwidth).</li>
+</ul>
+<p>Five minutes of math gave you the entire architectural skeleton.</p>
+
+<h2 id="common-mistakes">Common mistakes</h2>
+<p><strong>Forgetting peak.</strong> Daily averages lie. A social network at 8 PM in California is doing 5x its average. Always multiply by 2-3 for peak.</p>
+<p><strong>Ignoring read amplification.</strong> A single user fetching their feed might trigger 100 internal reads (one for each tweet, comment, like, profile picture). The user-facing read count can hide a 100x amplification.</p>
+<p><strong>Forgetting replication overhead.</strong> If you replicate data three times for durability, multiply storage and write bandwidth by 3.</p>
+<p><strong>Confusing bytes and bits.</strong> Network bandwidth is measured in bits per second; storage is in bytes. 1 Gbps ≠ 1 GBps. Off by 8.</p>
+
+<div class="callout tip">
+<strong>The "round to nice numbers" rule</strong>
+In your head, 86,400 is annoying. 100,000 is a friend. 365 is annoying. 400 is a friend. Round generously up. Your estimates will be slightly conservative, which is exactly what you want when capacity planning.
+</div>
+
+<h2 id="estimation-in-interviews">Estimation in interviews</h2>
+<p>If you skip estimation in a system design interview, the interviewer will assume you do not know how to do it. Even if it feels rushed, take three minutes after gathering requirements to do these calculations out loud. Show your work. Even if you get a number wrong, the interviewer can correct you and move on. Skipping it entirely is the actual red flag.</p>
+<p>You do not need a calculator. You do not need precision. You need order of magnitude and you need to show that you reach for numbers reflexively whenever someone says "make it scalable".</p>
+
+    <div class="prev-next">
+      <a href="functional-non-functional-requirements.html"><div class="label">← Previous</div><div class="title">Functional vs Non-Functional Requirements</div></a>
+      <a class="right" href="cap-theorem.html"><div class="label">Next →</div><div class="title">CAP Theorem</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-architects-do-napkin-math">Why architects do napkin math</a></li><li class="toc-h2"><a href="#the-numbers-every-engineer-should-know">The numbers every engineer should know</a></li><li class="toc-h3"><a href="#powers-of-2-storage">Powers of 2 (storage)</a></li><li class="toc-h3"><a href="#latency-numbers-jeff-dean-s-classic-list-simplified">Latency numbers (Jeff Dean's classic list, simplified)</a></li><li class="toc-h3"><a href="#time-math">Time math</a></li><li class="toc-h2"><a href="#the-estimation-recipe">The estimation recipe</a></li><li class="toc-h2"><a href="#worked-example-twitter-like-service">Worked example: Twitter-like service</a></li><li class="toc-h3"><a href="#writes-per-second">Writes per second</a></li><li class="toc-h3"><a href="#reads-per-second">Reads per second</a></li><li class="toc-h3"><a href="#storage">Storage</a></li><li class="toc-h3"><a href="#bandwidth">Bandwidth</a></li><li class="toc-h2"><a href="#common-mistakes">Common mistakes</a></li><li class="toc-h2"><a href="#estimation-in-interviews">Estimation in interviews</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

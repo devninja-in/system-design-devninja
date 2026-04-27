@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Idempotency | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An idempotent operation produces the same result no matter how many times you call it. In distributed systems where retries are inevitable, this property is the difference between a robust API and one that double charges every customer.">
+<meta property="og:title" content="Idempotency | System Design by DevNinja">
+<meta property="og:description" content="An idempotent operation produces the same result no matter how many times you call it. In distributed systems where retries are inevitable, this property is the difference between a robust API and one that double charges every customer.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="active" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-reliability">Reliability and Performance</a><span class="sep">/</span><span>Idempotency</span></div>
+    <h1>Idempotency</h1>
+    <div class="article-meta">Chapter 08 · Reliability and Performance</div>
+    <p class="lede">An idempotent operation produces the same result no matter how many times you call it. In distributed systems where retries are inevitable, this property is the difference between a robust API and one that double charges every customer.</p>
+    
+<h2 id="the-problem-in-one-sentence">The problem in one sentence</h2>
+<p>Networks lose packets. Clients time out and retry. Without idempotency, retries duplicate work. The customer gets charged twice. The email goes out twice. The order is shipped twice. Idempotency is how you make a retry safe.</p>
+
+<p>Formally, an operation is idempotent if calling it once and calling it ten times have the same effect. Setting a value is idempotent. Incrementing a counter is not. Deleting a record is idempotent (it is gone, deleting it again is a no-op). Creating a record is usually not, because two creates make two records.</p>
+
+<h2 id="how-http-methods-line-up">How HTTP methods line up</h2>
+<table>
+<thead><tr><th>Method</th><th>Idempotent?</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td>Yes</td><td>Reads do not change state.</td></tr>
+<tr><td>PUT</td><td>Yes</td><td>Replaces resource. Doing it twice gives the same final state.</td></tr>
+<tr><td>DELETE</td><td>Yes</td><td>Once it is gone, deleting again is a no-op.</td></tr>
+<tr><td>POST</td><td>No (by default)</td><td>Creates a new resource each time.</td></tr>
+<tr><td>PATCH</td><td>Depends</td><td>"Set field to X" yes. "Increment field" no.</td></tr>
+</tbody>
+</table>
+
+<h2 id="the-idempotency-key-pattern">The idempotency key pattern</h2>
+<p>For operations that are not naturally idempotent (POST, payments, order placement), the common pattern is the idempotency key. The client generates a unique ID, usually a UUID, and sends it in a header like <code>Idempotency-Key</code>. The server stores the result against that key. If the same key shows up again within some window (typically 24 hours), the server returns the stored result instead of repeating the operation.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="760" height="380" fill="transparent"/>
+  <text x="380" y="30" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Idempotency Key Flow</text>
+
+  <!-- Client -->
+  <rect x="40" y="80" width="120" height="60" rx="8" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="100" y="115" text-anchor="middle" fill="#e6e8ee" font-size="14" font-weight="600">Client</text>
+
+  <!-- Server -->
+  <rect x="320" y="80" width="120" height="60" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="380" y="115" text-anchor="middle" fill="#e6e8ee" font-size="14" font-weight="600">Server</text>
+
+  <!-- Store -->
+  <rect x="600" y="80" width="120" height="60" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="660" y="105" text-anchor="middle" fill="#e6e8ee" font-size="14" font-weight="600">Idempotency</text>
+  <text x="660" y="125" text-anchor="middle" fill="#e6e8ee" font-size="14" font-weight="600">Store (Redis)</text>
+
+  <!-- First request -->
+  <text x="100" y="180" fill="#22c55e" font-size="13" font-weight="600">1st request</text>
+  <path d="M 160 200 L 320 200" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="320,200 312,196 312,204" fill="#22c55e"/>
+  <text x="240" y="195" text-anchor="middle" fill="#9aa3b2" font-size="12">POST /charge, key=abc-123</text>
+
+  <path d="M 440 200 L 600 200" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="600,200 592,196 592,204" fill="#22c55e"/>
+  <text x="520" y="195" text-anchor="middle" fill="#9aa3b2" font-size="12">SET key=abc-123</text>
+
+  <!-- Side effect -->
+  <text x="380" y="230" text-anchor="middle" fill="#fbbf24" font-size="12">→ charge customer once</text>
+
+  <!-- Network failure -->
+  <text x="100" y="280" fill="#ef4444" font-size="13" font-weight="600">Retry (network blip)</text>
+  <path d="M 160 300 L 320 300" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4"/>
+  <polygon points="320,300 312,296 312,304" fill="#ef4444"/>
+  <text x="240" y="295" text-anchor="middle" fill="#9aa3b2" font-size="12">POST /charge, key=abc-123</text>
+
+  <path d="M 440 300 L 600 300" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="440,300 448,296 448,304" fill="#22d3ee"/>
+  <text x="520" y="295" text-anchor="middle" fill="#9aa3b2" font-size="12">key found → return cached</text>
+  <text x="380" y="335" text-anchor="middle" fill="#22c55e" font-size="12">✓ no double charge</text>
+</svg>
+</div>
+
+<h2 id="how-to-actually-implement-it">How to actually implement it</h2>
+<p>The naive version is: check if key exists, if yes return stored response, if no do the work and store the response. The race condition is obvious — two requests with the same key arrive at the same time, both check, both miss, both do the work. The fix is an atomic insert with a unique constraint on the key column. Whichever insert wins does the work, the other gets a duplicate-key error and waits, then reads the stored response.</p>
+
+<p>Stripe published their approach which is the de facto standard. They store the request fingerprint, the response, and the status. If a key is reused with a different request body, they reject it as a conflict. The window is 24 hours, which covers any reasonable retry scenario but lets keys eventually expire.</p>
+
+<h2 id="idempotency-at-the-database-layer">Idempotency at the database layer</h2>
+<p>Sometimes you can lean on the database. <code>INSERT ... ON CONFLICT DO NOTHING</code> in Postgres is idempotent. <code>PUT</code> in DynamoDB is idempotent. Using the natural primary key (like an order ID generated by the client) as the database key gives you idempotency for free.</p>
+
+<div class="callout">
+<strong>Rule of thumb:</strong> If a request can have side effects (charging money, sending notifications, decrementing inventory), it must be idempotent. Otherwise the first network blip is going to ruin somebody's day.
+</div>
+
+    <div class="prev-next">
+      <a href="rate-limiting.html"><div class="label">← Previous</div><div class="title">Rate Limiting</div></a>
+      <a class="right" href="retries-backoff.html"><div class="label">Next →</div><div class="title">Retries and Exponential Backoff</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-problem-in-one-sentence">The problem in one sentence</a></li><li class="toc-h2"><a href="#how-http-methods-line-up">How HTTP methods line up</a></li><li class="toc-h2"><a href="#the-idempotency-key-pattern">The idempotency key pattern</a></li><li class="toc-h2"><a href="#how-to-actually-implement-it">How to actually implement it</a></li><li class="toc-h2"><a href="#idempotency-at-the-database-layer">Idempotency at the database layer</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

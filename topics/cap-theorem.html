@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CAP Theorem | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CAP theorem says that in a distributed system you can pick at most two of consistency, availability, and partition tolerance. In real life partitions are unavoidable, so you are really choosing between consistency and availability.">
+<meta property="og:title" content="CAP Theorem | System Design by DevNinja">
+<meta property="og:description" content="CAP theorem says that in a distributed system you can pick at most two of consistency, availability, and partition tolerance. In real life partitions are unavoidable, so you are really choosing between consistency and availability.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="active" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-foundations">Foundations</a><span class="sep">/</span><span>CAP Theorem</span></div>
+    <h1>CAP Theorem</h1>
+    <div class="article-meta">Chapter 01 · Foundations</div>
+    <p class="lede">CAP theorem says that in a distributed system you can pick at most two of consistency, availability, and partition tolerance. In real life partitions are unavoidable, so you are really choosing between consistency and availability.</p>
+    
+<h2 id="the-most-quoted-most-misunderstood-theorem-in-distributed-systems">The most quoted, most misunderstood theorem in distributed systems</h2>
+<p>You have probably heard "CAP theorem" thrown around in design discussions. Half the time the speaker is using it correctly. The other half they are wielding it like a magic spell to dismiss an idea. Let's actually understand it.</p>
+<p>CAP stands for Consistency, Availability, and Partition tolerance. The theorem says you can pick at most two. The classic mistake is to think you get to choose freely. You do not. Network partitions happen whether you like them or not, so partition tolerance is forced on you. The real choice is between consistency and availability when a partition occurs.</p>
+
+<h2 id="what-each-letter-means-precisely">What each letter means (precisely)</h2>
+<p><strong>Consistency (the C).</strong> Every read returns the most recent write, or an error. All nodes see the same data at the same time. This is "linearizability", a strict definition. It is not the same as the C in ACID, which is a different (database-level) concept. Confusing.</p>
+<p><strong>Availability (the A).</strong> Every request gets a non-error response. The system is responsive. It does not guarantee the response has the latest data, only that there is a response.</p>
+<p><strong>Partition tolerance (the P).</strong> The system continues to operate despite network failures between nodes. Some messages are dropped or delayed.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="700" height="320" fill="transparent"/>
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">CAP THEOREM IN PRACTICE</text>
+
+  <!-- Two nodes -->
+  <circle cx="200" cy="160" r="55" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+  <text x="200" y="155" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="14" font-weight="700">Node A</text>
+  <text x="200" y="178" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="13">x = 5</text>
+
+  <circle cx="500" cy="160" r="55" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+  <text x="500" y="155" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="14" font-weight="700">Node B</text>
+  <text x="500" y="178" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono,monospace" font-size="13">x = 3</text>
+
+  <!-- Partition -->
+  <line x1="350" y1="60" x2="350" y2="260" stroke="#f87171" stroke-width="3" stroke-dasharray="6 6"/>
+  <text x="350" y="50" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="12" font-weight="700">⚡ NETWORK PARTITION</text>
+
+  <!-- Choices -->
+  <text x="100" y="240" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Client reads from A</text>
+  <text x="100" y="258" fill="#34d399" font-family="Inter,sans-serif" font-size="12">CHOOSE A: return x=5 (stale, but fast)</text>
+  <text x="100" y="276" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12">CHOOSE C: refuse to answer (safe, but down)</text>
+
+  <text x="450" y="240" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Same dilemma on Node B</text>
+  <text x="450" y="258" fill="#34d399" font-family="Inter,sans-serif" font-size="12">AP system: serves stale data</text>
+  <text x="450" y="276" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12">CP system: rejects until partition heals</text>
+</svg>
+<div class="caption">When the network splits, each node has to choose: respond with possibly stale data (AP) or refuse to respond (CP).</div>
+</div>
+
+<div class="simulation">
+  <div class="sim-title">Try it: partition the network, choose your side</div>
+  <div class="sim-desc">Toggle the partition. Pick CP or AP. Send writes and reads. Watch what each strategy does when the network splits.</div>
+  <div class="sim-canvas" id="cap-canvas">
+    <svg viewBox="0 0 700 220" id="cap-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:auto">
+      <line id="cap-link" x1="280" y1="110" x2="420" y2="110" stroke="#34d399" stroke-width="3"/>
+      <text id="cap-link-label" x="350" y="100" text-anchor="middle" fill="#34d399" font-size="11" font-weight="600">in sync</text>
+      <circle cx="200" cy="110" r="50" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+      <text x="200" y="105" text-anchor="middle" fill="#e7ecf3" font-size="13" font-weight="700">Node A</text>
+      <text id="cap-a-val" x="200" y="128" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="14">x = null</text>
+      <circle cx="500" cy="110" r="50" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+      <text x="500" y="105" text-anchor="middle" fill="#e7ecf3" font-size="13" font-weight="700">Node B</text>
+      <text id="cap-b-val" x="500" y="128" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="14">x = null</text>
+    </svg>
+  </div>
+  <div class="sim-controls">
+    <button class="sim-btn danger" onclick="capPartition()" id="cap-part-btn">Trigger partition</button>
+    <span class="sim-toggle">Mode:
+      <button class="sim-btn primary" id="cap-mode-cp" onclick="capSetMode('CP')">CP</button>
+      <button class="sim-btn" id="cap-mode-ap" onclick="capSetMode('AP')">AP</button>
+    </span>
+    <button class="sim-btn" onclick="capWrite('A', Math.floor(Math.random()*100))">Write to A</button>
+    <button class="sim-btn" onclick="capRead('B')">Read from B</button>
+    <button class="sim-btn" onclick="capReset()">Reset</button>
+  </div>
+  <div class="sim-log" id="cap-log"></div>
+</div>
+<script>
+(function(){
+  const state = { partitioned: false, mode: 'CP', a: null, b: null };
+  const log = (msg, cls='') => {
+    const el = document.getElementById('cap-log');
+    const div = document.createElement('div');
+    div.className = cls;
+    div.textContent = '> ' + msg;
+    el.insertBefore(div, el.firstChild);
+    while(el.children.length > 30) el.removeChild(el.lastChild);
+  };
+  const render = () => {
+    document.getElementById('cap-a-val').textContent = 'x = ' + (state.a===null?'null':state.a);
+    document.getElementById('cap-b-val').textContent = 'x = ' + (state.b===null?'null':state.b);
+    document.getElementById('cap-a-val').setAttribute('fill', state.partitioned && state.a !== state.b ? '#fbbf24' : '#34d399');
+    document.getElementById('cap-b-val').setAttribute('fill', state.partitioned && state.a !== state.b ? '#fbbf24' : '#34d399');
+    document.getElementById('cap-link').setAttribute('stroke', state.partitioned ? '#f87171' : '#34d399');
+    document.getElementById('cap-link').setAttribute('stroke-dasharray', state.partitioned ? '8 6' : '0');
+    document.getElementById('cap-link-label').textContent = state.partitioned ? 'PARTITIONED' : 'in sync';
+    document.getElementById('cap-link-label').setAttribute('fill', state.partitioned ? '#f87171' : '#34d399');
+    document.getElementById('cap-part-btn').textContent = state.partitioned ? 'Heal partition' : 'Trigger partition';
+    document.getElementById('cap-mode-cp').classList.toggle('primary', state.mode==='CP');
+    document.getElementById('cap-mode-ap').classList.toggle('primary', state.mode==='AP');
+  };
+  window.capPartition = () => {
+    state.partitioned = !state.partitioned;
+    log(state.partitioned ? 'Network partition: A and B can not talk' : 'Partition healed; nodes will reconcile', state.partitioned ? 'err' : 'ok');
+    if (!state.partitioned) {
+      const winner = state.a !== null ? state.a : state.b;
+      state.a = state.b = winner;
+      log('Reconcile: x = ' + winner + ' on both nodes', 'info');
+    }
+    render();
+  };
+  window.capSetMode = (m) => { state.mode = m; log('Mode set to ' + m, 'info'); render(); };
+  window.capWrite = (node, val) => {
+    if (!state.partitioned) {
+      state.a = state.b = val;
+      log('WRITE x=' + val + ' replicated to both nodes', 'ok');
+    } else {
+      if (state.mode === 'CP') {
+        log('WRITE rejected (CP refuses while partitioned)', 'err');
+      } else {
+        if (node === 'A') state.a = val; else state.b = val;
+        log('WRITE x=' + val + ' on ' + node + ' only (AP accepts, will diverge)', 'warn');
+      }
+    }
+    render();
+  };
+  window.capRead = (node) => {
+    if (!state.partitioned) {
+      log('READ ' + node + ' returns x=' + (node==='A'?state.a:state.b) + ' (consistent)', 'ok');
+    } else {
+      if (state.mode === 'CP') {
+        log('READ rejected on ' + node + ' (CP refuses while partitioned)', 'err');
+      } else {
+        const v = node==='A'?state.a:state.b;
+        log('READ ' + node + ' returns x=' + v + ' (AP, may be stale)', 'warn');
+      }
+    }
+  };
+  window.capReset = () => { state.a=state.b=null; state.partitioned=false; state.mode='CP'; document.getElementById('cap-log').innerHTML=''; render(); log('Reset', 'info'); };
+  render();
+})();
+</script>
+
+<h2 id="why-partition-tolerance-is-not-optional">Why partition tolerance is not optional</h2>
+<p>This is the part most articles get wrong. People talk about "CA" databases. There is no such thing in a real distributed system. The moment you have multiple machines connected by a network, partitions can happen. They will happen. Not might, will. Networks are unreliable.</p>
+<p>So the realistic framing is: when (not if) a partition occurs, do you choose consistency (refuse to serve until you can talk to your peers) or availability (keep serving but maybe with stale data)?</p>
+
+<h2 id="cp-systems-consistency-over-availability">CP systems: consistency over availability</h2>
+<p>A CP system says: if I cannot guarantee you the latest data, I will return an error rather than risk lying. This is what banks do. If two servers in a bank cannot communicate to verify your balance, they would rather refuse the transaction than risk letting you withdraw twice.</p>
+<p>Examples: traditional relational databases in single-leader mode (Postgres, MySQL with strict replication), MongoDB with strong read concern, HBase, etcd, Zookeeper.</p>
+<p>You pick CP when correctness matters more than uptime: payments, inventory, leader election.</p>
+
+<h2 id="ap-systems-availability-over-consistency">AP systems: availability over consistency</h2>
+<p>An AP system says: I'll always answer, even if my answer is a few seconds out of date. The reasoning is: a slightly stale answer is better than no answer, especially for the user experience. We will eventually reconcile.</p>
+<p>Examples: DynamoDB (in default mode), Cassandra, CouchDB, most DNS systems, most CDNs.</p>
+<p>You pick AP when staleness is tolerable but downtime is not: social feeds, product catalogs, analytics, shopping cart counts.</p>
+
+<h2 id="the-trade-off-in-real-life">The trade-off in real life</h2>
+<p>Real systems are not uniformly CP or AP. They make different choices per operation. A bank's account balance read might be CP. The bank's "recent transactions" list might be AP. Same database, different consistency requirement per query.</p>
+<p>Modern databases like CockroachDB and Spanner offer strong consistency at the cost of higher latency and slightly reduced availability during partitions. Cassandra lets you tune consistency per query (QUORUM reads vs ONE reads). The line is not bright; it's a knob.</p>
+
+<h2 id="pacelc-the-underrated-extension">PACELC: the underrated extension</h2>
+<p>CAP only describes behavior under partition. PACELC adds: even when there is no partition (the Else case), there is a trade-off between Latency and Consistency. To get strong consistency you need to coordinate among replicas, which adds latency. Even on a healthy network you are choosing.</p>
+<p>So the full picture for any distributed database is two letters:</p>
+<ul>
+<li>If a partition (P), do you choose A or C?</li>
+<li>Else (E), do you choose L or C?</li>
+</ul>
+<p>Cassandra is PA/EL: under partition it picks availability; on healthy network it picks low latency. Spanner is PC/EC: it picks consistency in both cases (and pays in latency). DynamoDB is PA/EL by default but can be tuned.</p>
+
+<div class="callout warn">
+<strong>Common misuse</strong>
+"We can't guarantee strong consistency because of CAP" is sometimes said about a single-region single-database setup. That is not what CAP says. CAP applies once you have replicas across a network. A single Postgres instance is not subject to CAP, it just has its own (different) consistency model.
+</div>
+
+<h2 id="how-a-senior-architect-thinks-about-cap-in-design">How a senior architect thinks about CAP in design</h2>
+<p>The trick is to not pick a single C/A/P answer for the whole system. You break the system into operations and ask, per operation:</p>
+<ol>
+<li>If a partition occurs and the user attempts this operation, what is the right behavior?</li>
+<li>What is the cost of staleness here? Seconds? Minutes? Catastrophic?</li>
+<li>What is the cost of unavailability here? User impatience? Lost revenue? Lawsuit?</li>
+</ol>
+<p>For a chat app: showing old messages during a partition is fine (AP). Sending a new message that gets ack'd to the user but lost is not fine. So reads are AP, writes are CP-ish (require ack from the leader before returning).</p>
+<p>For a shopping cart: adding items can be AP (eventually merged). Checkout (charging the card) must be CP.</p>
+
+<h2 id="what-to-remember">What to remember</h2>
+<p>CAP is a constraint, not a recipe. It tells you that in a distributed system, when the network breaks, you have to choose between two flavors of bad. Naming the choice consciously is the value. The number of incidents I have seen caused by engineers assuming "we get all three" is humbling. You do not. Pick.</p>
+
+    <div class="prev-next">
+      <a href="back-of-envelope-estimation.html"><div class="label">← Previous</div><div class="title">Back-of-the-Envelope Estimation</div></a>
+      <a class="right" href="acid-vs-base.html"><div class="label">Next →</div><div class="title">ACID vs BASE</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-most-quoted-most-misunderstood-theorem-in-distributed-systems">The most quoted, most misunderstood theorem in distributed systems</a></li><li class="toc-h2"><a href="#what-each-letter-means-precisely">What each letter means (precisely)</a></li><li class="toc-h2"><a href="#why-partition-tolerance-is-not-optional">Why partition tolerance is not optional</a></li><li class="toc-h2"><a href="#cp-systems-consistency-over-availability">CP systems: consistency over availability</a></li><li class="toc-h2"><a href="#ap-systems-availability-over-consistency">AP systems: availability over consistency</a></li><li class="toc-h2"><a href="#the-trade-off-in-real-life">The trade-off in real life</a></li><li class="toc-h2"><a href="#pacelc-the-underrated-extension">PACELC: the underrated extension</a></li><li class="toc-h2"><a href="#how-a-senior-architect-thinks-about-cap-in-design">How a senior architect thinks about CAP in design</a></li><li class="toc-h2"><a href="#what-to-remember">What to remember</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Consistent Hashing | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Consistent hashing distributes data across nodes so that adding or removing one node moves only 1/N of the keys. It is the trick that makes elastic clusters and content delivery networks possible.">
+<meta property="og:title" content="Consistent Hashing | System Design by DevNinja">
+<meta property="og:description" content="Consistent hashing distributes data across nodes so that adding or removing one node moves only 1/N of the keys. It is the trick that makes elastic clusters and content delivery networks possible.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="active" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-databases">Databases</a><span class="sep">/</span><span>Consistent Hashing</span></div>
+    <h1>Consistent Hashing</h1>
+    <div class="article-meta">Chapter 03 · Databases</div>
+    <p class="lede">Consistent hashing distributes data across nodes so that adding or removing one node moves only 1/N of the keys. It is the trick that makes elastic clusters and content delivery networks possible.</p>
+    
+<h2 id="the-problem-with-plain-hash-mod-n">The problem with plain hash mod N</h2>
+<p>You have N servers. To pick which server owns a key, you compute <code>hash(key) % N</code>. Simple. Fast. Correct.</p>
+<p>Now you add a server. N goes from 4 to 5. <code>hash(key) % 4</code> and <code>hash(key) % 5</code> give different answers for almost every key. You have to re-shuffle roughly 80% of your data. While the system is running. With users complaining.</p>
+<p>This is fine for a textbook. It is unacceptable in production. Consistent hashing fixes it.</p>
+
+<h2 id="the-hash-ring">The hash ring</h2>
+<p>Imagine a ring numbered from 0 to a huge number (2^32, say). Each server gets a position on the ring, picked by hashing its name. Each key gets a position on the ring, picked by hashing the key. To find which server owns a key, you walk clockwise from the key's position until you hit a server.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="25" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">CONSISTENT HASH RING</text>
+
+  <circle cx="350" cy="170" r="120" fill="none" stroke="#2a3142" stroke-width="2"/>
+
+  <!-- Servers -->
+  <circle cx="350" cy="50" r="14" fill="#7c5cff"/>
+  <text x="350" y="40" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11" font-weight="700">A</text>
+
+  <circle cx="470" cy="170" r="14" fill="#7c5cff"/>
+  <text x="495" y="175" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11" font-weight="700">B</text>
+
+  <circle cx="350" cy="290" r="14" fill="#7c5cff"/>
+  <text x="350" y="312" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11" font-weight="700">C</text>
+
+  <circle cx="230" cy="170" r="14" fill="#7c5cff"/>
+  <text x="205" y="175" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11" font-weight="700">D</text>
+
+  <!-- Keys -->
+  <circle cx="410" cy="80" r="6" fill="#22d3ee"/>
+  <text x="430" y="78" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="11">key1 → B</text>
+
+  <circle cx="440" cy="240" r="6" fill="#22d3ee"/>
+  <text x="455" y="245" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="11">key2 → C</text>
+
+  <circle cx="270" cy="105" r="6" fill="#22d3ee"/>
+  <text x="180" y="103" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="11">key3 → A</text>
+
+  <circle cx="285" cy="220" r="6" fill="#22d3ee"/>
+  <text x="170" y="225" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="11">key4 → C</text>
+
+  <text x="350" y="170" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">walk clockwise</text>
+  <text x="350" y="186" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">to next server</text>
+</svg>
+<div class="caption">Servers and keys placed on the same ring. Each key belongs to the next server clockwise.</div>
+</div>
+
+<h2 id="why-this-is-better">Why this is better</h2>
+<p>Add a new server E. Place it on the ring. Only the keys that were going to fall between E's position and the next server clockwise need to move. Roughly 1/N of the data, where N is the new server count.</p>
+<p>Remove server B. Its keys now go to the next server clockwise. Again, only B's slice moves. The other N-1 servers are unaffected.</p>
+<p>This is the property that makes consistent hashing magical. Resharding is bounded. You move just enough data, and the rest of the system keeps humming.</p>
+
+<div class="simulation">
+  <div class="sim-title">Try it: add and remove nodes, watch the remap cost</div>
+  <div class="sim-desc">Compare hash-mod-N (everything moves) with consistent hashing (only one slice moves) when the cluster changes.</div>
+  <div class="sim-canvas" id="ch-canvas">
+    <svg viewBox="0 0 700 320" id="ch-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:auto"></svg>
+  </div>
+  <div class="sim-controls">
+    <button class="sim-btn primary" onclick="chAddNode()">Add node</button>
+    <button class="sim-btn danger" onclick="chRemoveNode()">Remove node</button>
+    <button class="sim-btn" onclick="chReset()">Reset</button>
+    <span class="sim-stat"><span class="lbl">Nodes</span><span class="val" id="ch-stat-nodes">3</span></span>
+    <span class="sim-stat"><span class="lbl">Keys</span><span class="val" id="ch-stat-keys">40</span></span>
+    <span class="sim-stat warn"><span class="lbl">Last remap</span><span class="val" id="ch-stat-remap">0</span></span>
+    <span class="sim-stat bad"><span class="lbl">If mod-N</span><span class="val" id="ch-stat-modn">0</span></span>
+  </div>
+</div>
+<script>
+(function(){
+  const COLORS = ['#7c5cff','#22d3ee','#34d399','#fbbf24','#f87171','#a855f7','#ec4899','#14b8a6'];
+  const state = { nodes: [], keys: [], assign: {}, prev: {} };
+  function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0)/0xFFFFFFFF; }
+  function placeKeys(){
+    state.keys = [];
+    for(let i=0;i<40;i++){ state.keys.push({id:'k'+i, pos: hash('key-'+i+'-x')}); }
+  }
+  function placeNodes(n){
+    state.nodes = [];
+    for(let i=0;i<n;i++){ state.nodes.push({id: String.fromCharCode(65+i), pos: hash('node-'+i)}); }
+    state.nodes.sort((a,b)=>a.pos-b.pos);
+  }
+  function assign(){
+    const a={};
+    for(const k of state.keys){
+      let owner = state.nodes[0];
+      for(const n of state.nodes){ if(n.pos >= k.pos){ owner = n; break; } }
+      a[k.id] = owner.id;
+    }
+    return a;
+  }
+  function modN(n){
+    const a={};
+    state.keys.forEach((k,i)=>{ a[k.id] = state.nodes[i % n] ? state.nodes[i % n].id : null; });
+    return a;
+  }
+  function render(){
+    const svg = document.getElementById('ch-svg');
+    const cx=350, cy=160, r=110;
+    let html = '';
+    html += '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#2a3142" stroke-width="2"/>';
+    state.nodes.forEach((n,i)=>{
+      const ang = n.pos*2*Math.PI - Math.PI/2;
+      const x = cx + Math.cos(ang)*r, y = cy + Math.sin(ang)*r;
+      const c = COLORS[i % COLORS.length];
+      html += '<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+c+'" stroke="#fff" stroke-width="2"/>';
+      html += '<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">'+n.id+'</text>';
+    });
+    state.keys.forEach(k=>{
+      const ang = k.pos*2*Math.PI - Math.PI/2;
+      const x = cx + Math.cos(ang)*(r-22), y = cy + Math.sin(ang)*(r-22);
+      const ownerId = state.assign[k.id];
+      const ownerIdx = state.nodes.findIndex(n=>n.id===ownerId);
+      const c = ownerIdx >= 0 ? COLORS[ownerIdx % COLORS.length] : '#666';
+      const moved = state.prev[k.id] && state.prev[k.id] !== ownerId;
+      html += '<circle cx="'+x+'" cy="'+y+'" r="'+(moved?5:3.5)+'" fill="'+c+'"' + (moved?' stroke="#fff" stroke-width="2"':'') + '/>';
+    });
+    html += '<text x="'+cx+'" y="'+cy+'" text-anchor="middle" fill="#9aa3b2" font-size="11">consistent</text>';
+    html += '<text x="'+cx+'" y="'+(cy+15)+'" text-anchor="middle" fill="#9aa3b2" font-size="11">hash ring</text>';
+    svg.innerHTML = html;
+    document.getElementById('ch-stat-nodes').textContent = state.nodes.length;
+    document.getElementById('ch-stat-keys').textContent = state.keys.length;
+  }
+  function step(deltaNodes){
+    const prev = {...state.assign};
+    const prevN = state.nodes.length;
+    placeNodes(state.nodes.length + deltaNodes);
+    state.assign = assign();
+    state.prev = prev;
+    let moved = 0;
+    for(const k of state.keys){ if(prev[k.id] && prev[k.id] !== state.assign[k.id]) moved++; }
+    document.getElementById('ch-stat-remap').textContent = moved + '/' + state.keys.length;
+    if(prevN > 0){
+      const newModN = modN(state.nodes.length);
+      const oldModN = (function(){ const a={}; state.keys.forEach((k,i)=>{ a[k.id] = (state.nodes[i % prevN] || {}).id; }); return a; })();
+      let modMoved = 0;
+      for(const k of state.keys){ if(oldModN[k.id] !== newModN[k.id]) modMoved++; }
+      document.getElementById('ch-stat-modn').textContent = modMoved + '/' + state.keys.length;
+    }
+    render();
+  }
+  window.chAddNode = ()=>{ if(state.nodes.length < 8) step(+1); };
+  window.chRemoveNode = ()=>{ if(state.nodes.length > 1) step(-1); };
+  window.chReset = ()=>{ placeNodes(3); placeKeys(); state.assign = assign(); state.prev = {}; document.getElementById('ch-stat-remap').textContent='0'; document.getElementById('ch-stat-modn').textContent='0'; render(); };
+  chReset();
+})();
+</script>
+
+<h2 id="virtual-nodes-the-practical-refinement">Virtual nodes (the practical refinement)</h2>
+<p>The naive ring has a problem: the random positions of just a few servers can lead to uneven load. Server A might own a huge slice; server D might own a tiny one. Solution: each physical server is represented by many virtual nodes (vnodes) at different ring positions. With 100-256 vnodes per server, the load distribution evens out beautifully.</p>
+<p>Bonus: when a server fails, its vnodes are scattered across the ring, so its load gets redistributed across all remaining servers, not concentrated on the next one.</p>
+
+<h2 id="where-you-actually-see-consistent-hashing">Where you actually see consistent hashing</h2>
+<ul>
+<li><strong>Distributed caches.</strong> Memcached clients use it so adding/removing cache nodes is cheap.</li>
+<li><strong>NoSQL databases.</strong> Cassandra, DynamoDB, Riak use it for partitioning.</li>
+<li><strong>Load balancers.</strong> Maglev hashing at Google routes connections so client-server affinity holds even when servers come and go.</li>
+<li><strong>CDNs.</strong> Routing requests to the right edge cache.</li>
+<li><strong>Sharded databases.</strong> Whenever you need elastic capacity.</li>
+</ul>
+
+<div class="callout tip">
+<strong>The interview tip</strong>
+Whenever a system design problem says "scale this cache" or "shard this data" or "we keep adding more servers", the answer almost always includes consistent hashing. Knowing why and being able to draw the ring diagram from memory is high-value interview prep.
+</div>
+
+<h2 id="limits-and-refinements">Limits and refinements</h2>
+<p>Consistent hashing is great but not magic. Two known issues:</p>
+<ul>
+<li><strong>Hot keys.</strong> If one key gets disproportionate traffic, the server owning it is overloaded no matter how cleanly you partition. Mitigations: replicate hot keys to multiple servers, partition by composite keys, or layer a cache.</li>
+<li><strong>Heterogeneous servers.</strong> If your servers have different capacities, give the bigger ones more vnodes. Most libraries support weighted vnodes.</li>
+</ul>
+
+<h2 id="other-partitioning-algorithms-worth-knowing">Other partitioning algorithms worth knowing</h2>
+<p><strong>Rendezvous hashing.</strong> A simpler algorithm that gives similar properties without a ring. Each server scores each key (hash of key+server name) and the highest score wins. No need for a coordinator. Slightly less code, equally good distribution.</p>
+<p><strong>Jump consistent hash.</strong> A small Google paper from 2014. Two integer arguments in, one bucket out. No memory overhead. Used at very large scale.</p>
+
+<p>You may go years without implementing consistent hashing yourself. But understanding it lets you read any distributed system's docs and instantly grasp how it scales. That mental model is worth the small upfront investment.</p>
+
+    <div class="prev-next">
+      <a href="database-replication.html"><div class="label">← Previous</div><div class="title">Database Replication</div></a>
+      <a class="right" href="normalization-denormalization.html"><div class="label">Next →</div><div class="title">Normalization and Denormalization</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-problem-with-plain-hash-mod-n">The problem with plain hash mod N</a></li><li class="toc-h2"><a href="#the-hash-ring">The hash ring</a></li><li class="toc-h2"><a href="#why-this-is-better">Why this is better</a></li><li class="toc-h2"><a href="#virtual-nodes-the-practical-refinement">Virtual nodes (the practical refinement)</a></li><li class="toc-h2"><a href="#where-you-actually-see-consistent-hashing">Where you actually see consistent hashing</a></li><li class="toc-h2"><a href="#limits-and-refinements">Limits and refinements</a></li><li class="toc-h2"><a href="#other-partitioning-algorithms-worth-knowing">Other partitioning algorithms worth knowing</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

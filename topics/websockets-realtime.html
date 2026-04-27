@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebSockets and Real-Time Communication | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When the server needs to push data to the client in real time, plain HTTP gets ugly. WebSockets, Server-Sent Events, and long polling are the three main tools. Each fits different cases.">
+<meta property="og:title" content="WebSockets and Real-Time Communication | System Design by DevNinja">
+<meta property="og:description" content="When the server needs to push data to the client in real time, plain HTTP gets ugly. WebSockets, Server-Sent Events, and long polling are the three main tools. Each fits different cases.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="active" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-networking">Networking and Communication</a><span class="sep">/</span><span>WebSockets and Real-Time Communication</span></div>
+    <h1>WebSockets and Real-Time Communication</h1>
+    <div class="article-meta">Chapter 02 · Networking and Communication</div>
+    <p class="lede">When the server needs to push data to the client in real time, plain HTTP gets ugly. WebSockets, Server-Sent Events, and long polling are the three main tools. Each fits different cases.</p>
+    
+<h2 id="the-push-problem">The push problem</h2>
+<p>HTTP is request-response. The client asks, the server answers. But what if the server has new information for the client and the client doesn't know to ask? Notifications, chat messages, live scores, stock tickers, collaborative editing. The server needs to push.</p>
+<p>There are three ways to fake or do real push. From oldest hack to newest standard: long polling, Server-Sent Events, and WebSockets.</p>
+
+<h2 id="long-polling">Long polling</h2>
+<p>The client sends a request. The server holds it open, not responding, until either it has new data or a timeout (say 30s) is reached. The client immediately reconnects. The illusion is that data arrives "instantly". The reality is a steady stream of slow HTTP requests.</p>
+<p><strong>Pro:</strong> works with any HTTP infrastructure. Proxies and firewalls do not care.</p>
+<p><strong>Con:</strong> burns server connections. Adds latency on each cycle. Wasteful at scale.</p>
+<p>Used as a fallback when WebSockets are blocked.</p>
+
+<h2 id="server-sent-events-sse">Server-Sent Events (SSE)</h2>
+<p>SSE is one-way: the server streams a sequence of text events to the client over a single long-lived HTTP connection. The client uses the browser's native <code>EventSource</code> API.</p>
+<p><strong>Pro:</strong> simple. Works over plain HTTP. Auto-reconnects. Built into browsers.</p>
+<p><strong>Con:</strong> server-to-client only. To send something back, the client makes a separate HTTP request.</p>
+<p>Great for: live news feeds, stock prices, server-pushed notifications, real-time dashboards.</p>
+
+<h2 id="websockets">WebSockets</h2>
+<p>WebSockets give you a full-duplex, persistent TCP connection between client and server. Either side can send a message at any time. The connection upgrade starts as HTTP and switches to the WebSocket protocol.</p>
+<p><strong>Pro:</strong> lowest latency. Full duplex. Binary or text frames. Standardized.</p>
+<p><strong>Con:</strong> stateful. Each connection is a long-lived socket on the server. Load balancing is trickier (sticky sessions or specialized infrastructure). Some corporate proxies block them.</p>
+<p>Great for: chat, multiplayer games, collaborative editing (Google Docs style), live trading.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="60" y="30" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">Long Polling</text>
+  <line x1="100" y1="50" x2="100" y2="100" stroke="#7c5cff" stroke-width="2"/>
+  <line x1="600" y1="50" x2="600" y2="100" stroke="#7c5cff" stroke-width="2"/>
+  <line x1="100" y1="55" x2="600" y2="55" stroke="#7c5cff" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="350" y="70" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">request held open, then closed, then reopened (loop)</text>
+  <line x1="600" y1="90" x2="100" y2="90" stroke="#7c5cff" stroke-width="1.5"/>
+
+  <text x="60" y="135" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">SSE (one-way push)</text>
+  <line x1="100" y1="155" x2="100" y2="200" stroke="#22d3ee" stroke-width="2"/>
+  <line x1="600" y1="155" x2="600" y2="200" stroke="#22d3ee" stroke-width="2"/>
+  <line x1="600" y1="165" x2="100" y2="165" stroke="#22d3ee" stroke-width="1.5"/>
+  <line x1="600" y1="180" x2="100" y2="180" stroke="#22d3ee" stroke-width="1.5"/>
+  <line x1="600" y1="195" x2="100" y2="195" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="350" y="155" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">server streams events on one connection</text>
+
+  <text x="60" y="235" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12" font-weight="600">WebSocket (bidirectional)</text>
+  <line x1="100" y1="255" x2="100" y2="300" stroke="#34d399" stroke-width="2"/>
+  <line x1="600" y1="255" x2="600" y2="300" stroke="#34d399" stroke-width="2"/>
+  <line x1="100" y1="265" x2="600" y2="265" stroke="#34d399" stroke-width="1.5"/>
+  <line x1="600" y1="280" x2="100" y2="280" stroke="#34d399" stroke-width="1.5"/>
+  <line x1="100" y1="295" x2="600" y2="295" stroke="#34d399" stroke-width="1.5"/>
+  <text x="350" y="255" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">both sides can send anytime, single TCP connection</text>
+</svg>
+<div class="caption">Three ways to keep the server-to-client channel open. WebSockets are the most flexible and most expensive.</div>
+</div>
+
+<h2 id="operational-realities-of-long-lived-connections">Operational realities of long-lived connections</h2>
+<p>Real-time systems break differently than request-response systems. Things to plan for:</p>
+<ul>
+<li><strong>Connection limits.</strong> Each WebSocket holds a TCP socket and memory. A single server with default tuning runs out at 50-100K connections. You need OS tuning and horizontal scaling.</li>
+<li><strong>Load balancing.</strong> Round-robin breaks when each connection is stateful. Use sticky sessions, or a layer 4 load balancer that hashes by client.</li>
+<li><strong>Reconnection logic.</strong> Networks drop. Phones go to sleep. Clients must reconnect with backoff and resume from where they left off.</li>
+<li><strong>Backpressure.</strong> If the server pushes faster than the client can consume, queues grow forever. Implement flow control.</li>
+<li><strong>Authentication.</strong> Tokens used at connect time can expire mid-connection. Plan for refresh.</li>
+</ul>
+
+<div class="callout warn">
+<strong>Pick the simplest option that solves the problem</strong>
+For most "real-time" needs, SSE or even long polling is enough. Use WebSockets when you actually need bidirectional, low-latency, high-frequency messaging. They are not free. Each persistent connection is a long-running headache somewhere in your infrastructure.
+</div>
+
+<h2 id="what-about-mqtt-and-similar">What about MQTT and similar?</h2>
+<p>For IoT and mobile, MQTT (over TCP or WebSockets) is purpose-built: tiny payloads, QoS levels, last-will messages. AMQP and STOMP cover similar territory. WebSockets is a transport; MQTT is a higher-level protocol you can run on top.</p>
+
+<p>Most engineers go their whole career without designing a real-time system. The day you have to, knowing the trade-offs ahead of time saves you from picking WebSockets for something a five-second poll could have done. Match the tool to the workload.</p>
+
+    <div class="prev-next">
+      <a href="grpc-graphql.html"><div class="label">← Previous</div><div class="title">gRPC and GraphQL</div></a>
+      <a class="right" href="sql-vs-nosql.html"><div class="label">Next →</div><div class="title">SQL vs NoSQL</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-push-problem">The push problem</a></li><li class="toc-h2"><a href="#long-polling">Long polling</a></li><li class="toc-h2"><a href="#server-sent-events-sse">Server-Sent Events (SSE)</a></li><li class="toc-h2"><a href="#websockets">WebSockets</a></li><li class="toc-h2"><a href="#operational-realities-of-long-lived-connections">Operational realities of long-lived connections</a></li><li class="toc-h2"><a href="#what-about-mqtt-and-similar">What about MQTT and similar?</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

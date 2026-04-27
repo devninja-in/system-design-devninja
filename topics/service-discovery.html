@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service Discovery | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When services come and go (scaling up, scaling down, redeploying), how does service A find a healthy instance of service B? Service discovery is the mechanism that answers that question dynamically.">
+<meta property="og:title" content="Service Discovery | System Design by DevNinja">
+<meta property="og:description" content="When services come and go (scaling up, scaling down, redeploying), how does service A find a healthy instance of service B? Service discovery is the mechanism that answers that question dynamically.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="active" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-microservices">Microservices and Architecture</a><span class="sep">/</span><span>Service Discovery</span></div>
+    <h1>Service Discovery</h1>
+    <div class="article-meta">Chapter 07 · Microservices and Architecture</div>
+    <p class="lede">When services come and go (scaling up, scaling down, redeploying), how does service A find a healthy instance of service B? Service discovery is the mechanism that answers that question dynamically.</p>
+    
+<h2 id="why-dynamic-discovery">Why dynamic discovery</h2>
+<p>In a static world, you hardcode service B's address in service A's config. Easy. In a dynamic world (containers, autoscaling, rolling deploys), service B's instances change addresses constantly. Hardcoding doesn't work.</p>
+<p>Service discovery solves this. Each service registers itself with a registry on startup. Other services query the registry to find healthy instances. As things come and go, the registry stays current.</p>
+
+<h2 id="two-patterns">Two patterns</h2>
+<p><strong>Client-side discovery.</strong> The client queries the registry, gets a list of instances, picks one (with its own load balancing), and sends the request directly. Examples: Eureka with Ribbon. Pro: no extra hop. Con: every client needs the registry library.</p>
+<p><strong>Server-side discovery.</strong> The client sends to a fixed endpoint (a load balancer or proxy). The proxy queries the registry and forwards. Examples: Kubernetes Services, AWS ELB with target groups. Pro: clients are simpler. Con: extra hop.</p>
+
+<h2 id="how-instances-register">How instances register</h2>
+<ul>
+<li><strong>Self-registration.</strong> The service calls the registry on boot ("I'm here, port 8080") and sends heartbeats. Stops heartbeating when shutting down.</li>
+<li><strong>Third-party registration.</strong> A platform component watches for new instances and registers them. Kubernetes works this way; pods are auto-registered with the Service.</li>
+</ul>
+
+<h2 id="how-instances-are-removed">How instances are removed</h2>
+<p>Two flavors of failure detection:</p>
+<ul>
+<li><strong>Heartbeats.</strong> Service pings registry every N seconds. Miss too many → marked unhealthy.</li>
+<li><strong>Active health checks.</strong> Registry actively probes each instance.</li>
+</ul>
+<p>Most production systems use both. Heartbeats for liveness, health checks for readiness.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="100" width="120" height="50" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="100" y="130" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Service A</text>
+
+  <rect x="280" y="40" width="160" height="50" rx="8" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="360" y="60" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="13" font-weight="700">REGISTRY</text>
+  <text x="360" y="78" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Consul / etcd</text>
+
+  <rect x="540" y="60" width="120" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="600" y="83" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">B-1 ✓</text>
+
+  <rect x="540" y="105" width="120" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="600" y="128" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">B-2 ✓</text>
+
+  <rect x="540" y="150" width="120" height="36" rx="6" fill="#11141b" stroke="#f87171"/>
+  <text x="600" y="173" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="12">B-3 ✗</text>
+
+  <line x1="540" y1="80" x2="440" y2="65" stroke="#22d3ee" stroke-dasharray="3 3"/>
+  <line x1="540" y1="125" x2="440" y2="75" stroke="#22d3ee" stroke-dasharray="3 3"/>
+  <line x1="540" y1="170" x2="440" y2="85" stroke="#f87171" stroke-dasharray="3 3"/>
+  <text x="490" y="55" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="10">register/heartbeat</text>
+
+  <line x1="160" y1="120" x2="280" y2="65" stroke="#7c5cff" marker-end="url(#sdA)"/>
+  <text x="180" y="100" fill="#7c5cff" font-family="Inter,sans-serif" font-size="11">where is B?</text>
+
+  <line x1="280" y1="80" x2="160" y2="135" stroke="#7c5cff" marker-end="url(#sdA)"/>
+  <text x="180" y="170" fill="#7c5cff" font-family="Inter,sans-serif" font-size="11">use B-1 or B-2</text>
+
+  <defs><marker id="sdA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7c5cff"/></marker></defs>
+</svg>
+<div class="caption">Instances register with a central registry. Clients query the registry to find healthy instances.</div>
+</div>
+
+<h2 id="the-tools">The tools</h2>
+<ul>
+<li><strong>Consul.</strong> Full-featured registry with health checks, KV store, and DNS interface.</li>
+<li><strong>etcd.</strong> Fast KV store, used under Kubernetes.</li>
+<li><strong>Eureka.</strong> Netflix's registry, popular in Java/Spring shops.</li>
+<li><strong>Kubernetes Services.</strong> Built-in service discovery for k8s. DNS-based; <code>my-service.namespace.svc.cluster.local</code>.</li>
+<li><strong>AWS Cloud Map / ELB.</strong> Hosted options.</li>
+</ul>
+
+<div class="callout tip">
+<strong>If you're on Kubernetes</strong>
+You already have service discovery. Use the built-in DNS. Don't add Consul or Eureka unless you have a specific reason. Layering registries causes more bugs than it solves.
+</div>
+
+<h2 id="service-mesh">Service mesh</h2>
+<p>A service mesh (Istio, Linkerd) is a deeper layer that handles discovery, routing, security, and observability across all service-to-service traffic. A sidecar proxy runs alongside each service. Powerful for complex environments. Heavy for small ones. Adopt when complexity warrants it.</p>
+
+    <div class="prev-next">
+      <a href="api-gateway.html"><div class="label">← Previous</div><div class="title">API Gateway</div></a>
+      <a class="right" href="circuit-breaker.html"><div class="label">Next →</div><div class="title">Circuit Breaker Pattern</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-dynamic-discovery">Why dynamic discovery</a></li><li class="toc-h2"><a href="#two-patterns">Two patterns</a></li><li class="toc-h2"><a href="#how-instances-register">How instances register</a></li><li class="toc-h2"><a href="#how-instances-are-removed">How instances are removed</a></li><li class="toc-h2"><a href="#the-tools">The tools</a></li><li class="toc-h2"><a href="#service-mesh">Service mesh</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

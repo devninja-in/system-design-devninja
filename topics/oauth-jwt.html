@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OAuth 2.0 and JWT | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OAuth 2.0 lets one app access another on behalf of a user without sharing passwords. JWT is a self-contained token format. They are often used together but solve different problems. Let's cut through the confusion.">
+<meta property="og:title" content="OAuth 2.0 and JWT | System Design by DevNinja">
+<meta property="og:description" content="OAuth 2.0 lets one app access another on behalf of a user without sharing passwords. JWT is a self-contained token format. They are often used together but solve different problems. Let's cut through the confusion.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="active" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-security">Security</a><span class="sep">/</span><span>OAuth 2.0 and JWT</span></div>
+    <h1>OAuth 2.0 and JWT</h1>
+    <div class="article-meta">Chapter 09 · Security</div>
+    <p class="lede">OAuth 2.0 lets one app access another on behalf of a user without sharing passwords. JWT is a self-contained token format. They are often used together but solve different problems. Let's cut through the confusion.</p>
+    
+<h2 id="what-problem-oauth-solves">What problem OAuth solves</h2>
+<p>You install an app that wants to read your Google contacts. The wrong way is to type your Google password into the app. Now the app has full access to your email, your photos, your everything, forever. The right way is OAuth. The app redirects you to Google, you log in with Google directly, you grant specific permissions ("read contacts only"), and Google hands the app a token that only works for that one purpose.</p>
+
+<p>OAuth 2.0 is the standard for delegated authorization. The pattern is everywhere: "Sign in with Google", "Connect your Slack", "Authorize Stripe", any third-party integration on the modern web.</p>
+
+<h2 id="the-four-roles">The four roles</h2>
+<ul>
+<li><strong>Resource Owner:</strong> the user who owns the data.</li>
+<li><strong>Client:</strong> the app that wants access.</li>
+<li><strong>Authorization Server:</strong> issues tokens after the user consents (Google, Auth0, Okta).</li>
+<li><strong>Resource Server:</strong> hosts the protected data and accepts tokens (Google's contacts API).</li>
+</ul>
+
+<h2 id="the-authorization-code-flow">The Authorization Code flow</h2>
+<p>This is the main flow you should know. It is what every web app uses.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="420" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">OAuth 2.0 Authorization Code Flow</text>
+
+  <!-- Lanes -->
+  <g font-family="Inter,sans-serif" font-weight="600" font-size="13">
+    <text x="80" y="70" text-anchor="middle" fill="#7c5cff">User</text>
+    <text x="280" y="70" text-anchor="middle" fill="#22d3ee">App (Client)</text>
+    <text x="500" y="70" text-anchor="middle" fill="#fbbf24">Auth Server</text>
+    <text x="720" y="70" text-anchor="middle" fill="#22c55e">Resource Server</text>
+  </g>
+
+  <!-- Vertical lines -->
+  <line x1="80" y1="80" x2="80" y2="380" stroke="#3a3f4b" stroke-dasharray="3,3"/>
+  <line x1="280" y1="80" x2="280" y2="380" stroke="#3a3f4b" stroke-dasharray="3,3"/>
+  <line x1="500" y1="80" x2="500" y2="380" stroke="#3a3f4b" stroke-dasharray="3,3"/>
+  <line x1="720" y1="80" x2="720" y2="380" stroke="#3a3f4b" stroke-dasharray="3,3"/>
+
+  <!-- Step 1: click connect -->
+  <path d="M 80 110 L 280 110" stroke="#7c5cff" stroke-width="2"/>
+  <polygon points="280,110 272,106 272,114" fill="#7c5cff"/>
+  <text x="180" y="105" text-anchor="middle" fill="#9aa3b2" font-size="11">1. Click "Connect Google"</text>
+
+  <!-- Step 2: redirect -->
+  <path d="M 280 145 L 500 145" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="500,145 492,141 492,149" fill="#22d3ee"/>
+  <text x="390" y="140" text-anchor="middle" fill="#9aa3b2" font-size="11">2. Redirect with client_id, scope</text>
+
+  <!-- Step 3: user logs in + consent -->
+  <path d="M 500 180 L 80 180" stroke="#fbbf24" stroke-width="2"/>
+  <polygon points="80,180 88,176 88,184" fill="#fbbf24"/>
+  <text x="290" y="175" text-anchor="middle" fill="#9aa3b2" font-size="11">3. Login + consent screen</text>
+
+  <!-- Step 4: redirect with code -->
+  <path d="M 80 215 L 280 215" stroke="#7c5cff" stroke-width="2"/>
+  <polygon points="280,215 272,211 272,219" fill="#7c5cff"/>
+  <text x="180" y="210" text-anchor="middle" fill="#9aa3b2" font-size="11">4. Redirect to app with ?code=xyz</text>
+
+  <!-- Step 5: exchange code -->
+  <path d="M 280 250 L 500 250" stroke="#22d3ee" stroke-width="2"/>
+  <polygon points="500,250 492,246 492,254" fill="#22d3ee"/>
+  <text x="390" y="245" text-anchor="middle" fill="#9aa3b2" font-size="11">5. POST code + client_secret</text>
+
+  <!-- Step 6: tokens -->
+  <path d="M 500 285 L 280 285" stroke="#fbbf24" stroke-width="2"/>
+  <polygon points="280,285 288,281 288,289" fill="#fbbf24"/>
+  <text x="390" y="280" text-anchor="middle" fill="#9aa3b2" font-size="11">6. Access token + refresh token</text>
+
+  <!-- Step 7: API call -->
+  <path d="M 280 320 L 720 320" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="720,320 712,316 712,324" fill="#22c55e"/>
+  <text x="500" y="315" text-anchor="middle" fill="#9aa3b2" font-size="11">7. GET /api with Authorization: Bearer &lt;token&gt;</text>
+
+  <!-- Step 8: data -->
+  <path d="M 720 355 L 280 355" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="280,355 288,351 288,359" fill="#22c55e"/>
+  <text x="500" y="350" text-anchor="middle" fill="#9aa3b2" font-size="11">8. Data</text>
+</svg>
+</div>
+
+<p>The reason for the two-step (code first, then exchange for token) is that the code travels through the user's browser where it might be intercepted, but the token never does. The token exchange happens server-to-server with the client_secret, which proves the app is who it says it is.</p>
+
+<h2 id="refresh-tokens">Refresh tokens</h2>
+<p>Access tokens are short-lived (usually 15 minutes to 1 hour) so that if one leaks, the damage window is small. Refresh tokens are long-lived (days to months) and used only to get new access tokens. Store refresh tokens carefully — they are essentially long-term credentials.</p>
+
+<h2 id="what-is-a-jwt">What is a JWT</h2>
+<p>JSON Web Token. A self-contained token format. Three base64-encoded parts separated by dots: header, payload, signature.</p>
+<pre><code>eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiIsImV4cCI6MTcxNDk5OTk5OX0.signature</code></pre>
+<p>Decoded payload looks like:</p>
+<pre><code>{"sub": "42", "exp": 1714999999, "role": "admin"}</code></pre>
+<p>The signature is computed over the header and payload using either a shared secret (HS256) or an asymmetric key pair (RS256). Anyone can read a JWT (it is just base64), but only someone with the signing key can produce a valid one.</p>
+
+<h2 id="why-jwts-are-popular-and-where-they-fail">Why JWTs are popular and where they fail</h2>
+<p>JWTs are popular because they are stateless. The server does not need to look up a session. It just verifies the signature, reads the claims, and trusts them. This scales horizontally because any server can validate any token.</p>
+
+<p>The downside is revocation. With a session in a database, you can delete it and the user is logged out instantly. With a JWT, the token is valid until it expires, no matter what. The standard mitigations are short expiry plus refresh tokens, or maintaining a denylist of revoked JWTs (which sort of defeats the stateless benefit). For high-security systems, opaque tokens with a database lookup are still the safer choice.</p>
+
+<div class="callout">
+<strong>Common mistake:</strong> Storing JWTs in localStorage. They are vulnerable to XSS. Prefer httpOnly secure cookies for browser apps. Even better, follow the BFF (backend-for-frontend) pattern where the JWT lives only on the server and the browser holds an opaque session cookie.
+</div>
+
+    <div class="prev-next">
+      <a href="auth-vs-authz.html"><div class="label">← Previous</div><div class="title">Authentication vs Authorization</div></a>
+      <a class="right" href="api-security.html"><div class="label">Next →</div><div class="title">API Security</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#what-problem-oauth-solves">What problem OAuth solves</a></li><li class="toc-h2"><a href="#the-four-roles">The four roles</a></li><li class="toc-h2"><a href="#the-authorization-code-flow">The Authorization Code flow</a></li><li class="toc-h2"><a href="#refresh-tokens">Refresh tokens</a></li><li class="toc-h2"><a href="#what-is-a-jwt">What is a JWT</a></li><li class="toc-h2"><a href="#why-jwts-are-popular-and-where-they-fail">Why JWTs are popular and where they fail</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

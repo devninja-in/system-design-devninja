@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design a URL Shortener | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design a URL shortener like Bitly. The classic system design warm-up. Looks simple, but it forces you to think about ID generation, write-heavy vs read-heavy traffic, caching, and analytics at scale.">
+<meta property="og:title" content="Design a URL Shortener | System Design by DevNinja">
+<meta property="og:description" content="Design a URL shortener like Bitly. The classic system design warm-up. Looks simple, but it forces you to think about ID generation, write-heavy vs read-heavy traffic, caching, and analytics at scale.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="active" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design a URL Shortener</span></div>
+    <h1>Design a URL Shortener</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design a URL shortener like Bitly. The classic system design warm-up. Looks simple, but it forces you to think about ID generation, write-heavy vs read-heavy traffic, caching, and analytics at scale.</p>
+    
+<h2 id="the-problem">The problem</h2>
+<p>Build a service where users paste a long URL and get back a short code. When someone hits the short URL, redirect them to the original. Stretch goals: analytics on clicks, custom aliases, expiration, link previews.</p>
+
+<h2 id="step-1-clarify-and-estimate">Step 1: clarify and estimate</h2>
+<p>In an interview, never start drawing boxes. Ask questions first. How many URLs created per day? How many redirects? How long are short codes? Custom aliases allowed? Analytics required?</p>
+<p>Reasonable assumptions for the exercise: 100 million new URLs per month (about 40 per second), 100x reads vs writes (so 4000 redirects per second), 7-character codes, 5 year retention. That gives us roughly 6 billion URLs total. Each row maybe 500 bytes, so around 3 TB of storage over 5 years. Easy.</p>
+
+<h2 id="step-2-api">Step 2: API</h2>
+<pre><code>POST /shorten
+  body: { "long_url": "https://...", "custom_alias": "..." }
+  response: { "short_url": "https://sd.in/aB3xZ9k" }
+
+GET /:code
+  → 301 redirect to long URL</code></pre>
+
+<h2 id="step-3-short-code-generation">Step 3: short code generation</h2>
+<p>Three real options.</p>
+
+<h3 id="hash-and-truncate">Hash and truncate</h3>
+<p>MD5 the URL, take 7 base62 chars. Simple but collisions happen. You need to check the database for the existing code and retry on conflict, which adds a read on every write.</p>
+
+<h3 id="random-collision-check">Random + collision check</h3>
+<p>Generate a random 7-char string, insert with unique constraint, retry on conflict. Probability of collision in 6 billion / 62^7 = 6 billion / 3.5 trillion is small, so retries are rare.</p>
+
+<h3 id="counter-and-base62-encode-recommended">Counter and base62 encode (recommended)</h3>
+<p>Maintain a global counter. For each new URL, increment the counter, base62 encode the result. Six billion fits in 6 base62 chars; 62^7 is 3.5 trillion which gives us decades of runway. No collision check, no retry. The trick is making the counter scale — use a distributed ticket server like Twitter's Snowflake, or pre-allocate batches of IDs to each application server (server gets 1000 IDs at a time, hands them out locally).</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="380" fill="transparent"/>
+  <text x="400" y="30" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">URL Shortener Architecture</text>
+
+  <!-- Client -->
+  <rect x="40" y="80" width="120" height="50" rx="8" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="100" y="110" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Client</text>
+
+  <!-- Load balancer -->
+  <rect x="200" y="80" width="120" height="50" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="260" y="110" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Load Balancer</text>
+
+  <!-- App servers -->
+  <rect x="360" y="60" width="120" height="40" rx="6" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="420" y="85" text-anchor="middle" fill="#e6e8ee" font-size="12">App server 1</text>
+  <rect x="360" y="110" width="120" height="40" rx="6" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="420" y="135" text-anchor="middle" fill="#e6e8ee" font-size="12">App server 2</text>
+
+  <!-- Counter -->
+  <rect x="540" y="60" width="120" height="40" rx="6" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="600" y="85" text-anchor="middle" fill="#e6e8ee" font-size="12">ID counter</text>
+
+  <!-- Cache -->
+  <rect x="540" y="120" width="120" height="40" rx="6" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="600" y="145" text-anchor="middle" fill="#e6e8ee" font-size="12">Redis cache</text>
+
+  <!-- DB -->
+  <rect x="700" y="60" width="80" height="100" rx="6" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+  <text x="740" y="100" text-anchor="middle" fill="#e6e8ee" font-size="12">DB</text>
+  <text x="740" y="120" text-anchor="middle" fill="#9aa3b2" font-size="10">(sharded</text>
+  <text x="740" y="135" text-anchor="middle" fill="#9aa3b2" font-size="10">by code)</text>
+
+  <!-- Analytics -->
+  <rect x="360" y="220" width="200" height="50" rx="8" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="460" y="240" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Kafka</text>
+  <text x="460" y="258" text-anchor="middle" fill="#9aa3b2" font-size="11">(click events)</text>
+
+  <rect x="600" y="220" width="180" height="50" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="690" y="240" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Analytics warehouse</text>
+  <text x="690" y="258" text-anchor="middle" fill="#9aa3b2" font-size="11">(BigQuery / ClickHouse)</text>
+
+  <!-- Arrows -->
+  <path d="M 160 105 L 200 105" stroke="#9aa3b2" stroke-width="2"/><polygon points="200,105 192,101 192,109" fill="#9aa3b2"/>
+  <path d="M 320 100 L 360 80" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 320 110 L 360 130" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 480 80 L 540 80" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 480 130 L 540 140" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 660 140 L 700 110" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 480 130 L 460 220" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <path d="M 560 245 L 600 245" stroke="#9aa3b2" stroke-width="2"/><polygon points="600,245 592,241 592,249" fill="#9aa3b2"/>
+</svg>
+</div>
+
+<h2 id="step-4-storage">Step 4: storage</h2>
+<p>Schema: <code>(short_code PRIMARY KEY, long_url, user_id, created_at, expires_at)</code>. Reads are exact-match on short_code, so a key-value store like DynamoDB, Cassandra, or even sharded MySQL works perfectly. Shard by hash of short_code so reads go to one node.</p>
+
+<h2 id="step-5-caching">Step 5: caching</h2>
+<p>Reads are hugely skewed. The top 1 percent of links get 90 percent of clicks. Cache hot codes in Redis with a TTL. Cache hit rate over 95 percent is realistic, which means the database mostly handles writes plus the long tail of cold reads.</p>
+
+<h2 id="step-6-analytics">Step 6: analytics</h2>
+<p>On every click, fire an event to Kafka with code, timestamp, IP, user agent, referrer. A separate consumer aggregates these into a warehouse for click-count queries. Do not write analytics inline with the redirect — you want the redirect path to be as fast as possible.</p>
+
+<h2 id="step-7-things-they-will-probe">Step 7: things they will probe</h2>
+<ul>
+<li><strong>Custom aliases:</strong> Insert with the chosen code, fail on conflict, let user pick another.</li>
+<li><strong>Expiration:</strong> Add expires_at. Background job removes expired rows, or check at read time.</li>
+<li><strong>Abuse prevention:</strong> Rate limit by IP on POST. Reject blacklisted target domains. Scan for malware via a service like Google Safe Browsing.</li>
+<li><strong>Hot keys:</strong> If one code goes massively viral, even Redis gets hot-keyed. Solution: replicate that key to multiple cache shards or move it to a CDN edge cache.</li>
+</ul>
+
+    <div class="prev-next">
+      <a href="monitoring-alerting.html"><div class="label">← Previous</div><div class="title">Monitoring and Alerting</div></a>
+      <a class="right" href="design-twitter-feed.html"><div class="label">Next →</div><div class="title">Design a Twitter-like News Feed</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-problem">The problem</a></li><li class="toc-h2"><a href="#step-1-clarify-and-estimate">Step 1: clarify and estimate</a></li><li class="toc-h2"><a href="#step-2-api">Step 2: API</a></li><li class="toc-h2"><a href="#step-3-short-code-generation">Step 3: short code generation</a></li><li class="toc-h3"><a href="#hash-and-truncate">Hash and truncate</a></li><li class="toc-h3"><a href="#random-collision-check">Random + collision check</a></li><li class="toc-h3"><a href="#counter-and-base62-encode-recommended">Counter and base62 encode (recommended)</a></li><li class="toc-h2"><a href="#step-4-storage">Step 4: storage</a></li><li class="toc-h2"><a href="#step-5-caching">Step 5: caching</a></li><li class="toc-h2"><a href="#step-6-analytics">Step 6: analytics</a></li><li class="toc-h2"><a href="#step-7-things-they-will-probe">Step 7: things they will probe</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

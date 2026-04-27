@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saga Pattern | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When a transaction spans multiple services, you can't use a single ACID transaction. The saga pattern coordinates the sequence and provides compensation steps for rollback.">
+<meta property="og:title" content="Saga Pattern | System Design by DevNinja">
+<meta property="og:description" content="When a transaction spans multiple services, you can't use a single ACID transaction. The saga pattern coordinates the sequence and provides compensation steps for rollback.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="active" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-microservices">Microservices and Architecture</a><span class="sep">/</span><span>Saga Pattern</span></div>
+    <h1>Saga Pattern</h1>
+    <div class="article-meta">Chapter 07 · Microservices and Architecture</div>
+    <p class="lede">When a transaction spans multiple services, you can't use a single ACID transaction. The saga pattern coordinates the sequence and provides compensation steps for rollback.</p>
+    
+<h2 id="the-distributed-transaction-problem">The distributed transaction problem</h2>
+<p>You're processing an order. You need to: charge the customer, reserve inventory, schedule shipping, send a confirmation email. Each lives in a different service with its own database. There is no single ACID transaction across them.</p>
+<p>Two-phase commit (2PC) tries to coordinate, but it locks resources, slows everything down, and breaks horribly under partition. Most modern systems avoid it.</p>
+<p>The saga pattern is the practical alternative.</p>
+
+<h2 id="the-idea">The idea</h2>
+<p>Break the long transaction into a sequence of local transactions. Each step does something and emits an event. The next step listens, does its thing, emits an event. If any step fails, run compensating transactions to undo the work done so far.</p>
+
+<h2 id="two-flavors">Two flavors</h2>
+<p><strong>Choreographed saga.</strong> No central coordinator. Each service listens for events and reacts. Pure event-driven. Pros: decentralized, no single point of failure. Cons: hard to see the full flow; debugging is painful.</p>
+<p><strong>Orchestrated saga.</strong> A central orchestrator (Temporal, Camunda, AWS Step Functions, or a custom service) tells each step what to do. Pros: clear flow, easier to debug, easier to add new steps. Cons: orchestrator becomes a critical service.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">SAGA WITH COMPENSATION</text>
+
+  <rect x="40" y="80" width="120" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="100" y="105" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">Charge card ✓</text>
+
+  <rect x="190" y="80" width="120" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="250" y="105" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">Reserve stock ✓</text>
+
+  <rect x="340" y="80" width="120" height="40" rx="6" fill="#11141b" stroke="#f87171"/>
+  <text x="400" y="105" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="12">Ship order ✗</text>
+
+  <rect x="490" y="80" width="120" height="40" rx="6" fill="#161a23" stroke="#6b7280"/>
+  <text x="550" y="105" text-anchor="middle" fill="#6b7280" font-family="Inter,sans-serif" font-size="12">Send email</text>
+
+  <line x1="160" y1="100" x2="190" y2="100" stroke="#34d399" marker-end="url(#sgA)"/>
+  <line x1="310" y1="100" x2="340" y2="100" stroke="#34d399" marker-end="url(#sgA)"/>
+
+  <text x="350" y="155" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12" font-weight="700">step 3 fails → run compensations →</text>
+
+  <rect x="40" y="180" width="120" height="40" rx="6" fill="#11141b" stroke="#fbbf24"/>
+  <text x="100" y="205" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12">Refund card</text>
+
+  <rect x="190" y="180" width="120" height="40" rx="6" fill="#11141b" stroke="#fbbf24"/>
+  <text x="250" y="205" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="12">Release stock</text>
+
+  <rect x="340" y="180" width="120" height="40" rx="6" fill="#161a23" stroke="#6b7280"/>
+  <text x="400" y="205" text-anchor="middle" fill="#6b7280" font-family="Inter,sans-serif" font-size="12">(nothing to undo)</text>
+
+  <line x1="310" y1="200" x2="160" y2="200" stroke="#fbbf24" marker-end="url(#sgB)"/>
+
+  <defs>
+    <marker id="sgA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#34d399"/></marker>
+    <marker id="sgB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#fbbf24"/></marker>
+  </defs>
+</svg>
+<div class="caption">If a step fails, run compensations in reverse to undo the previous successful steps.</div>
+</div>
+
+<h2 id="designing-compensations">Designing compensations</h2>
+<p>Each step needs an inverse. "Charge card" is undone by "refund card". "Reserve stock" by "release stock". "Send email" by, well, you can't unsend an email. Some actions have no real inverse; the saga has to either tolerate them or only do them at the very end.</p>
+<p>Compensations are not free transactions. A refund is not exactly a charge in reverse (fees, banking timing). The saga reaches a consistent end state, but not necessarily the original state.</p>
+
+<div class="callout warn">
+<strong>Idempotency is mandatory</strong>
+Steps and compensations might be retried. They must be idempotent. Charging the card twice or refunding twice is exactly the kind of bug that ruins trust.
+</div>
+
+<h2 id="when-to-use-sagas">When to use sagas</h2>
+<ul>
+<li>Multi-service business processes with clear failure semantics.</li>
+<li>Anywhere you'd previously have reached for a distributed transaction.</li>
+</ul>
+<p>When not to: simple CRUD, single-service work, anything truly atomic. Don't fan out a tiny operation just to use a saga.</p>
+
+<h2 id="tools">Tools</h2>
+<p>Temporal is the most popular orchestration platform today. It handles retries, timeouts, state, and resumption out of the box. AWS Step Functions for AWS-native shops. Camunda for BPMN-style workflows. For choreographed sagas, plain Kafka with careful event design.</p>
+
+<p>Sagas trade ACID for eventual consistency with explicit compensation. They're a heavier mental model than transactions but the only realistic option in distributed systems. Design the steps and compensations together; that's where the bugs hide.</p>
+
+    <div class="prev-next">
+      <a href="circuit-breaker.html"><div class="label">← Previous</div><div class="title">Circuit Breaker Pattern</div></a>
+      <a class="right" href="high-availability.html"><div class="label">Next →</div><div class="title">High Availability</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-distributed-transaction-problem">The distributed transaction problem</a></li><li class="toc-h2"><a href="#the-idea">The idea</a></li><li class="toc-h2"><a href="#two-flavors">Two flavors</a></li><li class="toc-h2"><a href="#designing-compensations">Designing compensations</a></li><li class="toc-h2"><a href="#when-to-use-sagas">When to use sagas</a></li><li class="toc-h2"><a href="#tools">Tools</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

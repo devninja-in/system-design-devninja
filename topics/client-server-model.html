@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Client-Server Model | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Almost every web system you will ever build is a client-server architecture. Understanding the roles, the boundary, and the cost of each round trip is the foundation everything else sits on.">
+<meta property="og:title" content="Client-Server Model | System Design by DevNinja">
+<meta property="og:description" content="Almost every web system you will ever build is a client-server architecture. Understanding the roles, the boundary, and the cost of each round trip is the foundation everything else sits on.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="active" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-networking">Networking and Communication</a><span class="sep">/</span><span>Client-Server Model</span></div>
+    <h1>Client-Server Model</h1>
+    <div class="article-meta">Chapter 02 · Networking and Communication</div>
+    <p class="lede">Almost every web system you will ever build is a client-server architecture. Understanding the roles, the boundary, and the cost of each round trip is the foundation everything else sits on.</p>
+    
+<h2 id="the-two-halves-of-every-system">The two halves of every system</h2>
+<p>The client-server model splits a system into two roles. The client makes requests. The server answers them. This sounds obvious, but the implications run deep. Almost every architectural decision you will make traces back to this split.</p>
+<p>The client is whatever the user touches. A browser, a mobile app, a desktop app, even another server acting as a client to a third service. Its job is to render an interface, capture user intent, and send it across the network. The client trusts nothing it has not verified itself.</p>
+<p>The server lives somewhere else. It holds the source of truth: the database, the business logic, the authoritative state. It does not trust the client. Every request is a stranger that must prove its identity and intent.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="60" y="80" width="160" height="120" rx="10" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+  <text x="140" y="110" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="14" font-weight="700">CLIENT</text>
+  <text x="140" y="135" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Browser / Mobile</text>
+  <text x="140" y="160" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">UI · Render · Validate</text>
+  <text x="140" y="180" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">Cache · Local state</text>
+
+  <rect x="480" y="80" width="160" height="120" rx="10" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="560" y="110" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">SERVER</text>
+  <text x="560" y="135" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Backend</text>
+  <text x="560" y="160" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">Logic · Auth · Storage</text>
+  <text x="560" y="180" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">Source of truth</text>
+
+  <line x1="220" y1="120" x2="480" y2="120" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow1)"/>
+  <text x="350" y="112" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="12">Request</text>
+
+  <line x1="480" y1="160" x2="220" y2="160" stroke="#7c5cff" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="350" y="180" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="12">Response</text>
+
+  <text x="350" y="240" text-anchor="middle" fill="#6b7280" font-family="Inter,sans-serif" font-size="11">Network: latency · cost · failure</text>
+
+  <defs>
+    <marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#7c5cff"/>
+    </marker>
+  </defs>
+</svg>
+<div class="caption">The client-server boundary. Every request crosses an unreliable network and pays in latency.</div>
+</div>
+
+<h2 id="the-boundary-is-everything">The boundary is everything</h2>
+<p>The line between client and server is the most expensive line in your system. Crossing it costs latency (often tens of milliseconds), can fail at any time, and exposes you to security threats. Senior engineers think hard about what crosses this line and how often.</p>
+<p>Three rules I drill into every junior engineer:</p>
+<ol>
+<li><strong>Minimize round trips.</strong> A page that needs 50 sequential API calls will feel slow no matter how fast each call is. Batch, prefetch, or restructure.</li>
+<li><strong>Never trust the client.</strong> Client-side validation is for UX. Server-side validation is for correctness and security. Both, always.</li>
+<li><strong>Push computation to where the data lives.</strong> If you need to filter 10,000 records to 10, do it on the server, not by sending all 10,000 to the client.</li>
+</ol>
+
+<h2 id="stateful-vs-stateless-servers">Stateful vs stateless servers</h2>
+<p>A stateful server remembers things between requests. Session state, in-memory caches, user-specific data. A stateless server does not. Each request brings everything the server needs to serve it.</p>
+<p>Stateless wins in 99% of modern web architectures because it scales horizontally for free. Any server can serve any request, so a load balancer can route freely. State, when needed, lives in shared infrastructure: databases, caches, session stores. The "server" is stateless; the system as a whole has state, but in dedicated places.</p>
+
+<h2 id="variations-on-the-theme">Variations on the theme</h2>
+<p><strong>Peer-to-peer.</strong> No fixed server, every node is both client and server. BitTorrent, blockchain. Resilient but harder to coordinate.</p>
+<p><strong>Push (server-initiated).</strong> Normally clients pull. WebSockets and Server-Sent Events let the server push, useful for real-time updates. We cover this in detail later.</p>
+<p><strong>Backend for Frontend (BFF).</strong> A server that exists specifically to shape data for one type of client. The mobile BFF returns lighter payloads than the web BFF, even though both talk to the same downstream services.</p>
+
+<div class="callout tip">
+<strong>Where new engineers go wrong</strong>
+Treating the network as if it's local memory. It is not. A network call is roughly a million times slower than a local function call and can fail. Code that loops over a list calling a remote API for each element is a textbook anti-pattern called the N+1 problem. Always batch.
+</div>
+
+<p>Once you internalize the client-server boundary as the most expensive thing in your design, you start making different decisions automatically. You batch. You cache. You design APIs to return more data per call. You think before each round trip. That is the mental model that scales with you.</p>
+
+    <div class="prev-next">
+      <a href="acid-vs-base.html"><div class="label">← Previous</div><div class="title">ACID vs BASE</div></a>
+      <a class="right" href="http-https.html"><div class="label">Next →</div><div class="title">HTTP and HTTPS</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-two-halves-of-every-system">The two halves of every system</a></li><li class="toc-h2"><a href="#the-boundary-is-everything">The boundary is everything</a></li><li class="toc-h2"><a href="#stateful-vs-stateless-servers">Stateful vs stateless servers</a></li><li class="toc-h2"><a href="#variations-on-the-theme">Variations on the theme</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

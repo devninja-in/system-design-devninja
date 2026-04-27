@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monitoring and Alerting | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Monitoring is watching what matters. Alerting is being woken up when something is actually broken. Doing both well requires picking the right signals and tuning aggressively to avoid alert fatigue.">
+<meta property="og:title" content="Monitoring and Alerting | System Design by DevNinja">
+<meta property="og:description" content="Monitoring is watching what matters. Alerting is being woken up when something is actually broken. Doing both well requires picking the right signals and tuning aggressively to avoid alert fatigue.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="active" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-observability">Observability</a><span class="sep">/</span><span>Monitoring and Alerting</span></div>
+    <h1>Monitoring and Alerting</h1>
+    <div class="article-meta">Chapter 10 · Observability</div>
+    <p class="lede">Monitoring is watching what matters. Alerting is being woken up when something is actually broken. Doing both well requires picking the right signals and tuning aggressively to avoid alert fatigue.</p>
+    
+<h2 id="monitoring-vs-alerting">Monitoring vs alerting</h2>
+<p>Monitoring is the continuous collection and visualization of system signals. Alerting is the subset of monitoring rules that produce a notification (page, email, Slack ping) when something crosses a threshold. Every alert should be tied to a metric you are monitoring, but most monitored metrics will not produce alerts. Dashboards are for humans actively investigating. Alerts are for telling humans there is something to investigate.</p>
+
+<h2 id="the-four-golden-signals">The four golden signals</h2>
+<p>Adopted widely from Google's SRE book. If you have nothing else, monitor these four for every user-facing service.</p>
+
+<table>
+<thead><tr><th>Signal</th><th>What it tells you</th><th>Example metric</th></tr></thead>
+<tbody>
+<tr><td>Latency</td><td>How long requests take</td><td>p50, p95, p99 response time</td></tr>
+<tr><td>Traffic</td><td>How much demand</td><td>requests per second</td></tr>
+<tr><td>Errors</td><td>Failure rate</td><td>5xx rate, error rate per endpoint</td></tr>
+<tr><td>Saturation</td><td>How full your resources are</td><td>CPU, memory, disk, connection pool usage</td></tr>
+</tbody>
+</table>
+
+<p>Note that "average" latency is mostly useless. Always look at percentiles. p99 latency tells you the experience of your worst-served 1 percent of users, which is often where outages start.</p>
+
+<h2 id="symptom-based-alerting">Symptom-based alerting</h2>
+<p>The cardinal rule: alert on symptoms users feel, not on causes you imagine. If you alert on "CPU is 90 percent", you might page in the middle of the night for something that is not actually a problem (some workloads are CPU-saturated by design). If you alert on "p99 latency exceeded SLO" or "error rate is climbing", you only page when users are actually being hurt.</p>
+
+<p>The exception: leading indicators that always precede user impact. "Disk will be full in 4 hours" is fine to alert on even if no user has noticed yet, because by the time they notice, it is too late.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="760" height="340" fill="transparent"/>
+  <text x="380" y="30" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Alert Severity Pyramid</text>
+
+  <!-- Pyramid -->
+  <polygon points="380,70 480,140 280,140" fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2"/>
+  <text x="380" y="115" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="700">Page</text>
+  <text x="380" y="132" text-anchor="middle" fill="#9aa3b2" font-size="11">Wake someone up</text>
+
+  <polygon points="280,140 480,140 540,210 220,210" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="380" y="180" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Ticket</text>
+  <text x="380" y="200" text-anchor="middle" fill="#9aa3b2" font-size="11">Look at it during business hours</text>
+
+  <polygon points="220,210 540,210 620,290 140,290" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="380" y="250" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="700">Dashboard / Log</text>
+  <text x="380" y="272" text-anchor="middle" fill="#9aa3b2" font-size="11">Check during investigation</text>
+
+  <text x="60" y="160" fill="#ef4444" font-size="12" font-weight="600">High urgency</text>
+  <text x="60" y="178" fill="#9aa3b2" font-size="11">User impact now</text>
+
+  <text x="630" y="290" fill="#22d3ee" font-size="12" font-weight="600">Low urgency</text>
+  <text x="630" y="308" fill="#9aa3b2" font-size="11">Context only</text>
+</svg>
+</div>
+
+<h2 id="tuning-to-avoid-alert-fatigue">Tuning to avoid alert fatigue</h2>
+<p>The biggest failure mode of an alerting system is too many alerts. When the on-call gets paged 30 times a night, they stop reading them. They stop investigating. The boy-who-cried-wolf effect kicks in and the one alert that actually mattered gets ignored.</p>
+
+<p>Rules I have seen work in practice. Every page must be actionable — if the on-call can not do anything about it, it is not a page. Every page must have a runbook — link a doc that says what to check, what to do. Track noise — count alerts per week, retro the ones that did not require action, tune them out. Use multi-window alerts — fire only if the condition holds for at least N minutes, to ignore brief spikes.</p>
+
+<h2 id="slos-and-error-budgets">SLOs and error budgets</h2>
+<p>An SLO (Service Level Objective) is your internal availability or performance goal. Say 99.9 percent of requests succeed in under 200 ms. The error budget is the inverse: 0.1 percent of requests can fail or be slow. If you are well within budget, you can ship risky features. If you have burned through it, you stop and focus on stability. This frames alerting nicely: you do not alert on "any error", you alert on "burning the error budget too fast".</p>
+
+<h2 id="the-on-call-rotation">The on-call rotation</h2>
+<p>Production systems need someone to respond when things break. A healthy rotation has at least 5 people so each person is on call about a week per month. Hand-offs include reading recent alerts and ongoing issues. The post-incident review is mandatory, blameless, and produces concrete action items. Burnout from on-call is a real cost; if your rotation is breaking people, you have an alerting problem to fix, not a tougher engineer to hire.</p>
+
+<div class="callout">
+<strong>If I had to give one rule:</strong> the only thing that should ever page a human is "users are being hurt and only a human can fix it". Anything else is a ticket, a dashboard, or an automated remediation. Protect the on-call's sleep like it is sacred, because it is.
+</div>
+
+    <div class="prev-next">
+      <a href="logging-metrics-tracing.html"><div class="label">← Previous</div><div class="title">Logging, Metrics, and Tracing</div></a>
+      <a class="right" href="design-url-shortener.html"><div class="label">Next →</div><div class="title">Design a URL Shortener</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#monitoring-vs-alerting">Monitoring vs alerting</a></li><li class="toc-h2"><a href="#the-four-golden-signals">The four golden signals</a></li><li class="toc-h2"><a href="#symptom-based-alerting">Symptom-based alerting</a></li><li class="toc-h2"><a href="#tuning-to-avoid-alert-fatigue">Tuning to avoid alert fatigue</a></li><li class="toc-h2"><a href="#slos-and-error-budgets">SLOs and error budgets</a></li><li class="toc-h2"><a href="#the-on-call-rotation">The on-call rotation</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

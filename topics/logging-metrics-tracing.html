@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logging, Metrics, and Tracing | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The three pillars of observability are logs, metrics, and traces. Each tells you a different kind of story about what your system is doing. Used together they let you debug things you have never seen before.">
+<meta property="og:title" content="Logging, Metrics, and Tracing | System Design by DevNinja">
+<meta property="og:description" content="The three pillars of observability are logs, metrics, and traces. Each tells you a different kind of story about what your system is doing. Used together they let you debug things you have never seen before.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="active" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-observability">Observability</a><span class="sep">/</span><span>Logging, Metrics, and Tracing</span></div>
+    <h1>Logging, Metrics, and Tracing</h1>
+    <div class="article-meta">Chapter 10 · Observability</div>
+    <p class="lede">The three pillars of observability are logs, metrics, and traces. Each tells you a different kind of story about what your system is doing. Used together they let you debug things you have never seen before.</p>
+    
+<h2 id="why-three-pillars">Why three pillars</h2>
+<p>Monitoring tells you when something is wrong. Observability tells you why. The difference matters: monitoring is about predefined questions ("is CPU high?"), observability is about being able to answer questions you did not anticipate ("why did this specific user's checkout fail?"). To get there, you need three different types of data, and each one is good at a different thing.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="760" height="340" fill="transparent"/>
+  <text x="380" y="30" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Three Pillars of Observability</text>
+
+  <!-- Logs -->
+  <rect x="60" y="70" width="200" height="220" rx="12" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="160" y="100" text-anchor="middle" fill="#7c5cff" font-size="16" font-weight="700">Logs</text>
+  <text x="160" y="125" text-anchor="middle" fill="#e6e8ee" font-size="12">"What happened?"</text>
+  <line x1="80" y1="140" x2="240" y2="140" stroke="#3a3f4b"/>
+  <text x="160" y="160" text-anchor="middle" fill="#9aa3b2" font-size="11">Discrete events with</text>
+  <text x="160" y="176" text-anchor="middle" fill="#9aa3b2" font-size="11">timestamps and context</text>
+  <text x="160" y="210" text-anchor="middle" fill="#22d3ee" font-size="11" font-family="JetBrains Mono">2026-04-27T10:00:01</text>
+  <text x="160" y="226" text-anchor="middle" fill="#22d3ee" font-size="11" font-family="JetBrains Mono">level=error msg="db</text>
+  <text x="160" y="242" text-anchor="middle" fill="#22d3ee" font-size="11" font-family="JetBrains Mono">timeout" user=42</text>
+  <text x="160" y="270" text-anchor="middle" fill="#9aa3b2" font-size="11">Best for: debugging</text>
+
+  <!-- Metrics -->
+  <rect x="280" y="70" width="200" height="220" rx="12" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="380" y="100" text-anchor="middle" fill="#22d3ee" font-size="16" font-weight="700">Metrics</text>
+  <text x="380" y="125" text-anchor="middle" fill="#e6e8ee" font-size="12">"How often / how much?"</text>
+  <line x1="300" y1="140" x2="460" y2="140" stroke="#3a3f4b"/>
+  <text x="380" y="160" text-anchor="middle" fill="#9aa3b2" font-size="11">Numeric values over</text>
+  <text x="380" y="176" text-anchor="middle" fill="#9aa3b2" font-size="11">time, aggregatable</text>
+
+  <!-- Mini chart -->
+  <polyline points="305,250 320,235 335,240 350,225 365,230 380,215 395,220 410,210 425,225 440,215 455,210" fill="none" stroke="#22d3ee" stroke-width="2"/>
+  <text x="380" y="270" text-anchor="middle" fill="#9aa3b2" font-size="11">Best for: dashboards</text>
+
+  <!-- Traces -->
+  <rect x="500" y="70" width="200" height="220" rx="12" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="600" y="100" text-anchor="middle" fill="#22c55e" font-size="16" font-weight="700">Traces</text>
+  <text x="600" y="125" text-anchor="middle" fill="#e6e8ee" font-size="12">"How did a request flow?"</text>
+  <line x1="520" y1="140" x2="680" y2="140" stroke="#3a3f4b"/>
+  <text x="600" y="160" text-anchor="middle" fill="#9aa3b2" font-size="11">End-to-end path of</text>
+  <text x="600" y="176" text-anchor="middle" fill="#9aa3b2" font-size="11">one request across services</text>
+
+  <!-- Mini gantt -->
+  <rect x="520" y="200" width="160" height="8" fill="#22c55e"/>
+  <rect x="535" y="215" width="100" height="8" fill="#22d3ee"/>
+  <rect x="545" y="230" width="60" height="8" fill="#7c5cff"/>
+  <rect x="635" y="230" width="35" height="8" fill="#fbbf24"/>
+  <text x="600" y="270" text-anchor="middle" fill="#9aa3b2" font-size="11">Best for: latency hunts</text>
+</svg>
+</div>
+
+<h2 id="logs">Logs</h2>
+<p>Logs are timestamped events. Plain text traditionally, structured JSON ideally. They tell you what happened, when, and to whom. The shift to structured logs was huge — instead of grepping unstructured strings, you can query <code>level=error AND user_id=42</code> like a database.</p>
+
+<p>Best practices: log at boundaries (request in, request out, external call in, external call out), include request IDs so you can correlate across services, never log secrets, sample high-volume logs. Tools: ELK stack (Elasticsearch + Logstash + Kibana), Loki, Datadog, Splunk.</p>
+
+<h2 id="metrics">Metrics</h2>
+<p>Metrics are numeric measurements over time. Counters (total requests), gauges (current memory), histograms (request latency distribution). They are cheap to store at scale because they are aggregated. You typically have one number per metric per time bucket per dimension, not one entry per event.</p>
+
+<p>The four golden signals from the SRE book: latency, traffic, errors, saturation. If you only track four things, track these. Tools: Prometheus, Graphite, InfluxDB, Datadog. Visualization: Grafana is the de facto standard.</p>
+
+<h2 id="traces">Traces</h2>
+<p>A trace follows a single request as it travels through your system. Each step (a span) has a start time, an end time, and a parent. Visualize as a flame graph or gantt and you can see exactly where time is spent.</p>
+
+<p>The reason traces matter so much in microservices: a slow request might involve 20 services. Logs and metrics tell you something is slow, but only traces tell you which hop is the bottleneck. The standard now is OpenTelemetry — vendor-neutral SDKs that emit traces in a common format. Backends include Jaeger, Zipkin, Honeycomb, Datadog APM, Tempo.</p>
+
+<h2 id="how-they-work-together">How they work together</h2>
+<p>You see a metric spike in error rate. You drill down to the affected service. You pull traces for failed requests during that window. You see the failures cluster in one downstream call. You pull logs for that specific call and see a database timeout. Three pillars, one investigation. Without all three, you would either know something is broken without knowing what (only metrics), drown in irrelevant data (only logs), or have no aggregated view at all (only traces).</p>
+
+<div class="callout">
+<strong>Always include a correlation ID:</strong> Generate a request ID at the edge, propagate it through every service via a header (often <code>X-Request-Id</code> or W3C trace-context), and include it in every log line. This single habit makes debugging cross-service problems a hundred times easier.
+</div>
+
+    <div class="prev-next">
+      <a href="api-security.html"><div class="label">← Previous</div><div class="title">API Security</div></a>
+      <a class="right" href="monitoring-alerting.html"><div class="label">Next →</div><div class="title">Monitoring and Alerting</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-three-pillars">Why three pillars</a></li><li class="toc-h2"><a href="#logs">Logs</a></li><li class="toc-h2"><a href="#metrics">Metrics</a></li><li class="toc-h2"><a href="#traces">Traces</a></li><li class="toc-h2"><a href="#how-they-work-together">How they work together</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design a Distributed Rate Limiter | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design a distributed rate limiter that enforces limits across many servers in real time. The hard part is not the algorithm, it is making it consistent and fast across a fleet.">
+<meta property="og:title" content="Design a Distributed Rate Limiter | System Design by DevNinja">
+<meta property="og:description" content="Design a distributed rate limiter that enforces limits across many servers in real time. The hard part is not the algorithm, it is making it consistent and fast across a fleet.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="active" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design a Distributed Rate Limiter</span></div>
+    <h1>Design a Distributed Rate Limiter</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design a distributed rate limiter that enforces limits across many servers in real time. The hard part is not the algorithm, it is making it consistent and fast across a fleet.</p>
+    
+<h2 id="problem">Problem</h2>
+<p>Build a service that enforces rate limits like "1000 requests per minute per API key" across a fleet of API servers. Every request consults the limiter before being served. The limiter must be fast (sub-millisecond), accurate (no leaking past the limit), and survive failures.</p>
+
+<h2 id="requirements-check">Requirements check</h2>
+<p>Functional: enforce per-API-key, per-IP, per-user, per-endpoint limits. Different limits for different tiers. Return 429 with Retry-After when limited. Non-functional: sub-millisecond p99 latency, 100K+ requests per second, available even when one node fails.</p>
+
+<h2 id="where-it-lives">Where it lives</h2>
+<p>Two main spots: in the API gateway (edge), or as a middleware library in each service. The gateway pattern is more common because it covers everything uniformly. Either way, the actual counting state lives in a shared store so all instances see the same numbers.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="360" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Distributed Rate Limiter</text>
+
+  <!-- Clients -->
+  <g>
+    <rect x="40" y="80" width="100" height="36" rx="6" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="1.5"/>
+    <text x="90" y="103" text-anchor="middle" fill="#e6e8ee" font-size="12">Client A</text>
+    <rect x="40" y="130" width="100" height="36" rx="6" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="1.5"/>
+    <text x="90" y="153" text-anchor="middle" fill="#e6e8ee" font-size="12">Client B</text>
+    <rect x="40" y="180" width="100" height="36" rx="6" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="1.5"/>
+    <text x="90" y="203" text-anchor="middle" fill="#e6e8ee" font-size="12">Client C</text>
+  </g>
+
+  <!-- Gateways -->
+  <g>
+    <rect x="220" y="60" width="140" height="46" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+    <text x="290" y="88" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">API Gateway 1</text>
+    <rect x="220" y="118" width="140" height="46" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+    <text x="290" y="146" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">API Gateway 2</text>
+    <rect x="220" y="176" width="140" height="46" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+    <text x="290" y="204" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">API Gateway 3</text>
+  </g>
+
+  <!-- Redis cluster -->
+  <g>
+    <rect x="440" y="80" width="180" height="160" rx="10" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-width="2"/>
+    <text x="530" y="105" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="700">Redis Cluster</text>
+    <text x="530" y="125" text-anchor="middle" fill="#9aa3b2" font-size="11">(sharded by API key)</text>
+
+    <rect x="455" y="140" width="50" height="40" rx="4" fill="rgba(239,68,68,0.15)" stroke="#ef4444"/>
+    <text x="480" y="164" text-anchor="middle" fill="#e6e8ee" font-size="11">node 1</text>
+    <rect x="510" y="140" width="50" height="40" rx="4" fill="rgba(239,68,68,0.15)" stroke="#ef4444"/>
+    <text x="535" y="164" text-anchor="middle" fill="#e6e8ee" font-size="11">node 2</text>
+    <rect x="565" y="140" width="50" height="40" rx="4" fill="rgba(239,68,68,0.15)" stroke="#ef4444"/>
+    <text x="590" y="164" text-anchor="middle" fill="#e6e8ee" font-size="11">node 3</text>
+
+    <text x="530" y="215" text-anchor="middle" fill="#9aa3b2" font-size="10" font-family="JetBrains Mono">INCR rate:apikey:minute-12345</text>
+  </g>
+
+  <!-- Backend -->
+  <rect x="680" y="120" width="100" height="80" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="730" y="155" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Backend</text>
+  <text x="730" y="175" text-anchor="middle" fill="#9aa3b2" font-size="11">services</text>
+
+  <!-- Arrows -->
+  <path d="M 140 100 L 220 80" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 140 150 L 220 140" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 140 200 L 220 200" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 360 80 L 440 130" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 360 140 L 440 160" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 360 200 L 440 190" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 620 160 L 680 160" stroke="#9aa3b2" stroke-width="2"/>
+  <polygon points="680,160 672,156 672,164" fill="#9aa3b2"/>
+
+  <text x="400" y="320" text-anchor="middle" fill="#9aa3b2" font-size="12">Every gateway shares the same Redis state, so limits hold across the fleet</text>
+</svg>
+</div>
+
+<h2 id="the-algorithm">The algorithm</h2>
+<p>Token bucket is the most flexible. Sliding window counter is more accurate for hard limits. Fixed window is simplest. We covered all four in the rate limiting topic. For this design, let's go with sliding window counter using Redis.</p>
+
+<p>Per request, run a Lua script atomically on Redis (Lua scripts in Redis are atomic):</p>
+<pre><code>-- KEYS[1] = "rate:apikey:abc"
+-- ARGV[1] = current time in seconds
+-- ARGV[2] = window size in seconds (60)
+-- ARGV[3] = limit (1000)
+local count = redis.call('ZCOUNT', KEYS[1], ARGV[1] - ARGV[2], '+inf')
+if count >= tonumber(ARGV[3]) then
+  return {0, count}  -- denied
+end
+redis.call('ZADD', KEYS[1], ARGV[1], ARGV[1])
+redis.call('EXPIRE', KEYS[1], ARGV[2] * 2)
+return {1, count + 1}  -- allowed</code></pre>
+<p>This uses a sorted set of timestamps and counts how many are in the current window. Adds the current request's timestamp on success. Sets a TTL to clean up dead keys.</p>
+
+<h2 id="sharding-redis">Sharding Redis</h2>
+<p>One Redis instance handles maybe 100K ops per second. For higher throughput, shard by API key. Each gateway hashes the API key and routes to the right shard. Hot keys (one super-active customer) can exceed a single shard's capacity. Solution: split that key across N pseudo-keys and aggregate, accepting slight inaccuracy.</p>
+
+<h2 id="failure-handling">Failure handling</h2>
+<p>What happens if Redis is unreachable? Two strategies. Fail open (allow the request) — easier on users but lets bad actors through. Fail closed (deny the request) — safer but punishes everyone. Most companies fail open with circuit breakers and alarming. Some sensitive endpoints (login, payments) fail closed.</p>
+
+<h2 id="approximate-limits">Approximate limits</h2>
+<p>If you can tolerate slight slop, you can dramatically reduce the cost. Each gateway holds a local counter that syncs to Redis every 100 ms. Limits are enforced approximately — a customer might briefly exceed by N gateways' worth of slack, but the average over time is correct. This pattern (approximate counters with periodic reconciliation) scales to insanely high request rates.</p>
+
+<div class="callout">
+<strong>Most production rate limiters are slightly inaccurate by design.</strong> Trying to be perfectly exact at scale costs latency and availability that nobody actually wants. Aim for close-enough with safety margins.
+</div>
+
+    <div class="prev-next">
+      <a href="design-twitter-feed.html"><div class="label">← Previous</div><div class="title">Design a Twitter-like News Feed</div></a>
+      <a class="right" href="design-whatsapp.html"><div class="label">Next →</div><div class="title">Design WhatsApp / Messaging Service</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#problem">Problem</a></li><li class="toc-h2"><a href="#requirements-check">Requirements check</a></li><li class="toc-h2"><a href="#where-it-lives">Where it lives</a></li><li class="toc-h2"><a href="#the-algorithm">The algorithm</a></li><li class="toc-h2"><a href="#sharding-redis">Sharding Redis</a></li><li class="toc-h2"><a href="#failure-handling">Failure handling</a></li><li class="toc-h2"><a href="#approximate-limits">Approximate limits</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

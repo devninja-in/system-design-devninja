@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Horizontal vs Vertical Scaling | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Scaling vertically means a bigger machine. Scaling horizontally means more machines. Both are valid, both have limits. Modern systems lean horizontal because there is no biggest machine.">
+<meta property="og:title" content="Horizontal vs Vertical Scaling | System Design by DevNinja">
+<meta property="og:description" content="Scaling vertically means a bigger machine. Scaling horizontally means more machines. Both are valid, both have limits. Modern systems lean horizontal because there is no biggest machine.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="active" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-scaling">Scaling Systems</a><span class="sep">/</span><span>Horizontal vs Vertical Scaling</span></div>
+    <h1>Horizontal vs Vertical Scaling</h1>
+    <div class="article-meta">Chapter 04 · Scaling Systems</div>
+    <p class="lede">Scaling vertically means a bigger machine. Scaling horizontally means more machines. Both are valid, both have limits. Modern systems lean horizontal because there is no biggest machine.</p>
+    
+<h2 id="the-two-ways-to-handle-more-load">The two ways to handle more load</h2>
+<p>When your single server can no longer keep up, you have exactly two options. Make the server bigger (vertical scaling, also called scale up). Or add more servers (horizontal scaling, also called scale out).</p>
+<p>That's it. Every other technique you will read about (load balancing, sharding, replication) is in service of one of these two strategies.</p>
+
+<h2 id="vertical-scaling">Vertical scaling</h2>
+<p>You take your existing server and upgrade. More CPU. More RAM. Faster disk. Your code does not change. The application is unaware. The database, the cache, the API server, all just get more headroom.</p>
+<p><strong>Pros:</strong> simple. No code changes. No new failure modes. The pre-cloud default.</p>
+<p><strong>Cons:</strong> there is a ceiling. The biggest single machine in AWS is finite. And expensive (nonlinear cost; doubling capacity often more than doubles the price). Single point of failure: if the one big box dies, you are completely down.</p>
+
+<h2 id="horizontal-scaling">Horizontal scaling</h2>
+<p>You run many servers in parallel, each handling a fraction of the load. A load balancer distributes incoming requests. Need more capacity? Spin up another server. Done.</p>
+<p><strong>Pros:</strong> no upper limit (or very high one). Resilient: lose one server, the others keep going. Often cheaper at scale.</p>
+<p><strong>Cons:</strong> your application must support it. Stateless servers (covered later) are easy. Anything with shared state (sessions, in-memory caches, sticky data) needs work to scale horizontally.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="180" y="30" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="14" font-weight="700">VERTICAL — bigger box</text>
+
+  <rect x="120" y="80" width="120" height="60" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="115" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="14">2 CPU · 8 GB</text>
+
+  <text x="180" y="170" text-anchor="middle" fill="#6b7280">↓</text>
+
+  <rect x="80" y="180" width="200" height="80" rx="8" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+  <text x="180" y="225" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="14">32 CPU · 128 GB</text>
+
+  <text x="520" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">HORIZONTAL — more boxes</text>
+
+  <rect x="450" y="80" width="60" height="50" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="480" y="110" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">srv 1</text>
+  <rect x="520" y="80" width="60" height="50" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="550" y="110" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">srv 2</text>
+
+  <text x="520" y="160" text-anchor="middle" fill="#6b7280">↓</text>
+
+  <rect x="380" y="180" width="60" height="50" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="410" y="210" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">srv 1</text>
+  <rect x="450" y="180" width="60" height="50" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="480" y="210" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">srv 2</text>
+  <rect x="520" y="180" width="60" height="50" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="550" y="210" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">srv 3</text>
+  <rect x="590" y="180" width="60" height="50" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="620" y="210" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">srv 4</text>
+</svg>
+<div class="caption">Vertical adds capacity to one machine. Horizontal adds more machines.</div>
+</div>
+
+<h2 id="the-reality-most-systems-do-both">The reality: most systems do both</h2>
+<p>Even the most horizontal system has servers that are individually beefy. A typical setup: vertical-scale each node to a sensible size (say 8-16 cores, 32-64 GB), then horizontally scale by adding more of those nodes. The vertical helps avoid coordination overhead from too many tiny nodes; the horizontal removes the ceiling.</p>
+<p>Databases are an interesting middle ground. Postgres scales vertically by default, with read replicas adding horizontal read scale. To horizontally scale writes, you shard. Each shard is itself a vertically scaled instance with its own replicas. Layered.</p>
+
+<h2 id="stateless-services-the-prerequisite-for-horizontal">Stateless services: the prerequisite for horizontal</h2>
+<p>If your service stores state in memory (sessions, caches, counters) and that state is unique to each server, horizontal scaling breaks. Server A holds your session. The load balancer sends your next request to server B. You appear logged out.</p>
+<p>The fix: pull state out of the application servers and into shared infrastructure (Redis for sessions, distributed cache for cached data, database for everything else). Now any server can serve any request.</p>
+
+<div class="callout tip">
+<strong>The right starting point</strong>
+Greenfield application? Build it stateless from day one. The cost is small upfront and saves a painful refactor when traffic grows. Existing monolith with state? Plan a migration toward stateless before the urgency forces a bad rewrite.
+</div>
+
+<h2 id="auto-scaling">Auto-scaling</h2>
+<p>The cloud lets you horizontally scale automatically. Set rules: when CPU is over 70% for 5 minutes, add a server. When CPU is under 30% for 10 minutes, remove one. AWS Auto Scaling Groups, Kubernetes HPA, GCP Managed Instance Groups all do this.</p>
+<p>Auto-scaling sounds magic. It is mostly fine, but watch for: scale-up lag (it takes minutes to spin up a new server), thundering herd (everyone scales out at the same time), and autoscaler oscillation (scale up, scale down, repeat). Tune carefully.</p>
+
+<h2 id="the-senior-choice">The senior choice</h2>
+<p>Vertical first when the problem is simple and the load is moderate. It buys time. Horizontal when you cross the price-performance break-even or need redundancy more than raw power. Most production systems eventually use both, with the proportion shifting horizontal as the system matures.</p>
+
+    <div class="prev-next">
+      <a href="normalization-denormalization.html"><div class="label">← Previous</div><div class="title">Normalization and Denormalization</div></a>
+      <a class="right" href="load-balancing.html"><div class="label">Next →</div><div class="title">Load Balancing</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-two-ways-to-handle-more-load">The two ways to handle more load</a></li><li class="toc-h2"><a href="#vertical-scaling">Vertical scaling</a></li><li class="toc-h2"><a href="#horizontal-scaling">Horizontal scaling</a></li><li class="toc-h2"><a href="#the-reality-most-systems-do-both">The reality: most systems do both</a></li><li class="toc-h2"><a href="#stateless-services-the-prerequisite-for-horizontal">Stateless services: the prerequisite for horizontal</a></li><li class="toc-h2"><a href="#auto-scaling">Auto-scaling</a></li><li class="toc-h2"><a href="#the-senior-choice">The senior choice</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

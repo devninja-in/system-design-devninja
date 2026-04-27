@@ -1,0 +1,331 @@
+[
+  {
+    "slug": "what-is-system-design",
+    "title": "What is System Design?",
+    "chapter": "Chapter 01 \u2014 Foundations",
+    "summary": "System design is the craft of choosing the right pieces and gluing them together so a software product survives traffic, failure, and time. It is less about writing code and more about making decision",
+    "keywords": "introduction architecture overview basics"
+  },
+  {
+    "slug": "functional-non-functional-requirements",
+    "title": "Functional vs Non-Functional Requirements",
+    "chapter": "Chapter 01 \u2014 Foundations",
+    "summary": "Functional requirements describe what the system does. Non-functional requirements describe how well it does it. Confusing the two is the most common rookie mistake in system design.",
+    "keywords": "requirements gathering NFR FR scoping"
+  },
+  {
+    "slug": "back-of-envelope-estimation",
+    "title": "Back-of-the-Envelope Estimation",
+    "chapter": "Chapter 01 \u2014 Foundations",
+    "summary": "Back-of-the-envelope numbers turn vague requirements into concrete designs. You learn six rules of thumb, do quick math, and suddenly know whether you need one server or a thousand.",
+    "keywords": "estimation napkin math QPS storage capacity planning"
+  },
+  {
+    "slug": "cap-theorem",
+    "title": "CAP Theorem",
+    "chapter": "Chapter 01 \u2014 Foundations",
+    "summary": "CAP theorem says that in a distributed system you can pick at most two of consistency, availability, and partition tolerance. In real life partitions are unavoidable, so you are really choosing betwee",
+    "keywords": "CAP theorem distributed systems consistency availability partition"
+  },
+  {
+    "slug": "acid-vs-base",
+    "title": "ACID vs BASE",
+    "chapter": "Chapter 01 \u2014 Foundations",
+    "summary": "ACID guarantees mean transactions are airtight, at the cost of speed and scale. BASE relaxes those guarantees in exchange for performance and availability. Real systems pick by use case, not by ideolo",
+    "keywords": "ACID BASE transactions consistency database"
+  },
+  {
+    "slug": "client-server-model",
+    "title": "Client-Server Model",
+    "chapter": "Chapter 02 \u2014 Networking and Communication",
+    "summary": "Almost every web system you will ever build is a client-server architecture. Understanding the roles, the boundary, and the cost of each round trip is the foundation everything else sits on.",
+    "keywords": "client server architecture HTTP networking model"
+  },
+  {
+    "slug": "http-https",
+    "title": "HTTP and HTTPS",
+    "chapter": "Chapter 02 \u2014 Networking and Communication",
+    "summary": "HTTP is the lingua franca of the web. HTTPS adds encryption. Understanding methods, status codes, headers, and the TLS handshake will pay you back daily.",
+    "keywords": "HTTP HTTPS TLS SSL methods status codes headers"
+  },
+  {
+    "slug": "rest-api-design",
+    "title": "REST API Design",
+    "chapter": "Chapter 02 \u2014 Networking and Communication",
+    "summary": "REST is a set of conventions for building HTTP APIs that are predictable, cacheable, and easy to evolve. Done well, a REST API feels like a well-organized filing cabinet. Done badly, it is a maze.",
+    "keywords": "REST API design endpoints resources HTTP"
+  },
+  {
+    "slug": "grpc-graphql",
+    "title": "gRPC and GraphQL",
+    "chapter": "Chapter 02 \u2014 Networking and Communication",
+    "summary": "REST has competition. gRPC trades human-readable JSON for blazing fast binary protobuf. GraphQL trades many small endpoints for one flexible query. Use the right tool for the job.",
+    "keywords": "gRPC GraphQL protobuf RPC schema"
+  },
+  {
+    "slug": "websockets-realtime",
+    "title": "WebSockets and Real-Time Communication",
+    "chapter": "Chapter 02 \u2014 Networking and Communication",
+    "summary": "When the server needs to push data to the client in real time, plain HTTP gets ugly. WebSockets, Server-Sent Events, and long polling are the three main tools. Each fits different cases.",
+    "keywords": "WebSockets SSE long polling real-time push"
+  },
+  {
+    "slug": "sql-vs-nosql",
+    "title": "SQL vs NoSQL",
+    "chapter": "Chapter 03 \u2014 Databases",
+    "summary": "SQL gives you structure, joins, and ACID. NoSQL gives you flexibility, scale, and schema freedom. You pick by access pattern and growth profile, not by religion.",
+    "keywords": "SQL NoSQL database relational document key value column graph"
+  },
+  {
+    "slug": "database-indexing",
+    "title": "Database Indexing",
+    "chapter": "Chapter 03 \u2014 Databases",
+    "summary": "An index is the difference between scanning a million rows and reading three. Get good at indexes and your queries get 1000x faster. Get bad at them and your writes get 10x slower.",
+    "keywords": "index B-tree hash index database query performance"
+  },
+  {
+    "slug": "database-sharding",
+    "title": "Database Sharding",
+    "chapter": "Chapter 03 \u2014 Databases",
+    "summary": "When one machine cannot hold your data, you split it across many. Sharding sounds simple. The actual choice of shard key, the resharding strategy, and the cross-shard queries are where systems live or",
+    "keywords": "sharding partitioning horizontal scaling database"
+  },
+  {
+    "slug": "database-replication",
+    "title": "Database Replication",
+    "chapter": "Chapter 03 \u2014 Databases",
+    "summary": "Replication makes copies of your data on other machines. It buys you availability, read scale, and disaster recovery. It also creates the most subtle bugs in distributed systems.",
+    "keywords": "replication master slave leader follower replica database"
+  },
+  {
+    "slug": "consistent-hashing",
+    "title": "Consistent Hashing",
+    "chapter": "Chapter 03 \u2014 Databases",
+    "summary": "Consistent hashing distributes data across nodes so that adding or removing one node moves only 1/N of the keys. It is the trick that makes elastic clusters and content delivery networks possible.",
+    "keywords": "consistent hashing partitioning resharding load distribution"
+  },
+  {
+    "slug": "normalization-denormalization",
+    "title": "Normalization and Denormalization",
+    "chapter": "Chapter 03 \u2014 Databases",
+    "summary": "Normalization is about putting each fact in exactly one place. Denormalization is about putting it in many places to make reads fast. Pick by the read/write ratio you actually have, not by what the te",
+    "keywords": "normalization denormalization schema design 1NF 2NF 3NF"
+  },
+  {
+    "slug": "horizontal-vertical-scaling",
+    "title": "Horizontal vs Vertical Scaling",
+    "chapter": "Chapter 04 \u2014 Scaling Systems",
+    "summary": "Scaling vertically means a bigger machine. Scaling horizontally means more machines. Both are valid, both have limits. Modern systems lean horizontal because there is no biggest machine.",
+    "keywords": "scaling vertical horizontal scale up scale out"
+  },
+  {
+    "slug": "load-balancing",
+    "title": "Load Balancing",
+    "chapter": "Chapter 04 \u2014 Scaling Systems",
+    "summary": "A load balancer is the traffic cop of your system. It spreads requests across servers, hides failed servers, and is the place you implement most cross-cutting concerns. Critical, often invisible.",
+    "keywords": "load balancer L4 L7 round robin least connections nginx haproxy"
+  },
+  {
+    "slug": "reverse-proxy",
+    "title": "Reverse Proxy and Forward Proxy",
+    "chapter": "Chapter 04 \u2014 Scaling Systems",
+    "summary": "A reverse proxy is the front door of your service. It hides what's behind it, terminates SSL, caches responses, and routes traffic. Often the most under-appreciated component in a system.",
+    "keywords": "reverse proxy forward proxy nginx envoy gateway"
+  },
+  {
+    "slug": "cdn",
+    "title": "Content Delivery Networks (CDN)",
+    "chapter": "Chapter 04 \u2014 Scaling Systems",
+    "summary": "A CDN (Content Delivery Network) caches your content at edge servers around the world. Users get content from the nearest edge instead of your origin. Cheaper, faster, more resilient.",
+    "keywords": "CDN content delivery network edge cache cloudfront cloudflare"
+  },
+  {
+    "slug": "caching-strategies",
+    "title": "Caching Strategies",
+    "chapter": "Chapter 05 \u2014 Caching",
+    "summary": "A cache stores recent or popular data closer to where it is used. Pick the right read and write strategy and you turn a slow database into a fast service. Pick wrong and you serve stale or lost data.",
+    "keywords": "caching strategy cache aside read through write through write back"
+  },
+  {
+    "slug": "cache-eviction-policies",
+    "title": "Cache Eviction Policies",
+    "chapter": "Chapter 05 \u2014 Caching",
+    "summary": "Caches have limited memory. When full, you must evict something. The eviction policy decides what gets thrown out and is one of the highest-leverage tuning knobs in your system.",
+    "keywords": "LRU LFU FIFO TTL cache eviction policy"
+  },
+  {
+    "slug": "distributed-caching",
+    "title": "Distributed Caching",
+    "chapter": "Chapter 05 \u2014 Caching",
+    "summary": "When one cache node is not enough, you spread the cache across many. Sharding by key, dealing with hot keys, and surviving node failures are the three main concerns.",
+    "keywords": "distributed cache redis cluster memcached sharding"
+  },
+  {
+    "slug": "message-queues",
+    "title": "Message Queues",
+    "chapter": "Chapter 06 \u2014 Async and Messaging",
+    "summary": "A message queue lets one service send work to another without waiting for it. The producer drops a message in the queue and moves on. A consumer picks it up later. The whole system gets more resilient",
+    "keywords": "message queue rabbitmq sqs producer consumer async"
+  },
+  {
+    "slug": "pub-sub-kafka",
+    "title": "Pub/Sub and Kafka",
+    "chapter": "Chapter 06 \u2014 Async and Messaging",
+    "summary": "Pub/sub broadcasts a message to many interested consumers. Kafka takes that idea, makes it durable, partitioned, and replayable. It is the backbone of modern data pipelines.",
+    "keywords": "pub sub kafka topic partition broker stream"
+  },
+  {
+    "slug": "event-driven-architecture",
+    "title": "Event-Driven Architecture",
+    "chapter": "Chapter 06 \u2014 Async and Messaging",
+    "summary": "In an event-driven architecture, services don't call each other. They emit events and react to events. Looser coupling, more resilience, and a different way of thinking about state.",
+    "keywords": "event driven architecture EDA events choreography orchestration"
+  },
+  {
+    "slug": "monolith-vs-microservices",
+    "title": "Monolith vs Microservices",
+    "chapter": "Chapter 07 \u2014 Microservices and Architecture",
+    "summary": "Monolith means one deployable. Microservices means many small deployables. Both are valid choices. The right answer depends on team size, scaling needs, and operational maturity, not on what is fashio",
+    "keywords": "monolith microservices architecture deployment"
+  },
+  {
+    "slug": "api-gateway",
+    "title": "API Gateway",
+    "chapter": "Chapter 07 \u2014 Microservices and Architecture",
+    "summary": "An API gateway is the single entry point for clients into a system of microservices. It handles auth, rate limiting, routing, and request shaping so individual services can stay focused on business lo",
+    "keywords": "api gateway kong envoy aws apigateway routing auth"
+  },
+  {
+    "slug": "service-discovery",
+    "title": "Service Discovery",
+    "chapter": "Chapter 07 \u2014 Microservices and Architecture",
+    "summary": "When services come and go (scaling up, scaling down, redeploying), how does service A find a healthy instance of service B? Service discovery is the mechanism that answers that question dynamically.",
+    "keywords": "service discovery consul eureka dns kubernetes"
+  },
+  {
+    "slug": "circuit-breaker",
+    "title": "Circuit Breaker Pattern",
+    "chapter": "Chapter 07 \u2014 Microservices and Architecture",
+    "summary": "When a downstream service is failing, hammering it harder makes things worse. A circuit breaker stops calls from going through, gives the failing service time to recover, and protects your own system ",
+    "keywords": "circuit breaker resilience hystrix failure cascading"
+  },
+  {
+    "slug": "saga-pattern",
+    "title": "Saga Pattern",
+    "chapter": "Chapter 07 \u2014 Microservices and Architecture",
+    "summary": "When a transaction spans multiple services, you can't use a single ACID transaction. The saga pattern coordinates the sequence and provides compensation steps for rollback.",
+    "keywords": "saga pattern distributed transaction compensation choreography orchestration"
+  },
+  {
+    "slug": "high-availability",
+    "title": "High Availability",
+    "chapter": "Chapter 08 \u2014 Reliability and Performance",
+    "summary": "High availability is about staying up when things break. We measure it in nines, design for it with redundancy and failover, and accept that perfect uptime is a myth.",
+    "keywords": "high availability HA uptime nines failover redundancy active passive active active SLA"
+  },
+  {
+    "slug": "rate-limiting",
+    "title": "Rate Limiting",
+    "chapter": "Chapter 08 \u2014 Reliability and Performance",
+    "summary": "Rate limiting is how you protect a system from being overwhelmed, whether by a buggy client, a malicious actor, or just genuine traffic spikes. We will look at the four classic algorithms and where ea",
+    "keywords": "rate limiting throttling token bucket leaky bucket fixed window sliding window 429 quota"
+  },
+  {
+    "slug": "idempotency",
+    "title": "Idempotency",
+    "chapter": "Chapter 08 \u2014 Reliability and Performance",
+    "summary": "An idempotent operation produces the same result no matter how many times you call it. In distributed systems where retries are inevitable, this property is the difference between a robust API and one",
+    "keywords": "idempotency idempotent retries duplicate exactly once at least once payments"
+  },
+  {
+    "slug": "retries-backoff",
+    "title": "Retries and Exponential Backoff",
+    "chapter": "Chapter 08 \u2014 Reliability and Performance",
+    "summary": "Retries are how distributed systems heal from transient failures. Exponential backoff with jitter is how you retry without making the failure worse. This is one of those small ideas with huge impact.",
+    "keywords": "retries exponential backoff jitter thundering herd transient failure timeout"
+  },
+  {
+    "slug": "auth-vs-authz",
+    "title": "Authentication vs Authorization",
+    "chapter": "Chapter 09 \u2014 Security",
+    "summary": "Authentication is who you are. Authorization is what you can do. Confusing them is one of the most common security bugs in real systems, so let's nail the difference and how each is implemented.",
+    "keywords": "authentication authorization authn authz identity permissions roles RBAC ABAC"
+  },
+  {
+    "slug": "oauth-jwt",
+    "title": "OAuth 2.0 and JWT",
+    "chapter": "Chapter 09 \u2014 Security",
+    "summary": "OAuth 2.0 lets one app access another on behalf of a user without sharing passwords. JWT is a self-contained token format. They are often used together but solve different problems. Let's cut through ",
+    "keywords": "OAuth OAuth2 JWT json web token authorization code flow access token refresh token bearer"
+  },
+  {
+    "slug": "api-security",
+    "title": "API Security",
+    "chapter": "Chapter 09 \u2014 Security",
+    "summary": "API security covers everything from input validation to TLS to rate limiting. We will walk through the threats every API faces and the defenses that handle them, with the OWASP API Top 10 in mind.",
+    "keywords": "api security OWASP injection BOLA broken authentication CORS CSRF XSS TLS HTTPS"
+  },
+  {
+    "slug": "logging-metrics-tracing",
+    "title": "Logging, Metrics, and Tracing",
+    "chapter": "Chapter 10 \u2014 Observability",
+    "summary": "The three pillars of observability are logs, metrics, and traces. Each tells you a different kind of story about what your system is doing. Used together they let you debug things you have never seen ",
+    "keywords": "observability logging metrics tracing distributed tracing OpenTelemetry Prometheus Grafana ELK"
+  },
+  {
+    "slug": "monitoring-alerting",
+    "title": "Monitoring and Alerting",
+    "chapter": "Chapter 10 \u2014 Observability",
+    "summary": "Monitoring is watching what matters. Alerting is being woken up when something is actually broken. Doing both well requires picking the right signals and tuning aggressively to avoid alert fatigue.",
+    "keywords": "monitoring alerting SLO error budget pager alert fatigue golden signals dashboards"
+  },
+  {
+    "slug": "design-url-shortener",
+    "title": "Design a URL Shortener",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design a URL shortener like Bitly. The classic system design warm-up. Looks simple, but it forces you to think about ID generation, write-heavy vs read-heavy traffic, caching, and analytics at scale.",
+    "keywords": "url shortener bitly tinyurl base62 short url system design interview"
+  },
+  {
+    "slug": "design-twitter-feed",
+    "title": "Design a Twitter-like News Feed",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design a Twitter-style news feed. The fanout-on-write vs fanout-on-read trade-off is the heart of every social media system. Get this right and you understand how feeds at scale actually work.",
+    "keywords": "twitter feed news feed timeline fanout social media celebrity problem"
+  },
+  {
+    "slug": "design-rate-limiter",
+    "title": "Design a Distributed Rate Limiter",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design a distributed rate limiter that enforces limits across many servers in real time. The hard part is not the algorithm, it is making it consistent and fast across a fleet.",
+    "keywords": "rate limiter distributed redis token bucket sliding window quota"
+  },
+  {
+    "slug": "design-whatsapp",
+    "title": "Design WhatsApp / Messaging Service",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design WhatsApp. Persistent connections at massive scale, message ordering, delivery guarantees, online presence, end-to-end encryption. The classic real-time messaging problem.",
+    "keywords": "whatsapp messaging chat e2e encryption websocket xmpp signal protocol"
+  },
+  {
+    "slug": "design-youtube",
+    "title": "Design YouTube / Video Streaming",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design YouTube. Video upload, transcoding, storage at petabyte scale, global delivery via CDN, recommendation, and the surprisingly hard problem of view counting at scale.",
+    "keywords": "youtube video streaming transcoding cdn HLS DASH chunked upload recommendations"
+  },
+  {
+    "slug": "design-uber",
+    "title": "Design Uber / Ride Sharing",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design Uber. Real-time location tracking, driver-rider matching, geospatial indexing, surge pricing, ride lifecycle management. The location problem is the fun one.",
+    "keywords": "uber lyft ride sharing geospatial geohash quadtree dispatch matching"
+  },
+  {
+    "slug": "design-notification-system",
+    "title": "Design a Notification System",
+    "chapter": "Chapter 11 \u2014 Case Studies and Interview Designs",
+    "summary": "Design a system that sends push, email, SMS, and in-app notifications at scale. The challenge is reliable delivery across multiple channels with personalization, scheduling, and aggressive rate contro",
+    "keywords": "notification push notification APNs FCM email SMS notification fanout deduplication"
+  }
+]

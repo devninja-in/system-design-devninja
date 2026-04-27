@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rate Limiting | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rate limiting is how you protect a system from being overwhelmed, whether by a buggy client, a malicious actor, or just genuine traffic spikes. We will look at the four classic algorithms and where each fits.">
+<meta property="og:title" content="Rate Limiting | System Design by DevNinja">
+<meta property="og:description" content="Rate limiting is how you protect a system from being overwhelmed, whether by a buggy client, a malicious actor, or just genuine traffic spikes. We will look at the four classic algorithms and where each fits.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="active" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-reliability">Reliability and Performance</a><span class="sep">/</span><span>Rate Limiting</span></div>
+    <h1>Rate Limiting</h1>
+    <div class="article-meta">Chapter 08 · Reliability and Performance</div>
+    <p class="lede">Rate limiting is how you protect a system from being overwhelmed, whether by a buggy client, a malicious actor, or just genuine traffic spikes. We will look at the four classic algorithms and where each fits.</p>
+    
+<h2 id="why-rate-limit-at-all">Why rate limit at all</h2>
+<p>Picture this: your API serves 1000 requests per second comfortably. Some intern writes a script with a typo and accidentally fires 50 thousand requests per second from one IP. Without rate limiting, your servers crash, your database gets hammered, and every legitimate user gets a 500 error. Rate limiting puts a ceiling on how fast any single client (or the system overall) can hit you. It protects you from abuse, from buggy clients, from cost runaways on metered services, and from cascading failures.</p>
+
+<p>The HTTP status code for rate limiting is 429 Too Many Requests. Good rate limiters also send a <code>Retry-After</code> header so the client knows when to try again instead of hammering you in a loop.</p>
+
+<h2 id="the-four-algorithms">The four algorithms</h2>
+
+<h3 id="fixed-window">Fixed window</h3>
+<p>Simplest. Count requests in a calendar window, like "100 requests per minute starting at the top of the minute". Easy to implement with a counter and a timer. The problem is the boundary effect: a client can fire 100 requests at 12:00:59 and 100 more at 12:01:00, getting 200 requests in two seconds and still passing the check.</p>
+
+<h3 id="sliding-window-log">Sliding window log</h3>
+<p>Keep a timestamp for every request in the last 60 seconds. To check, count entries newer than (now minus 60s). Accurate but expensive — you store one entry per request.</p>
+
+<h3 id="sliding-window-counter">Sliding window counter</h3>
+<p>A clever compromise. Keep two fixed-window counters and weight them by how far through the current window you are. If you are 30 percent into the current minute, the rate is roughly (70 percent of last minute) plus (current minute count). Cheap and very close to accurate.</p>
+
+<h3 id="token-bucket">Token bucket</h3>
+<p>Imagine a bucket that fills with tokens at a steady rate, say 10 tokens per second, capped at 100. Every request consumes one token. If the bucket is empty, you reject. This naturally allows short bursts (use up the saved tokens) while enforcing the long-run average. Most production systems use this.</p>
+
+<h3 id="leaky-bucket">Leaky bucket</h3>
+<p>Cousin of token bucket. Requests enter a queue that drains at a fixed rate. If the queue is full, new requests are dropped. Smooths traffic into a constant outflow. Used a lot in network gear.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="760" height="360" fill="transparent"/>
+  <text x="380" y="30" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Token Bucket Algorithm</text>
+
+  <!-- Refill source -->
+  <text x="100" y="90" fill="#9aa3b2" font-size="12">Refill: 10 tokens/sec</text>
+  <path d="M 100 100 L 200 100" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4,4"/>
+  <polygon points="200,100 192,96 192,104" fill="#22d3ee"/>
+
+  <!-- Bucket -->
+  <rect x="220" y="80" width="160" height="200" rx="8" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="300" y="70" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Bucket (cap: 100)</text>
+
+  <!-- Tokens (circles) -->
+  <g fill="#22d3ee">
+    <circle cx="240" cy="270" r="6"/>
+    <circle cx="260" cy="270" r="6"/>
+    <circle cx="280" cy="270" r="6"/>
+    <circle cx="300" cy="270" r="6"/>
+    <circle cx="320" cy="270" r="6"/>
+    <circle cx="340" cy="270" r="6"/>
+    <circle cx="360" cy="270" r="6"/>
+    <circle cx="245" cy="250" r="6"/>
+    <circle cx="270" cy="250" r="6"/>
+    <circle cx="295" cy="250" r="6"/>
+    <circle cx="320" cy="250" r="6"/>
+    <circle cx="345" cy="250" r="6"/>
+  </g>
+
+  <!-- Request side -->
+  <path d="M 380 180 L 480 180" stroke="#e6e8ee" stroke-width="2"/>
+  <polygon points="480,180 472,176 472,184" fill="#e6e8ee"/>
+  <text x="430" y="170" text-anchor="middle" fill="#9aa3b2" font-size="12">consume 1 token</text>
+
+  <rect x="490" y="140" width="180" height="80" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="580" y="170" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="600">Request</text>
+  <text x="580" y="195" text-anchor="middle" fill="#22c55e" font-size="13">Allowed (200 OK)</text>
+
+  <!-- No tokens path -->
+  <path d="M 380 250 Q 430 280 490 280" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
+  <text x="430" y="270" text-anchor="middle" fill="#ef4444" font-size="12">if empty</text>
+
+  <rect x="490" y="260" width="180" height="60" rx="8" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+  <text x="580" y="285" text-anchor="middle" fill="#ef4444" font-size="14" font-weight="600">429 Too Many</text>
+  <text x="580" y="305" text-anchor="middle" fill="#ef4444" font-size="13">Retry-After: 5</text>
+</svg>
+</div>
+
+<div class="simulation">
+  <div class="sim-title">Try it: token bucket in motion</div>
+  <div class="sim-desc">Tokens refill at the configured rate. Send single requests or a burst. Watch the bucket empty and refill. Allowed requests turn green, rejected turn red.</div>
+  <div class="sim-canvas" id="rl-canvas">
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:auto" id="rl-svg"></svg>
+  </div>
+  <div class="sim-controls">
+    <span class="sim-slider">Capacity: <span id="rl-cap-val">10</span><input type="range" min="3" max="20" value="10" id="rl-cap" oninput="rlSetCap(this.value)"></span>
+    <span class="sim-slider">Refill /sec: <span id="rl-refill-val">2</span><input type="range" min="1" max="10" value="2" id="rl-refill" oninput="rlSetRefill(this.value)"></span>
+    <button class="sim-btn primary" onclick="rlRequest()">Send 1 request</button>
+    <button class="sim-btn" onclick="rlBurst(15)">Burst of 15</button>
+    <span class="sim-stat good"><span class="lbl">Allowed</span><span class="val" id="rl-ok">0</span></span>
+    <span class="sim-stat bad"><span class="lbl">429s</span><span class="val" id="rl-no">0</span></span>
+    <button class="sim-btn" onclick="rlReset()">Reset</button>
+  </div>
+</div>
+<script>
+(function(){
+  const state = { cap: 10, refill: 2, tokens: 10, ok: 0, no: 0, lastTick: Date.now() };
+  function tick(){
+    const now = Date.now();
+    const dt = (now - state.lastTick) / 1000;
+    state.tokens = Math.min(state.cap, state.tokens + dt * state.refill);
+    state.lastTick = now;
+    render();
+  }
+  function render(){
+    const svg = document.getElementById('rl-svg');
+    const pct = state.tokens / state.cap;
+    let html = '';
+    html += '<rect x="40" y="30" width="120" height="160" rx="10" fill="rgba(124,92,255,0.08)" stroke="#7c5cff" stroke-width="2"/>';
+    const fillH = 156 * pct;
+    const color = pct > 0.5 ? '#34d399' : pct > 0.2 ? '#fbbf24' : '#f87171';
+    html += '<rect x="42" y="'+(188-fillH)+'" width="116" height="'+fillH+'" rx="9" fill="'+color+'" opacity="0.5"/>';
+    html += '<text x="100" y="20" text-anchor="middle" fill="#9aa3b2" font-size="11">Bucket (cap '+state.cap+')</text>';
+    html += '<text x="100" y="115" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">'+state.tokens.toFixed(1)+'</text>';
+    html += '<text x="100" y="135" text-anchor="middle" fill="#9aa3b2" font-size="11">tokens</text>';
+    html += '<path d="M 200 110 L 280 110" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4"/>';
+    html += '<polygon points="280,110 272,106 272,114" fill="#22d3ee"/>';
+    html += '<text x="240" y="100" text-anchor="middle" fill="#22d3ee" font-size="11">+'+state.refill+'/s</text>';
+    html += '<rect x="300" y="80" width="160" height="60" rx="8" fill="rgba(34,211,238,0.08)" stroke="#22d3ee"/>';
+    html += '<text x="380" y="105" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">Refill source</text>';
+    html += '<text x="380" y="125" text-anchor="middle" fill="#9aa3b2" font-size="11">tokens added every tick</text>';
+    html += '<g id="rl-reqs">';
+    state.events.forEach((e,i)=>{
+      const x = 540 + (i % 8) * 18, y = 50 + Math.floor(i/8) * 22;
+      html += '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(e.ok?'#34d399':'#f87171')+'"/>';
+    });
+    html += '</g>';
+    svg.innerHTML = html;
+    document.getElementById('rl-ok').textContent = state.ok;
+    document.getElementById('rl-no').textContent = state.no;
+  }
+  state.events = [];
+  window.rlRequest = ()=>{
+    tick();
+    if(state.tokens >= 1){ state.tokens--; state.ok++; state.events.push({ok:true}); }
+    else { state.no++; state.events.push({ok:false}); }
+    if(state.events.length > 32) state.events = state.events.slice(-32);
+    render();
+  };
+  window.rlBurst = (n)=>{ for(let i=0;i<n;i++) setTimeout(rlRequest, i*40); };
+  window.rlSetCap = (v)=>{ state.cap = parseInt(v); state.tokens = Math.min(state.tokens, state.cap); document.getElementById('rl-cap-val').textContent = v; render(); };
+  window.rlSetRefill = (v)=>{ state.refill = parseInt(v); document.getElementById('rl-refill-val').textContent = v; render(); };
+  window.rlReset = ()=>{ state.tokens = state.cap; state.ok=0; state.no=0; state.events=[]; render(); };
+  setInterval(()=>{ tick(); }, 200);
+  render();
+})();
+</script>
+
+<h2 id="where-to-put-the-rate-limiter">Where to put the rate limiter</h2>
+<p>The closer to the edge, the cheaper bad traffic is to drop. Most companies layer it: at the CDN or WAF (cheap volumetric protection), at the API gateway (per-user, per-API-key limits), and inside services (per-tenant limits, expensive operation limits). The deeper you go, the more you have already paid for the request.</p>
+
+<h2 id="distributed-rate-limiting">Distributed rate limiting</h2>
+<p>One server with a counter is easy. Twenty servers behind a load balancer is harder. You can not have each server count independently because a client could route around the limit by hitting different servers. The standard answer is a shared store like Redis. Each request runs an atomic INCR with a TTL on a key like <code>rate:user-42:minute-1234</code>. Redis handles a lot of these per second, and many providers ship managed solutions.</p>
+
+<div class="callout">
+<strong>Production tip:</strong> Always include rate limit info in response headers so clients can self-throttle: <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>. Polite clients will respect them. Hostile ones will not, but at least your good clients can be good.
+</div>
+
+    <div class="prev-next">
+      <a href="high-availability.html"><div class="label">← Previous</div><div class="title">High Availability</div></a>
+      <a class="right" href="idempotency.html"><div class="label">Next →</div><div class="title">Idempotency</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-rate-limit-at-all">Why rate limit at all</a></li><li class="toc-h2"><a href="#the-four-algorithms">The four algorithms</a></li><li class="toc-h3"><a href="#fixed-window">Fixed window</a></li><li class="toc-h3"><a href="#sliding-window-log">Sliding window log</a></li><li class="toc-h3"><a href="#sliding-window-counter">Sliding window counter</a></li><li class="toc-h3"><a href="#token-bucket">Token bucket</a></li><li class="toc-h3"><a href="#leaky-bucket">Leaky bucket</a></li><li class="toc-h2"><a href="#where-to-put-the-rate-limiter">Where to put the rate limiter</a></li><li class="toc-h2"><a href="#distributed-rate-limiting">Distributed rate limiting</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

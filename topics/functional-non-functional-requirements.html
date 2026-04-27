@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Functional vs Non-Functional Requirements | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Functional requirements describe what the system does. Non-functional requirements describe how well it does it. Confusing the two is the most common rookie mistake in system design.">
+<meta property="og:title" content="Functional vs Non-Functional Requirements | System Design by DevNinja">
+<meta property="og:description" content="Functional requirements describe what the system does. Non-functional requirements describe how well it does it. Confusing the two is the most common rookie mistake in system design.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="active" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-foundations">Foundations</a><span class="sep">/</span><span>Functional vs Non-Functional Requirements</span></div>
+    <h1>Functional vs Non-Functional Requirements</h1>
+    <div class="article-meta">Chapter 01 · Foundations</div>
+    <p class="lede">Functional requirements describe what the system does. Non-functional requirements describe how well it does it. Confusing the two is the most common rookie mistake in system design.</p>
+    
+<h2 id="the-split-that-decides-everything">The split that decides everything</h2>
+<p>Before you draw a single box, before you pick a single technology, you need to know two things: what the system has to do, and how well it has to do it. The first is functional requirements. The second is non-functional. Get these clear and the design follows. Get them muddled and you will build the wrong thing well, or the right thing badly.</p>
+
+<h2 id="functional-requirements-fr">Functional requirements (FR)</h2>
+<p>These are the user-visible features. Things you could write as a sentence ending in a verb the user performs.</p>
+<p>For a URL shortener, the functional requirements look like:</p>
+<ul>
+<li>Users can submit a long URL and get back a short URL.</li>
+<li>Visiting the short URL redirects to the long URL.</li>
+<li>Users can see the click count for their links.</li>
+<li>Users can set a custom alias.</li>
+</ul>
+<p>That's it. Notice none of these say anything about how fast, how scalable, or how secure. They just describe behavior.</p>
+
+<h2 id="non-functional-requirements-nfr">Non-functional requirements (NFR)</h2>
+<p>These describe the qualities the system must have while doing the functional things. They are the constraints that make architecture necessary.</p>
+<p>For the same URL shortener:</p>
+<ul>
+<li>The system must serve 100 million redirects per day.</li>
+<li>Redirects should resolve in under 100ms at the 99th percentile.</li>
+<li>The service should be available 99.99% of the time.</li>
+<li>Short URLs must never collide.</li>
+<li>Click counts can be a few seconds stale; that's acceptable.</li>
+</ul>
+<p>This is where architecture lives. The functional requirement says "redirect a URL". The non-functional requirement says "do it 100 million times a day, in under 100ms, with four nines of uptime, while keeping the IDs unique". Those NFRs are why you need a cache, a CDN, a distributed ID generator, and replication.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="700" height="280" fill="transparent"/>
+
+  <rect x="40" y="30" width="290" height="220" rx="12" fill="#11141b" stroke="#7c5cff" stroke-width="1.5"/>
+  <text x="185" y="60" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="14" font-weight="700">FUNCTIONAL</text>
+  <text x="185" y="78" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">What the system does</text>
+  <text x="60" y="110" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ User signs up</text>
+  <text x="60" y="135" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ User posts a tweet</text>
+  <text x="60" y="160" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ User follows another user</text>
+  <text x="60" y="185" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ Feed shows recent posts</text>
+  <text x="60" y="210" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ User likes a post</text>
+  <text x="60" y="235" fill="#6b7280" font-family="Inter,sans-serif" font-size="12" font-style="italic">Verbs. Actions. Features.</text>
+
+  <rect x="370" y="30" width="290" height="220" rx="12" fill="#11141b" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="515" y="60" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">NON-FUNCTIONAL</text>
+  <text x="515" y="78" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">How well it does it</text>
+  <text x="390" y="110" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ 100K writes/sec peak</text>
+  <text x="390" y="135" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ p99 latency &lt; 200ms</text>
+  <text x="390" y="160" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ 99.99% availability</text>
+  <text x="390" y="185" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ Eventual consistency OK</text>
+  <text x="390" y="210" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">→ Data retained 7 years</text>
+  <text x="390" y="235" fill="#6b7280" font-family="Inter,sans-serif" font-size="12" font-style="italic">Numbers. Constraints. Guarantees.</text>
+</svg>
+<div class="caption">Functional requirements describe behavior. Non-functional requirements describe the qualities that behavior must have.</div>
+</div>
+
+<h2 id="the-categories-of-nfrs-you-actually-need-to-ask-about">The categories of NFRs you actually need to ask about</h2>
+<p>In an interview or design review, walk through this checklist. You will not need every one for every system, but you should know which apply.</p>
+<table>
+<tr><th>Category</th><th>Example question</th></tr>
+<tr><td>Scale</td><td>Daily active users? Peak QPS? Storage growth per year?</td></tr>
+<tr><td>Latency</td><td>p50, p95, p99 targets for each user-facing flow?</td></tr>
+<tr><td>Availability</td><td>How many nines? Is downtime measured per region?</td></tr>
+<tr><td>Consistency</td><td>Strong, eventual, or read-your-writes? Per operation?</td></tr>
+<tr><td>Durability</td><td>Can we lose any data on a crash? Within how many seconds?</td></tr>
+<tr><td>Security</td><td>Auth, encryption at rest and in transit, audit logging?</td></tr>
+<tr><td>Compliance</td><td>GDPR, HIPAA, PCI? Data residency requirements?</td></tr>
+<tr><td>Cost</td><td>Budget envelope? Cost per user limit?</td></tr>
+</table>
+
+<h2 id="the-hidden-requirements-nobody-mentions">The hidden requirements nobody mentions</h2>
+<p>Here is what separates seniors from juniors. Seniors ask about the requirements no one wrote down.</p>
+<p><strong>Operational requirements.</strong> Who runs this at 3 AM? How does on-call see what's wrong? Can we deploy without downtime? Can we roll back in 5 minutes? If the answer to any of these is "we'll figure it out later", later costs ten times more than now.</p>
+<p><strong>Evolution requirements.</strong> What features will likely be added in the next year? Designing for "we will never need that" is how monoliths become unmaintainable. Designing for every imaginable future is how you build a configuration server when you needed a CRUD app. Aim for the middle.</p>
+<p><strong>Failure requirements.</strong> What happens when (not if) the database goes down? When the network partitions? When a downstream API returns 500s for an hour? "It throws an exception" is not an answer.</p>
+
+<h2 id="how-to-gather-requirements-in-a-real-meeting">How to gather requirements in a real meeting</h2>
+<p>The product manager almost never gives you NFRs. They give you FRs and assume the system "just works fast". You have to extract NFRs by asking. Three questions usually unlock the conversation:</p>
+<ol>
+<li><strong>How many users do you expect in year one?</strong> This anchors scale.</li>
+<li><strong>What is unacceptable downtime for the business?</strong> This anchors availability.</li>
+<li><strong>Which feature is the most painful for the user if it is slow?</strong> This anchors latency priorities.</li>
+</ol>
+<p>From those three answers you can usually back into all the other NFRs.</p>
+
+<div class="callout warn">
+<strong>The most common requirements mistake</strong>
+Treating "make it scalable" as a requirement. It is not. It is a hand-wave. The real requirement is a number: 10K QPS, 100K QPS, or 10M QPS? Each tier needs a fundamentally different architecture. Without the number, every design is correct and useless.
+</div>
+
+<h2 id="walking-through-a-real-example">Walking through a real example</h2>
+<p>Imagine your PM says: "We need to build a comment system for our blog."</p>
+<p>A junior engineer hears that and starts thinking about MongoDB schemas.</p>
+<p>A senior engineer asks:</p>
+<ul>
+<li>How many comments per post on average? Top of distribution?</li>
+<li>How fast does a new comment need to appear for the author? For other readers?</li>
+<li>Do we need threaded replies? How deep?</li>
+<li>Do we moderate before or after publishing?</li>
+<li>What happens to comments if a post is deleted?</li>
+<li>Do users need to edit or delete their own comments?</li>
+<li>How long do we retain comment data?</li>
+<li>Are there legal requirements (CSAM scanning, takedown requests)?</li>
+</ul>
+<p>Now you have an actual specification. Half the questions reveal product decisions the PM had not even thought about. That is the value of this step. You are not just designing a system, you are designing the conversation that produces the system.</p>
+
+<h2 id="walk-away-rules">Walk-away rules</h2>
+<p>Before you build anything, force yourself to write FRs and NFRs separately. Two columns on a page. If a "requirement" can fit in either column, it is too vague to be useful. Sharpen it until it lands clearly in one. Only then do you start drawing boxes.</p>
+
+    <div class="prev-next">
+      <a href="what-is-system-design.html"><div class="label">← Previous</div><div class="title">What is System Design?</div></a>
+      <a class="right" href="back-of-envelope-estimation.html"><div class="label">Next →</div><div class="title">Back-of-the-Envelope Estimation</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-split-that-decides-everything">The split that decides everything</a></li><li class="toc-h2"><a href="#functional-requirements-fr">Functional requirements (FR)</a></li><li class="toc-h2"><a href="#non-functional-requirements-nfr">Non-functional requirements (NFR)</a></li><li class="toc-h2"><a href="#the-categories-of-nfrs-you-actually-need-to-ask-about">The categories of NFRs you actually need to ask about</a></li><li class="toc-h2"><a href="#the-hidden-requirements-nobody-mentions">The hidden requirements nobody mentions</a></li><li class="toc-h2"><a href="#how-to-gather-requirements-in-a-real-meeting">How to gather requirements in a real meeting</a></li><li class="toc-h2"><a href="#walking-through-a-real-example">Walking through a real example</a></li><li class="toc-h2"><a href="#walk-away-rules">Walk-away rules</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Database Indexing | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An index is the difference between scanning a million rows and reading three. Get good at indexes and your queries get 1000x faster. Get bad at them and your writes get 10x slower.">
+<meta property="og:title" content="Database Indexing | System Design by DevNinja">
+<meta property="og:description" content="An index is the difference between scanning a million rows and reading three. Get good at indexes and your queries get 1000x faster. Get bad at them and your writes get 10x slower.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="active" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-databases">Databases</a><span class="sep">/</span><span>Database Indexing</span></div>
+    <h1>Database Indexing</h1>
+    <div class="article-meta">Chapter 03 · Databases</div>
+    <p class="lede">An index is the difference between scanning a million rows and reading three. Get good at indexes and your queries get 1000x faster. Get bad at them and your writes get 10x slower.</p>
+    
+<h2 id="the-book-analogy-that-actually-works">The book analogy that actually works</h2>
+<p>Imagine a 1000-page book without an index. You want to find every mention of "consistent hashing". Your only option is to read every page. With an index at the back, you flip to "C", find "consistent hashing → page 412", and you're done. The book itself didn't change. The index is a separate, sorted lookup that points into the book.</p>
+<p>A database index is exactly that. A separate data structure, sorted on one or more columns, that points to the actual rows. Queries that use the index go from O(N) (read every row) to O(log N) (binary search in a tree).</p>
+
+<h2 id="the-b-tree-the-default-index">The B-tree (the default index)</h2>
+<p>Most relational databases use a B-tree (specifically a B+ tree). It is a balanced tree where each node holds many keys and points to children. Lookups, range scans, insertions, and deletions are all O(log N).</p>
+<p>For a table with 100M rows, a B-tree is about 4-5 levels deep. A point lookup is 4-5 reads. Without the index, it would be 100M reads. The factor is roughly twenty million. That is what an index buys you.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="280" y="30" width="140" height="40" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="350" y="55" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="13">[40, 80]</text>
+
+  <rect x="100" y="120" width="140" height="40" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="170" y="145" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="13">[10, 25]</text>
+  <rect x="280" y="120" width="140" height="40" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="350" y="145" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="13">[55, 70]</text>
+  <rect x="460" y="120" width="140" height="40" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="530" y="145" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="13">[90, 95]</text>
+
+  <rect x="40" y="210" width="80" height="35" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="80" y="232" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="12">5,7,9</text>
+  <rect x="130" y="210" width="80" height="35" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="170" y="232" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="12">12,18</text>
+  <rect x="220" y="210" width="80" height="35" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="260" y="232" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="12">28,33</text>
+  <rect x="310" y="210" width="80" height="35" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="350" y="232" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="12">42,50</text>
+  <rect x="400" y="210" width="80" height="35" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="440" y="232" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="12">58,65</text>
+  <rect x="490" y="210" width="80" height="35" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="530" y="232" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono,monospace" font-size="12">72,77</text>
+
+  <line x1="320" y1="70" x2="170" y2="120" stroke="#6b7280"/>
+  <line x1="350" y1="70" x2="350" y2="120" stroke="#6b7280"/>
+  <line x1="380" y1="70" x2="530" y2="120" stroke="#6b7280"/>
+  <line x1="140" y1="160" x2="80" y2="210" stroke="#6b7280"/>
+  <line x1="170" y1="160" x2="170" y2="210" stroke="#6b7280"/>
+  <line x1="200" y1="160" x2="260" y2="210" stroke="#6b7280"/>
+  <line x1="320" y1="160" x2="350" y2="210" stroke="#6b7280"/>
+  <line x1="350" y1="160" x2="440" y2="210" stroke="#6b7280"/>
+  <line x1="380" y1="160" x2="530" y2="210" stroke="#6b7280"/>
+
+  <text x="350" y="270" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Looking up 50: root → 40-80 branch → 42,50. Three reads instead of N.</text>
+</svg>
+<div class="caption">B-tree shape. Each level narrows the search. 4 levels handle billions of rows.</div>
+</div>
+
+<h2 id="other-index-types">Other index types</h2>
+<ul>
+<li><strong>Hash index.</strong> O(1) point lookups. Cannot do range queries. Great for caches, useless for "WHERE age &gt; 30".</li>
+<li><strong>Bitmap index.</strong> Compact for low-cardinality columns (gender, status flag). Heavy on writes; common in data warehouses.</li>
+<li><strong>Inverted index.</strong> Used by full-text search. Maps each word to the documents that contain it. Elasticsearch's bread and butter.</li>
+<li><strong>GiST / GIN.</strong> Postgres specialty indexes for geospatial, JSONB, arrays.</li>
+</ul>
+
+<h2 id="composite-indexes-and-column-order">Composite indexes and column order</h2>
+<p>An index can cover multiple columns. <code>CREATE INDEX ON orders (user_id, created_at)</code>. The order matters. This index helps queries on <code>user_id</code> alone or <code>user_id + created_at</code>, but not <code>created_at</code> alone. Why? Because the tree is sorted by the leftmost column first.</p>
+<p>Rule of thumb: put the most-filtered column first, then the next-most-filtered, etc. Equality columns before range columns.</p>
+
+<h2 id="the-cost-of-indexes">The cost of indexes</h2>
+<p>Indexes are not free. Every index speeds up reads on its columns and slows down every write to the table. INSERTs, UPDATEs, and DELETEs must update every relevant index. A table with twelve indexes will write thirteen times (the row plus all indexes) on every change.</p>
+<p>This means: index for the queries you actually run. Stale or unused indexes are pure cost. Most databases have tools to identify them (Postgres has <code>pg_stat_user_indexes</code>).</p>
+
+<div class="callout warn">
+<strong>The classic trap</strong>
+A junior engineer adds an index to make one query fast. Then another. Then five more. The table slows to a crawl on writes. Indexes must earn their keep. Audit them quarterly.
+</div>
+
+<h2 id="reading-explain-like-a-senior">Reading EXPLAIN like a senior</h2>
+<p>The EXPLAIN command shows the query plan. Three things to look for:</p>
+<ul>
+<li><strong>Sequential scan</strong> on a big table is usually a problem. Means no useful index.</li>
+<li><strong>Index scan</strong> is good. Index range scan even better for ranges.</li>
+<li><strong>Rows estimate vs actual</strong>. If they diverge, the optimizer is making bad choices. Run ANALYZE.</li>
+</ul>
+<p>EXPLAIN is the single most useful database skill. Spend an afternoon learning it for your database and you will pay back the time within a month.</p>
+
+<h2 id="covering-indexes">Covering indexes</h2>
+<p>If an index includes every column the query needs (in the index or as INCLUDE columns), the database does not even need to read the row. The whole query is satisfied from the index. This can be 10x faster.</p>
+<p>Example: <code>SELECT user_id, status FROM orders WHERE user_id = 42</code>. An index on <code>(user_id) INCLUDE (status)</code> serves the whole query without touching the table.</p>
+
+<p>Indexing is the single highest-leverage skill in database performance work. The good news: 80% of the value comes from understanding B-trees, composite indexes, and EXPLAIN. The other 20% takes years. Start with the 80%.</p>
+
+    <div class="prev-next">
+      <a href="sql-vs-nosql.html"><div class="label">← Previous</div><div class="title">SQL vs NoSQL</div></a>
+      <a class="right" href="database-sharding.html"><div class="label">Next →</div><div class="title">Database Sharding</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-book-analogy-that-actually-works">The book analogy that actually works</a></li><li class="toc-h2"><a href="#the-b-tree-the-default-index">The B-tree (the default index)</a></li><li class="toc-h2"><a href="#other-index-types">Other index types</a></li><li class="toc-h2"><a href="#composite-indexes-and-column-order">Composite indexes and column order</a></li><li class="toc-h2"><a href="#the-cost-of-indexes">The cost of indexes</a></li><li class="toc-h2"><a href="#reading-explain-like-a-senior">Reading EXPLAIN like a senior</a></li><li class="toc-h2"><a href="#covering-indexes">Covering indexes</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

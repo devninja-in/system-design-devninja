@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API Security | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="API security covers everything from input validation to TLS to rate limiting. We will walk through the threats every API faces and the defenses that handle them, with the OWASP API Top 10 in mind.">
+<meta property="og:title" content="API Security | System Design by DevNinja">
+<meta property="og:description" content="API security covers everything from input validation to TLS to rate limiting. We will walk through the threats every API faces and the defenses that handle them, with the OWASP API Top 10 in mind.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="active" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-security">Security</a><span class="sep">/</span><span>API Security</span></div>
+    <h1>API Security</h1>
+    <div class="article-meta">Chapter 09 · Security</div>
+    <p class="lede">API security covers everything from input validation to TLS to rate limiting. We will walk through the threats every API faces and the defenses that handle them, with the OWASP API Top 10 in mind.</p>
+    
+<h2 id="the-threat-landscape">The threat landscape</h2>
+<p>OWASP publishes an API Security Top 10. The current list reads like a tour of every breach you have read about. Broken object level authorization. Broken authentication. Excessive data exposure. Resource exhaustion. Server-side request forgery. Improper inventory management. The defenses are well-known, but they require discipline at every endpoint, not just at the edge.</p>
+
+<h2 id="defenses-you-should-always-have">Defenses you should always have</h2>
+
+<h3 id="tls-everywhere">TLS everywhere</h3>
+<p>HTTPS for all traffic, public and internal. No exceptions in production. Modern services should reject plain HTTP entirely. HSTS headers force browsers to use HTTPS even if the user types http. mTLS (mutual TLS) for service-to-service is a strong upgrade where both sides verify each other.</p>
+
+<h3 id="authentication-and-authorization-on-every-endpoint">Authentication and authorization on every endpoint</h3>
+<p>Every endpoint that touches user data must verify the caller's identity AND verify they are allowed to do this specific action on this specific resource. The IDOR pattern (Insecure Direct Object Reference) is the most common API bug — the endpoint authenticates but forgets to check ownership.</p>
+
+<h3 id="input-validation">Input validation</h3>
+<p>Trust nothing the client sends. Validate types, lengths, ranges, formats. Use a schema validator (JSON Schema, Zod, Pydantic). Reject anything that does not match. Allowlist over denylist whenever possible.</p>
+
+<h3 id="parameterized-queries">Parameterized queries</h3>
+<p>SQL injection is still a top vulnerability after 25 years because people still concatenate strings into SQL. Use parameterized queries. Always. Same idea for any other interpreter (NoSQL, shell, LDAP).</p>
+
+<h3 id="output-encoding">Output encoding</h3>
+<p>If your API returns HTML, encode everything that could be an attack. If it returns JSON, set the correct Content-Type so browsers do not sniff and execute it as something else.</p>
+
+<h3 id="rate-limiting-and-quotas">Rate limiting and quotas</h3>
+<p>Per-user, per-IP, per-API-key. Stops abuse and resource exhaustion. See the rate limiting topic.</p>
+
+<h3 id="security-headers">Security headers</h3>
+<p>Modern browsers respect a bunch of HTTP headers that significantly harden your API and the apps that consume it.</p>
+<ul>
+<li><code>Strict-Transport-Security</code> — force HTTPS</li>
+<li><code>Content-Security-Policy</code> — control what scripts can load</li>
+<li><code>X-Content-Type-Options: nosniff</code> — block MIME sniffing</li>
+<li><code>X-Frame-Options: DENY</code> — block clickjacking</li>
+<li><code>Referrer-Policy: no-referrer</code> — control referer leaks</li>
+</ul>
+
+<h3 id="cors-configured-carefully">CORS configured carefully</h3>
+<p>Cross-Origin Resource Sharing. Decides which web origins can hit your API from a browser. <code>Access-Control-Allow-Origin: *</code> is fine for fully public APIs but disastrous for anything authenticated. Allowlist specific origins.</p>
+
+<h3 id="secrets-management">Secrets management</h3>
+<p>API keys, database passwords, signing keys never go in source code or env files committed to git. Use a vault (AWS Secrets Manager, HashiCorp Vault, Google Secret Manager). Rotate regularly. Never log them.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="380" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">API Security Layers (Defense in Depth)</text>
+
+  <!-- Concentric layers -->
+  <rect x="50" y="60" width="700" height="300" rx="14" fill="rgba(124,92,255,0.08)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="400" y="85" text-anchor="middle" fill="#7c5cff" font-size="13" font-weight="700">1. Edge (CDN / WAF)</text>
+  <text x="400" y="105" text-anchor="middle" fill="#9aa3b2" font-size="11">DDoS protection · TLS termination · IP filtering · bot detection</text>
+
+  <rect x="100" y="120" width="600" height="220" rx="12" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="400" y="145" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">2. API Gateway</text>
+  <text x="400" y="165" text-anchor="middle" fill="#9aa3b2" font-size="11">Auth · rate limiting · input validation · request logging</text>
+
+  <rect x="160" y="180" width="480" height="140" rx="10" fill="rgba(34,197,94,0.08)" stroke="#22c55e" stroke-width="2"/>
+  <text x="400" y="205" text-anchor="middle" fill="#22c55e" font-size="13" font-weight="700">3. Service Layer</text>
+  <text x="400" y="225" text-anchor="middle" fill="#9aa3b2" font-size="11">Authorization checks · business rules · output filtering</text>
+
+  <rect x="240" y="240" width="320" height="60" rx="8" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="400" y="265" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">4. Data Layer</text>
+  <text x="400" y="285" text-anchor="middle" fill="#9aa3b2" font-size="11">Parameterized queries · encryption at rest · least privilege</text>
+</svg>
+</div>
+
+<h2 id="logging-and-monitoring">Logging and monitoring</h2>
+<p>Log every authentication attempt (success and failure). Log every authorization decision. Log unusual patterns: a user ID accessing thousands of records, an API key suddenly seeing 100x normal traffic, requests from a new country. Without monitoring, breaches go undetected for months. The average is something like 200 days. Better logging cuts that to days.</p>
+
+<h2 id="the-mindset">The mindset</h2>
+<p>Security is not a feature you bolt on at the end. It has to be a default in the way you build. Every new endpoint is a new attack surface. The cheapest time to fix a vulnerability is at design review. The most expensive time is after the breach hits the news.</p>
+
+<div class="callout">
+<strong>Threat model your APIs:</strong> For each endpoint, ask "who can call this, what do they get, and what is the worst thing they could do with it?" If you can not answer concisely, you do not understand it well enough to ship it.
+</div>
+
+    <div class="prev-next">
+      <a href="oauth-jwt.html"><div class="label">← Previous</div><div class="title">OAuth 2.0 and JWT</div></a>
+      <a class="right" href="logging-metrics-tracing.html"><div class="label">Next →</div><div class="title">Logging, Metrics, and Tracing</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-threat-landscape">The threat landscape</a></li><li class="toc-h2"><a href="#defenses-you-should-always-have">Defenses you should always have</a></li><li class="toc-h3"><a href="#tls-everywhere">TLS everywhere</a></li><li class="toc-h3"><a href="#authentication-and-authorization-on-every-endpoint">Authentication and authorization on every endpoint</a></li><li class="toc-h3"><a href="#input-validation">Input validation</a></li><li class="toc-h3"><a href="#parameterized-queries">Parameterized queries</a></li><li class="toc-h3"><a href="#output-encoding">Output encoding</a></li><li class="toc-h3"><a href="#rate-limiting-and-quotas">Rate limiting and quotas</a></li><li class="toc-h3"><a href="#security-headers">Security headers</a></li><li class="toc-h3"><a href="#cors-configured-carefully">CORS configured carefully</a></li><li class="toc-h3"><a href="#secrets-management">Secrets management</a></li><li class="toc-h2"><a href="#logging-and-monitoring">Logging and monitoring</a></li><li class="toc-h2"><a href="#the-mindset">The mindset</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

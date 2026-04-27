@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Caching Strategies | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A cache stores recent or popular data closer to where it is used. Pick the right read and write strategy and you turn a slow database into a fast service. Pick wrong and you serve stale or lost data.">
+<meta property="og:title" content="Caching Strategies | System Design by DevNinja">
+<meta property="og:description" content="A cache stores recent or popular data closer to where it is used. Pick the right read and write strategy and you turn a slow database into a fast service. Pick wrong and you serve stale or lost data.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="active" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-caching">Caching</a><span class="sep">/</span><span>Caching Strategies</span></div>
+    <h1>Caching Strategies</h1>
+    <div class="article-meta">Chapter 05 · Caching</div>
+    <p class="lede">A cache stores recent or popular data closer to where it is used. Pick the right read and write strategy and you turn a slow database into a fast service. Pick wrong and you serve stale or lost data.</p>
+    
+<h2 id="why-we-cache">Why we cache</h2>
+<p>Memory access is roughly 100x faster than SSD, which is roughly 100x faster than disk. A network call to your database might take 5-10ms. A cache lookup is sub-millisecond. If you can serve a request from cache instead of the database, the request is 10x to 100x faster, and your database does 10x to 100x less work.</p>
+<p>Caching is the single highest-leverage performance technique in system design. The interview answer "we'd cache that" is right surprisingly often. The follow-up question is always "how exactly?". That's what this topic covers.</p>
+
+<h2 id="where-caches-live">Where caches live</h2>
+<ul>
+<li><strong>Browser cache.</strong> The client itself stores responses.</li>
+<li><strong>CDN cache.</strong> Covered separately. Edge-of-network.</li>
+<li><strong>Reverse proxy cache.</strong> NGINX, Varnish.</li>
+<li><strong>Application-level cache.</strong> Redis, Memcached. The "cache layer" you usually mean.</li>
+<li><strong>In-process cache.</strong> A hash map in your app. Fastest, smallest, lost on restart.</li>
+<li><strong>Database cache.</strong> The DB's own buffer pool. Mostly invisible to you.</li>
+</ul>
+
+<h2 id="the-five-read-write-patterns">The five read/write patterns</h2>
+
+<h3 id="1-cache-aside-lazy-loading">1. Cache-aside (lazy loading)</h3>
+<p>The application checks the cache first. If miss, it reads from the database, then populates the cache. Writes go directly to the database; the cache is invalidated.</p>
+<pre><code>data = cache.get(key)
+if data is None:
+    data = db.query(key)
+    cache.set(key, data, ttl=300)
+return data</code></pre>
+<p>Most popular pattern. Simple. Resilient (cache failure does not break reads, just makes them slower). Risk: cache and database can drift if invalidation is missed.</p>
+
+<h3 id="2-read-through">2. Read-through</h3>
+<p>The cache layer itself reads from the database on a miss. The application talks only to the cache. Simpler app code, but the cache library has to support it (DynamoDB DAX, Hazelcast).</p>
+
+<h3 id="3-write-through">3. Write-through</h3>
+<p>Every write goes to the cache and the database synchronously. The cache is always fresh. Cost: writes are slower (two systems must succeed).</p>
+
+<h3 id="4-write-behind-write-back">4. Write-behind (write-back)</h3>
+<p>Writes go to the cache. The cache asynchronously flushes to the database. Fast writes. Risk: cache crash between write and flush loses data.</p>
+
+<h3 id="5-write-around">5. Write-around</h3>
+<p>Writes go straight to the database, skipping the cache. Cache is populated only on read. Useful when written data is rarely read soon after (event logs).</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">CACHE-ASIDE FLOW</text>
+
+  <rect x="40" y="80" width="120" height="50" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="100" y="110" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">App</text>
+
+  <rect x="280" y="80" width="120" height="50" rx="8" fill="#11141b" stroke="#22d3ee"/>
+  <text x="340" y="100" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="13" font-weight="700">Cache</text>
+  <text x="340" y="118" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Redis</text>
+
+  <ellipse cx="580" cy="105" rx="60" ry="22" fill="none" stroke="#7c5cff" stroke-width="1.5"/>
+  <text x="580" y="110" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="13">Database</text>
+
+  <line x1="160" y1="100" x2="280" y2="100" stroke="#22d3ee" marker-end="url(#cAr)"/>
+  <text x="220" y="92" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="11">1. GET</text>
+
+  <line x1="280" y1="115" x2="160" y2="115" stroke="#34d399" marker-end="url(#cAg)"/>
+  <text x="220" y="135" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="11">2. hit → return</text>
+
+  <line x1="160" y1="180" x2="520" y2="180" stroke="#fbbf24" marker-end="url(#cAy)"/>
+  <text x="340" y="172" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="11">2'. miss → query DB</text>
+
+  <line x1="520" y1="220" x2="160" y2="220" stroke="#7c5cff" marker-end="url(#cAp)"/>
+  <text x="340" y="240" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="11">3'. result → app</text>
+
+  <line x1="100" y1="240" x2="280" y2="200" stroke="#7c5cff" stroke-dasharray="3 3" marker-end="url(#cAp)"/>
+  <text x="190" y="255" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">4'. populate cache</text>
+
+  <defs>
+    <marker id="cAr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker>
+    <marker id="cAg" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#34d399"/></marker>
+    <marker id="cAy" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#fbbf24"/></marker>
+    <marker id="cAp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7c5cff"/></marker>
+  </defs>
+</svg>
+<div class="caption">Cache-aside: the app handles the dance. Hit returns fast; miss triggers DB read and cache fill.</div>
+</div>
+
+<h2 id="pitfalls-every-cache-designer-hits">Pitfalls every cache designer hits</h2>
+
+<h3 id="cache-stampede-thundering-herd">Cache stampede (thundering herd)</h3>
+<p>A popular cache key expires. Suddenly 10,000 requests miss simultaneously and all hit the database. The DB falls over. Mitigations: lock around cache fills (only one request rebuilds), early refresh (refresh before expiry while still serving stale), or probabilistic expiry.</p>
+
+<h3 id="cache-penetration">Cache penetration</h3>
+<p>Attackers hit your system with random keys that don't exist. Every request misses cache and hits the database. Mitigation: cache the "not found" answer too, with short TTL.</p>
+
+<h3 id="cache-breakdown">Cache breakdown</h3>
+<p>One specific hot key expires and floods the DB before refilling. Mitigations: never expire hot keys, refresh in background, or use a write-through pattern for them.</p>
+
+<h3 id="stale-data">Stale data</h3>
+<p>The DB has new data; the cache has old. User sees the old. The classic invalidation problem. Two approaches: short TTLs (eventual consistency, simpler), or explicit invalidation on write (consistent, more complex).</p>
+
+<div class="callout warn">
+<strong>The hidden bug</strong>
+You cached a list of 100 user IDs. A user is deleted. The cache still has the old list. A user is added. The cache is missing them. Bulk lists are notoriously hard to keep fresh. Either invalidate aggressively or re-design to fetch IDs from DB and only cache per-ID.
+</div>
+
+<h2 id="what-to-actually-cache">What to actually cache</h2>
+<p>Look for queries that:</p>
+<ul>
+<li>Are read often, written rarely.</li>
+<li>Are expensive to compute (joins, aggregations).</li>
+<li>Are the same for many users.</li>
+</ul>
+<p>Don't cache things that are different per request, change every second, or are cheap to compute. Caching everything is a real anti-pattern.</p>
+
+<h2 id="reasonable-defaults">Reasonable defaults</h2>
+<table>
+<tr><th>Data type</th><th>TTL</th><th>Strategy</th></tr>
+<tr><td>User profile</td><td>10 min</td><td>Cache-aside, invalidate on update</td></tr>
+<tr><td>Product catalog</td><td>1 hour</td><td>Cache-aside</td></tr>
+<tr><td>Session</td><td>30 min sliding</td><td>Write-through</td></tr>
+<tr><td>Authentication token</td><td>5 min</td><td>Cache-aside, never longer than token</td></tr>
+<tr><td>Computed feed</td><td>1 min</td><td>Cache-aside, eventual consistency</td></tr>
+</table>
+
+<p>Caching is one of those topics where the basic ideas are easy but the operational nuance is everything. Start with cache-aside. Watch for stampedes. Plan invalidation explicitly. Most outage stories involving "the cache" are actually stories of weak invalidation strategies.</p>
+
+    <div class="prev-next">
+      <a href="cdn.html"><div class="label">← Previous</div><div class="title">Content Delivery Networks (CDN)</div></a>
+      <a class="right" href="cache-eviction-policies.html"><div class="label">Next →</div><div class="title">Cache Eviction Policies</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-we-cache">Why we cache</a></li><li class="toc-h2"><a href="#where-caches-live">Where caches live</a></li><li class="toc-h2"><a href="#the-five-read-write-patterns">The five read/write patterns</a></li><li class="toc-h3"><a href="#1-cache-aside-lazy-loading">1. Cache-aside (lazy loading)</a></li><li class="toc-h3"><a href="#2-read-through">2. Read-through</a></li><li class="toc-h3"><a href="#3-write-through">3. Write-through</a></li><li class="toc-h3"><a href="#4-write-behind-write-back">4. Write-behind (write-back)</a></li><li class="toc-h3"><a href="#5-write-around">5. Write-around</a></li><li class="toc-h2"><a href="#pitfalls-every-cache-designer-hits">Pitfalls every cache designer hits</a></li><li class="toc-h3"><a href="#cache-stampede-thundering-herd">Cache stampede (thundering herd)</a></li><li class="toc-h3"><a href="#cache-penetration">Cache penetration</a></li><li class="toc-h3"><a href="#cache-breakdown">Cache breakdown</a></li><li class="toc-h3"><a href="#stale-data">Stale data</a></li><li class="toc-h2"><a href="#what-to-actually-cache">What to actually cache</a></li><li class="toc-h2"><a href="#reasonable-defaults">Reasonable defaults</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

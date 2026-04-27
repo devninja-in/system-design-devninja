@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design a Notification System | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design a system that sends push, email, SMS, and in-app notifications at scale. The challenge is reliable delivery across multiple channels with personalization, scheduling, and aggressive rate control.">
+<meta property="og:title" content="Design a Notification System | System Design by DevNinja">
+<meta property="og:description" content="Design a system that sends push, email, SMS, and in-app notifications at scale. The challenge is reliable delivery across multiple channels with personalization, scheduling, and aggressive rate control.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="active" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design a Notification System</span></div>
+    <h1>Design a Notification System</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design a system that sends push, email, SMS, and in-app notifications at scale. The challenge is reliable delivery across multiple channels with personalization, scheduling, and aggressive rate control.</p>
+    
+<h2 id="problem">Problem</h2>
+<p>Build a service that lets other services in the company say "send a notification to user X about event Y" and reliably delivers it via the right channels (push, email, SMS, in-app). Handle billions of notifications per day. Respect user preferences. Avoid spam and duplicates.</p>
+
+<h2 id="why-this-is-hard">Why this is hard</h2>
+<p>Each channel has its own provider with its own quirks. APNs for iOS push, FCM for Android, SES or SendGrid for email, Twilio for SMS. Each has rate limits, errors, retry semantics. Each has different delivery guarantees. Users have preferences across channels and topics. Some notifications are urgent, some can be batched. And the volume is huge.</p>
+
+<h2 id="architecture">Architecture</h2>
+
+<div class="diagram">
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="400" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Notification System</text>
+
+  <!-- Producer services -->
+  <rect x="40" y="70" width="120" height="36" rx="6" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="1.5"/>
+  <text x="100" y="93" text-anchor="middle" fill="#e6e8ee" font-size="12">Order Service</text>
+  <rect x="40" y="120" width="120" height="36" rx="6" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="1.5"/>
+  <text x="100" y="143" text-anchor="middle" fill="#e6e8ee" font-size="12">Auth Service</text>
+  <rect x="40" y="170" width="120" height="36" rx="6" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="1.5"/>
+  <text x="100" y="193" text-anchor="middle" fill="#e6e8ee" font-size="12">Marketing</text>
+
+  <!-- Notification API -->
+  <rect x="200" y="100" width="140" height="80" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="270" y="130" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Notification API</text>
+  <text x="270" y="150" text-anchor="middle" fill="#9aa3b2" font-size="11">+ template engine</text>
+  <text x="270" y="168" text-anchor="middle" fill="#9aa3b2" font-size="11">+ user prefs lookup</text>
+
+  <!-- Queue -->
+  <rect x="380" y="100" width="140" height="80" rx="8" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="450" y="130" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Per-channel queues</text>
+  <text x="450" y="150" text-anchor="middle" fill="#9aa3b2" font-size="11">push / email / sms</text>
+  <text x="450" y="168" text-anchor="middle" fill="#9aa3b2" font-size="11">priority lanes</text>
+
+  <!-- Channel workers -->
+  <rect x="560" y="60" width="160" height="36" rx="6" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="640" y="83" text-anchor="middle" fill="#e6e8ee" font-size="12">Push worker → APNs/FCM</text>
+  <rect x="560" y="110" width="160" height="36" rx="6" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="640" y="133" text-anchor="middle" fill="#e6e8ee" font-size="12">Email worker → SES</text>
+  <rect x="560" y="160" width="160" height="36" rx="6" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="640" y="183" text-anchor="middle" fill="#e6e8ee" font-size="12">SMS worker → Twilio</text>
+  <rect x="560" y="210" width="160" height="36" rx="6" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="640" y="233" text-anchor="middle" fill="#e6e8ee" font-size="12">In-app worker → WS</text>
+
+  <!-- User prefs DB -->
+  <rect x="200" y="230" width="140" height="50" rx="8" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+  <text x="270" y="252" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">User Prefs</text>
+  <text x="270" y="270" text-anchor="middle" fill="#9aa3b2" font-size="11">channels · topics · DND</text>
+
+  <!-- Dedupe -->
+  <rect x="380" y="230" width="140" height="50" rx="8" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+  <text x="450" y="252" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Dedupe Cache</text>
+  <text x="450" y="270" text-anchor="middle" fill="#9aa3b2" font-size="11">recent notification IDs</text>
+
+  <!-- Tracking -->
+  <rect x="560" y="280" width="160" height="50" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="640" y="302" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Delivery Tracking</text>
+  <text x="640" y="320" text-anchor="middle" fill="#9aa3b2" font-size="11">opens · clicks · bounces</text>
+
+  <!-- Arrows -->
+  <path d="M 160 90 L 200 130" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 160 138 L 200 145" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 160 188 L 200 160" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 340 140 L 380 140" stroke="#9aa3b2" stroke-width="2"/><polygon points="380,140 372,136 372,144" fill="#9aa3b2"/>
+  <path d="M 520 130 L 560 80" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 520 140 L 560 130" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 520 150 L 560 180" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 520 160 L 560 230" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 270 180 L 270 230" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <path d="M 450 180 L 450 230" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="3,3"/>
+</svg>
+</div>
+
+<h2 id="the-flow">The flow</h2>
+<ol>
+<li>Producer service POSTs to Notification API: <code>{user_id, type: "order_shipped", data: {...}}</code></li>
+<li>API loads user preferences. If they have opted out of marketing emails or are in Do Not Disturb hours, drop or defer that channel.</li>
+<li>API renders the message from a template (per channel, per locale).</li>
+<li>Dedupe check: have we sent this exact notification (same key) recently? If yes, skip.</li>
+<li>API enqueues one job per channel into the appropriate queue.</li>
+<li>Channel workers consume jobs, call the provider API, handle errors.</li>
+<li>Delivery status (sent, delivered, opened, bounced) is tracked back via webhooks for analytics.</li>
+</ol>
+
+<h2 id="channel-specific-gotchas">Channel-specific gotchas</h2>
+<ul>
+<li><strong>APNs/FCM:</strong> Token expires when user reinstalls. Worker must handle "invalid token" by marking the device dead in your DB. Provider has rate limits per app, plan accordingly.</li>
+<li><strong>Email:</strong> Bounce handling is critical. Hard bounces should suppress the address forever. Soft bounces retry. Sender reputation depends on it.</li>
+<li><strong>SMS:</strong> Expensive ($0.01-$0.10 per message). Heavily rate-limit and reserve for high-value notifications. Comply with regulations (TCPA in US, GDPR in EU). Honor STOP responses.</li>
+<li><strong>In-app:</strong> If the user is online, push down their websocket. If offline, store in a notifications inbox they see when they next open the app.</li>
+</ul>
+
+<h2 id="reliability">Reliability</h2>
+<p>Notifications are at-least-once by default. Idempotency key (the notification ID) ensures retries do not double-send. Failed sends go to a dead-letter queue for manual investigation. Critical channels (auth codes, payment confirmations) have higher priority queues with SLAs.</p>
+
+<h2 id="throttling-and-aggregation">Throttling and aggregation</h2>
+<p>If a user has 50 events in 5 minutes, do not send 50 push notifications. Aggregate: "You have 50 new likes". The aggregation logic is per notification type. Some are time-windowed, some are count-windowed, some are user-controlled in their preferences.</p>
+
+<div class="callout">
+<strong>Operational lesson:</strong> Your notification system will eventually be used to spam users. Build admin tools that can pause specific notification types globally, mute marketing across the system, or rate-limit by event source. The day a bug sends 50 notifications to every user is the day you need that switch.
+</div>
+
+    <div class="prev-next">
+      <a href="design-uber.html"><div class="label">← Previous</div><div class="title">Design Uber / Ride Sharing</div></a>
+      <div></div>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#problem">Problem</a></li><li class="toc-h2"><a href="#why-this-is-hard">Why this is hard</a></li><li class="toc-h2"><a href="#architecture">Architecture</a></li><li class="toc-h2"><a href="#the-flow">The flow</a></li><li class="toc-h2"><a href="#channel-specific-gotchas">Channel-specific gotchas</a></li><li class="toc-h2"><a href="#reliability">Reliability</a></li><li class="toc-h2"><a href="#throttling-and-aggregation">Throttling and aggregation</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

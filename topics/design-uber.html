@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design Uber / Ride Sharing | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design Uber. Real-time location tracking, driver-rider matching, geospatial indexing, surge pricing, ride lifecycle management. The location problem is the fun one.">
+<meta property="og:title" content="Design Uber / Ride Sharing | System Design by DevNinja">
+<meta property="og:description" content="Design Uber. Real-time location tracking, driver-rider matching, geospatial indexing, surge pricing, ride lifecycle management. The location problem is the fun one.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="active" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design Uber / Ride Sharing</span></div>
+    <h1>Design Uber / Ride Sharing</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design Uber. Real-time location tracking, driver-rider matching, geospatial indexing, surge pricing, ride lifecycle management. The location problem is the fun one.</p>
+    
+<h2 id="problem">Problem</h2>
+<p>Riders open the app and request a ride. The system finds nearby available drivers, picks one, communicates the request. Track both parties on the map in real time. Handle pickup, trip, dropoff, payment.</p>
+
+<h2 id="scale">Scale</h2>
+<p>Tens of millions of rides per day. Millions of drivers online at peak. Drivers report location every 4 seconds while online. That is a write-heavy, geospatial problem.</p>
+
+<h2 id="core-data-model">Core data model</h2>
+<p>Three main entities: User (rider), Driver (with current location), Trip. Trip moves through states: requested → matched → driver arriving → in progress → completed. Each transition is an event.</p>
+
+<h2 id="location-ingest">Location ingest</h2>
+<p>Every driver client sends a location update every 4 seconds via a persistent connection. With 1 million online drivers, that is 250K writes per second of location data. Going to a row-level update on every ping does not scale. Pattern: write to a fast in-memory store (Redis or memcached), with periodic flushes to a persistent store for history.</p>
+
+<h2 id="geospatial-indexing">Geospatial indexing</h2>
+<p>The hard problem: given a rider's location, find all drivers within X kilometers. Two approaches.</p>
+
+<h3 id="geohash">Geohash</h3>
+<p>Encode lat/lng into a string where common prefixes mean geographical proximity. Cells are rectangles on the globe. Look up nearby drivers by querying for nearby geohash prefixes. Simple, but cells distort near the poles, and edge cases happen at cell boundaries.</p>
+
+<h3 id="quadtree-s2-cells">Quadtree / S2 cells</h3>
+<p>Recursively divide space into cells, four at a time, until each cell has roughly the same number of drivers. Google's S2 library is the gold standard. Uber actually uses a variant called H3 (hexagonal cells) which has nicer properties for movement.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="760" height="360" fill="transparent"/>
+  <text x="380" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Geospatial Driver Lookup (H3 hexes)</text>
+
+  <!-- Hex grid - simplified -->
+  <g stroke="#3a3f4b" stroke-width="1" fill="none">
+    <polygon points="200,100 240,80 280,100 280,140 240,160 200,140"/>
+    <polygon points="280,100 320,80 360,100 360,140 320,160 280,140"/>
+    <polygon points="360,100 400,80 440,100 440,140 400,160 360,140"/>
+    <polygon points="440,100 480,80 520,100 520,140 480,160 440,140"/>
+    <polygon points="240,160 280,140 320,160 320,200 280,220 240,200"/>
+    <polygon points="320,160 360,140 400,160 400,200 360,220 320,200"/>
+    <polygon points="400,160 440,140 480,160 480,200 440,220 400,200"/>
+    <polygon points="200,220 240,200 280,220 280,260 240,280 200,260"/>
+    <polygon points="280,220 320,200 360,220 360,260 320,280 280,260"/>
+    <polygon points="360,220 400,200 440,220 440,260 400,280 360,260"/>
+    <polygon points="440,220 480,200 520,220 520,260 480,280 440,260"/>
+  </g>
+
+  <!-- Highlight rider's hex and neighbors -->
+  <polygon points="320,160 360,140 400,160 400,200 360,220 320,200" fill="rgba(34,197,94,0.2)" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="240,160 280,140 320,160 320,200 280,220 240,200" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <polygon points="400,160 440,140 480,160 480,200 440,220 400,200" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <polygon points="280,100 320,80 360,100 360,140 320,160 280,140" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <polygon points="360,100 400,80 440,100 440,140 400,160 360,140" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <polygon points="280,220 320,200 360,220 360,260 320,280 280,260" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <polygon points="360,220 400,200 440,220 440,260 400,280 360,260" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+
+  <!-- Rider -->
+  <circle cx="360" cy="180" r="6" fill="#7c5cff"/>
+  <text x="360" y="170" text-anchor="middle" fill="#7c5cff" font-size="11" font-weight="600">Rider</text>
+
+  <!-- Drivers as dots -->
+  <g fill="#22d3ee">
+    <circle cx="270" cy="180" r="4"/>
+    <circle cx="290" cy="200" r="4"/>
+    <circle cx="420" cy="195" r="4"/>
+    <circle cx="380" cy="240" r="4"/>
+    <circle cx="340" cy="120" r="4"/>
+    <circle cx="320" cy="240" r="4"/>
+    <circle cx="450" cy="180" r="4"/>
+  </g>
+
+  <!-- Far away drivers (not queried) -->
+  <g fill="#6b7280">
+    <circle cx="220" cy="120" r="4"/>
+    <circle cx="500" cy="240" r="4"/>
+  </g>
+
+  <text x="380" y="330" text-anchor="middle" fill="#9aa3b2" font-size="12">Query rider's hex + 6 neighbors. Skip the rest. Hundreds of drivers reduced to a few.</text>
+</svg>
+</div>
+
+<h2 id="matching">Matching</h2>
+<p>When a rider requests a ride, the system queries the local hex (and a few neighboring hexes) for available drivers. Filter by ride type, vehicle availability, ETA. Pick the best match — usually closest by ETA, sometimes optimized for global efficiency (drivers in low-density areas may get priority to keep coverage).</p>
+
+<p>The matching service then sends the offer to the driver. They have, say, 15 seconds to accept. If declined or timed out, try the next best driver. This is a synchronous workflow with timeouts and rebid logic.</p>
+
+<h2 id="trip-lifecycle">Trip lifecycle</h2>
+<p>Once matched, both parties are notified. Their locations stream in real time and the app shows the driver moving on the map. State transitions are recorded as events. Events drive payments, ratings, and analytics downstream.</p>
+
+<h2 id="surge-pricing">Surge pricing</h2>
+<p>A pricing service watches local supply (drivers in hex) vs demand (active requests in hex). When demand outstrips supply, multiplier goes up. Updates every 30 seconds or so. Per-hex granularity gives geographically meaningful surge zones. The model is more complex in production (predicts future demand, smooths transitions) but the core idea is just a ratio.</p>
+
+<h2 id="things-to-call-out">Things to call out</h2>
+<ul>
+<li><strong>Cancellations:</strong> Riders or drivers can cancel up to a point. State machine carefully designed so cancellations during transit do not leave the system inconsistent.</li>
+<li><strong>Failures during a trip:</strong> If the driver's app crashes mid-trip, location stops. App reconnect resumes from last state. Trip ends are persisted server-side.</li>
+<li><strong>Multi-region:</strong> A rider in NYC does not need data from a driver in LA. Partition the system geographically, reducing the global state to a manageable size per region.</li>
+</ul>
+
+    <div class="prev-next">
+      <a href="design-youtube.html"><div class="label">← Previous</div><div class="title">Design YouTube / Video Streaming</div></a>
+      <a class="right" href="design-notification-system.html"><div class="label">Next →</div><div class="title">Design a Notification System</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#problem">Problem</a></li><li class="toc-h2"><a href="#scale">Scale</a></li><li class="toc-h2"><a href="#core-data-model">Core data model</a></li><li class="toc-h2"><a href="#location-ingest">Location ingest</a></li><li class="toc-h2"><a href="#geospatial-indexing">Geospatial indexing</a></li><li class="toc-h3"><a href="#geohash">Geohash</a></li><li class="toc-h3"><a href="#quadtree-s2-cells">Quadtree / S2 cells</a></li><li class="toc-h2"><a href="#matching">Matching</a></li><li class="toc-h2"><a href="#trip-lifecycle">Trip lifecycle</a></li><li class="toc-h2"><a href="#surge-pricing">Surge pricing</a></li><li class="toc-h2"><a href="#things-to-call-out">Things to call out</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

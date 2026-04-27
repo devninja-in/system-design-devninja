@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design YouTube / Video Streaming | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design YouTube. Video upload, transcoding, storage at petabyte scale, global delivery via CDN, recommendation, and the surprisingly hard problem of view counting at scale.">
+<meta property="og:title" content="Design YouTube / Video Streaming | System Design by DevNinja">
+<meta property="og:description" content="Design YouTube. Video upload, transcoding, storage at petabyte scale, global delivery via CDN, recommendation, and the surprisingly hard problem of view counting at scale.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="active" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design YouTube / Video Streaming</span></div>
+    <h1>Design YouTube / Video Streaming</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design YouTube. Video upload, transcoding, storage at petabyte scale, global delivery via CDN, recommendation, and the surprisingly hard problem of view counting at scale.</p>
+    
+<h2 id="the-problem">The problem</h2>
+<p>Users upload videos. The system transcodes them into multiple resolutions and bitrates. Users worldwide stream them with low buffering. Comments, likes, view counts, recommendations.</p>
+
+<h2 id="scale">Scale</h2>
+<p>500 hours of video uploaded per minute. 1 billion hours watched per day. Petabytes of storage. The dominant cost is bandwidth and storage, not compute.</p>
+
+<h2 id="upload-pipeline">Upload pipeline</h2>
+<p>Browser uploads via resumable chunked upload (so a dropped connection does not lose the whole file). Raw video lands in object storage (S3 or equivalent). A message goes onto a queue saying "video X needs processing".</p>
+
+<p>A transcoding fleet picks up jobs. For each video, it produces multiple renditions: 144p, 240p, 360p, 480p, 720p, 1080p, sometimes 4K. Each rendition is split into 2-10 second chunks for adaptive streaming (HLS or DASH). Per-rendition manifest plus a master manifest gets generated.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="380" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Video Pipeline: Upload → Encode → Deliver</text>
+
+  <!-- Upload -->
+  <rect x="40" y="70" width="120" height="60" rx="8" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="100" y="95" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Uploader</text>
+  <text x="100" y="115" text-anchor="middle" fill="#9aa3b2" font-size="11">(chunked)</text>
+
+  <!-- Raw storage -->
+  <rect x="200" y="70" width="120" height="60" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="260" y="95" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Raw S3</text>
+  <text x="260" y="115" text-anchor="middle" fill="#9aa3b2" font-size="11">(original master)</text>
+
+  <!-- Queue -->
+  <rect x="360" y="70" width="120" height="60" rx="8" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="420" y="95" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Job Queue</text>
+  <text x="420" y="115" text-anchor="middle" fill="#9aa3b2" font-size="11">(SQS / Kafka)</text>
+
+  <!-- Transcoder fleet -->
+  <rect x="520" y="60" width="160" height="80" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="600" y="85" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Transcoder Fleet</text>
+  <text x="600" y="105" text-anchor="middle" fill="#9aa3b2" font-size="11">144p · 360p · 720p</text>
+  <text x="600" y="123" text-anchor="middle" fill="#9aa3b2" font-size="11">1080p · 4K · audio</text>
+
+  <!-- Output storage -->
+  <rect x="520" y="170" width="160" height="60" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="600" y="195" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Encoded S3</text>
+  <text x="600" y="215" text-anchor="middle" fill="#9aa3b2" font-size="11">(HLS/DASH chunks)</text>
+
+  <!-- CDN -->
+  <rect x="320" y="270" width="160" height="60" rx="8" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+  <text x="400" y="295" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">CDN</text>
+  <text x="400" y="315" text-anchor="middle" fill="#9aa3b2" font-size="11">(global edge cache)</text>
+
+  <!-- Viewers -->
+  <circle cx="100" cy="300" r="22" fill="rgba(124,92,255,0.15)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="100" y="305" text-anchor="middle" fill="#e6e8ee" font-size="11">Viewer</text>
+  <circle cx="700" cy="300" r="22" fill="rgba(124,92,255,0.15)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="700" y="305" text-anchor="middle" fill="#e6e8ee" font-size="11">Viewer</text>
+
+  <!-- Arrows -->
+  <path d="M 160 100 L 200 100" stroke="#9aa3b2" stroke-width="1.5"/><polygon points="200,100 192,96 192,104" fill="#9aa3b2"/>
+  <path d="M 320 100 L 360 100" stroke="#9aa3b2" stroke-width="1.5"/><polygon points="360,100 352,96 352,104" fill="#9aa3b2"/>
+  <path d="M 480 100 L 520 100" stroke="#9aa3b2" stroke-width="1.5"/><polygon points="520,100 512,96 512,104" fill="#9aa3b2"/>
+  <path d="M 600 140 L 600 170" stroke="#9aa3b2" stroke-width="1.5"/><polygon points="600,170 596,162 604,162" fill="#9aa3b2"/>
+  <path d="M 520 200 L 480 280" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 320 300 L 122 300" stroke="#22c55e" stroke-width="2"/><polygon points="122,300 130,296 130,304" fill="#22c55e"/>
+  <path d="M 480 300 L 678 300" stroke="#22c55e" stroke-width="2"/><polygon points="678,300 670,296 670,304" fill="#22c55e"/>
+</svg>
+</div>
+
+<h2 id="streaming-protocol">Streaming protocol</h2>
+<p>HLS (HTTP Live Streaming) or MPEG-DASH. The video is split into chunks (each maybe 6 seconds). The client downloads a manifest listing all chunks at all qualities. As the player plays, it monitors bandwidth and switches between qualities chunk by chunk. This is "adaptive bitrate streaming" and is why YouTube smoothly degrades quality on slow connections.</p>
+
+<h2 id="cdn-delivery">CDN delivery</h2>
+<p>You can not serve global users from a single datacenter. Encoded chunks are pushed to a CDN (Cloudflare, Akamai, Google's own). Edge nodes cache popular videos near users. A user in Tokyo hitting a popular video gets it from a Tokyo edge, not from Virginia. This is the difference between 200 ms first frame and 2 seconds first frame.</p>
+
+<h2 id="metadata-storage">Metadata storage</h2>
+<p>Video metadata (title, description, uploader, tags, etc.) goes in a relational or document store. Comments are huge volume — stored separately, sharded by video_id. Likes and views are counters with their own scaling problem.</p>
+
+<h2 id="the-view-count-problem">The view count problem</h2>
+<p>A popular video gets 100K views per second. If every view did <code>UPDATE videos SET views = views + 1</code> on a single row, you would have a hot row that would melt the database. Solutions: write events to Kafka instead of incrementing in-line, then have a batch job aggregate counts every few seconds and update the metadata. Or use approximate counters (HyperLogLog). Or per-shard counters that get summed when displayed.</p>
+
+<h2 id="recommendations">Recommendations</h2>
+<p>Out of scope here, but worth mentioning. A separate ML pipeline ingests watch history, click events, dwell time. Trains models offline. Serves recommendations from an online service. The recommendation feed is heavily personalized and pre-computed for active users.</p>
+
+<h2 id="other-interesting-bits">Other interesting bits</h2>
+<ul>
+<li><strong>Live streaming:</strong> Different beast. Uses RTMP for ingest, ultra-low-latency HLS or LL-DASH for playback. End-to-end latency around 5 seconds is the typical target.</li>
+<li><strong>Copyright (Content ID):</strong> Fingerprint every uploaded video, match against rights-holder registry, take action. Massive audio/video matching pipeline.</li>
+<li><strong>Storage tiering:</strong> Hot videos on fast SSD, long tail on cheaper cold storage. Tiered automatically based on access patterns.</li>
+</ul>
+
+    <div class="prev-next">
+      <a href="design-whatsapp.html"><div class="label">← Previous</div><div class="title">Design WhatsApp / Messaging Service</div></a>
+      <a class="right" href="design-uber.html"><div class="label">Next →</div><div class="title">Design Uber / Ride Sharing</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-problem">The problem</a></li><li class="toc-h2"><a href="#scale">Scale</a></li><li class="toc-h2"><a href="#upload-pipeline">Upload pipeline</a></li><li class="toc-h2"><a href="#streaming-protocol">Streaming protocol</a></li><li class="toc-h2"><a href="#cdn-delivery">CDN delivery</a></li><li class="toc-h2"><a href="#metadata-storage">Metadata storage</a></li><li class="toc-h2"><a href="#the-view-count-problem">The view count problem</a></li><li class="toc-h2"><a href="#recommendations">Recommendations</a></li><li class="toc-h2"><a href="#other-interesting-bits">Other interesting bits</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

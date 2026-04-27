@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design WhatsApp / Messaging Service | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design WhatsApp. Persistent connections at massive scale, message ordering, delivery guarantees, online presence, end-to-end encryption. The classic real-time messaging problem.">
+<meta property="og:title" content="Design WhatsApp / Messaging Service | System Design by DevNinja">
+<meta property="og:description" content="Design WhatsApp. Persistent connections at massive scale, message ordering, delivery guarantees, online presence, end-to-end encryption. The classic real-time messaging problem.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="active" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design WhatsApp / Messaging Service</span></div>
+    <h1>Design WhatsApp / Messaging Service</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design WhatsApp. Persistent connections at massive scale, message ordering, delivery guarantees, online presence, end-to-end encryption. The classic real-time messaging problem.</p>
+    
+<h2 id="the-problem">The problem</h2>
+<p>Build a 1:1 and group messaging service. Messages must be delivered reliably even when recipients are offline. Must support delivery receipts (sent, delivered, read), online presence, group chat up to a few hundred members, and end-to-end encryption.</p>
+
+<h2 id="scale-numbers">Scale numbers</h2>
+<p>WhatsApp does roughly 100 billion messages per day. That is 1.2 million messages per second. 2 billion users, with maybe 500 million online concurrently. Handling 500 million simultaneous connections is the central engineering problem.</p>
+
+<h2 id="the-connection-layer">The connection layer</h2>
+<p>HTTP request/response does not work here. Polling for new messages every few seconds wastes battery and adds latency. The right primitive is a persistent connection — websocket or a custom TCP protocol like WhatsApp's old XMPP variant. Each online user holds an open connection to a "chat server". When a message arrives for them, the server pushes it down that connection.</p>
+
+<p>500 million concurrent connections divided across, say, 50K servers means 10K connections per server. Modern OS and language runtimes can handle this comfortably (Erlang and Go both excel). The user-to-server mapping is in a routing table — when you want to send to user 42, look up which server holds 42's connection, forward there.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="400" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Messaging System Architecture</text>
+
+  <!-- Sender -->
+  <circle cx="80" cy="100" r="22" fill="rgba(124,92,255,0.15)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="80" y="105" text-anchor="middle" fill="#e6e8ee" font-size="11">Alice</text>
+
+  <!-- Chat server 1 -->
+  <rect x="180" y="70" width="140" height="60" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="250" y="95" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Chat Server 1</text>
+  <text x="250" y="115" text-anchor="middle" fill="#9aa3b2" font-size="11">(Alice's connection)</text>
+
+  <!-- Path -->
+  <path d="M 102 100 L 180 100" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="180,100 172,96 172,104" fill="#22c55e"/>
+  <text x="140" y="92" text-anchor="middle" fill="#9aa3b2" font-size="11">websocket</text>
+
+  <!-- Routing -->
+  <rect x="380" y="80" width="140" height="50" rx="8" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+  <text x="450" y="100" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="600">Routing Table</text>
+  <text x="450" y="120" text-anchor="middle" fill="#9aa3b2" font-size="11">user → server</text>
+
+  <path d="M 320 100 L 380 105" stroke="#9aa3b2" stroke-width="1.5"/>
+  <path d="M 520 105 L 580 100" stroke="#9aa3b2" stroke-width="1.5"/>
+
+  <!-- Chat server 2 -->
+  <rect x="580" y="70" width="140" height="60" rx="8" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="650" y="95" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Chat Server 2</text>
+  <text x="650" y="115" text-anchor="middle" fill="#9aa3b2" font-size="11">(Bob's connection)</text>
+
+  <!-- Bob -->
+  <circle cx="650" cy="180" r="22" fill="rgba(124,92,255,0.15)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="650" y="185" text-anchor="middle" fill="#e6e8ee" font-size="11">Bob</text>
+  <path d="M 650 130 L 650 158" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="650,158 646,150 654,150" fill="#22c55e"/>
+
+  <!-- Persistent storage -->
+  <rect x="180" y="240" width="140" height="60" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="2"/>
+  <text x="250" y="265" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Message Store</text>
+  <text x="250" y="285" text-anchor="middle" fill="#9aa3b2" font-size="11">(undelivered queue)</text>
+
+  <rect x="380" y="240" width="140" height="60" rx="8" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="2"/>
+  <text x="450" y="265" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Push Service</text>
+  <text x="450" y="285" text-anchor="middle" fill="#9aa3b2" font-size="11">(APNs / FCM)</text>
+
+  <rect x="580" y="240" width="140" height="60" rx="8" fill="rgba(124,92,255,0.1)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="650" y="265" text-anchor="middle" fill="#e6e8ee" font-size="13" font-weight="600">Presence Service</text>
+  <text x="650" y="285" text-anchor="middle" fill="#9aa3b2" font-size="11">(online/last seen)</text>
+
+  <text x="400" y="350" text-anchor="middle" fill="#9aa3b2" font-size="12">If recipient offline → store-and-forward + push notification when next online</text>
+</svg>
+</div>
+
+<h2 id="message-flow-for-a-1-1-chat">Message flow for a 1:1 chat</h2>
+<ol>
+<li>Alice sends a message to Chat Server 1 over her websocket.</li>
+<li>Server 1 looks up Bob in the routing table. Bob is connected to Server 2.</li>
+<li>Server 1 forwards the message to Server 2 over an internal RPC.</li>
+<li>Server 2 pushes the message down Bob's websocket.</li>
+<li>Bob's app sends an ACK back. Server 1 sends "delivered" status to Alice.</li>
+<li>If Bob is offline, the message is stored in the per-user queue and a push notification (APNs/FCM) wakes his phone. When he comes online, the queue is drained.</li>
+</ol>
+
+<h2 id="message-ordering">Message ordering</h2>
+<p>Messages within a single conversation must arrive in order. Approach: each conversation has a monotonic sequence number generated by the server. The client displays in sequence-number order, so even if messages arrive out of order due to retries, the UI is correct.</p>
+
+<h2 id="group-chats">Group chats</h2>
+<p>The naive approach is to fan out the message to N members, doing N delivery operations. This is fine for groups under a few hundred. At Discord/WhatsApp group scale, you batch and parallelize, and may also do server-side fanout where a single message ID is delivered to a group "channel" and members subscribe to it.</p>
+
+<h2 id="end-to-end-encryption">End-to-end encryption</h2>
+<p>WhatsApp uses the Signal Protocol. The key property is that the server never sees the message content. Each pair of users has a shared key derived through Diffie-Hellman, and messages are encrypted client-side. The server only sees ciphertext and routing info. This means features like server-side search are impossible without compromising privacy.</p>
+
+<h2 id="presence">Presence</h2>
+<p>Presence (online status, last seen) is high-volume and low-value, so do not over-engineer. Each chat server keeps an in-memory set of which of its connections is "online" and broadcasts changes to friends. Use eventual consistency — if your last-seen is off by a minute, nobody dies.</p>
+
+    <div class="prev-next">
+      <a href="design-rate-limiter.html"><div class="label">← Previous</div><div class="title">Design a Distributed Rate Limiter</div></a>
+      <a class="right" href="design-youtube.html"><div class="label">Next →</div><div class="title">Design YouTube / Video Streaming</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-problem">The problem</a></li><li class="toc-h2"><a href="#scale-numbers">Scale numbers</a></li><li class="toc-h2"><a href="#the-connection-layer">The connection layer</a></li><li class="toc-h2"><a href="#message-flow-for-a-1-1-chat">Message flow for a 1:1 chat</a></li><li class="toc-h2"><a href="#message-ordering">Message ordering</a></li><li class="toc-h2"><a href="#group-chats">Group chats</a></li><li class="toc-h2"><a href="#end-to-end-encryption">End-to-end encryption</a></li><li class="toc-h2"><a href="#presence">Presence</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

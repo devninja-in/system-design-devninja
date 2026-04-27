@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SQL vs NoSQL | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SQL gives you structure, joins, and ACID. NoSQL gives you flexibility, scale, and schema freedom. You pick by access pattern and growth profile, not by religion.">
+<meta property="og:title" content="SQL vs NoSQL | System Design by DevNinja">
+<meta property="og:description" content="SQL gives you structure, joins, and ACID. NoSQL gives you flexibility, scale, and schema freedom. You pick by access pattern and growth profile, not by religion.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="active" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-databases">Databases</a><span class="sep">/</span><span>SQL vs NoSQL</span></div>
+    <h1>SQL vs NoSQL</h1>
+    <div class="article-meta">Chapter 03 · Databases</div>
+    <p class="lede">SQL gives you structure, joins, and ACID. NoSQL gives you flexibility, scale, and schema freedom. You pick by access pattern and growth profile, not by religion.</p>
+    
+<h2 id="the-decision-that-shapes-everything">The decision that shapes everything</h2>
+<p>The database is the heart of your system. Picking the wrong one early is a mistake you pay for daily. The first decision is rarely "which product" but "which family". SQL or NoSQL? Even within NoSQL, which kind?</p>
+
+<h2 id="sql-relational-databases">SQL (relational) databases</h2>
+<p>Relational databases organize data into tables with strict schemas. Rows are linked by foreign keys. SQL (Structured Query Language) lets you join, filter, aggregate, and transact across them. Postgres, MySQL, Oracle, SQL Server are the headliners. They have been the default for forty years for good reason.</p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>ACID transactions across multiple tables.</li>
+<li>Powerful querying. JOINs, GROUP BY, window functions, full-text search.</li>
+<li>Strict schemas catch errors at write time, not query time.</li>
+<li>Mature tooling. Decades of indexes, optimizers, monitoring.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Hard to scale horizontally. Sharding a relational DB is doable but painful.</li>
+<li>Schema changes (migrations) on huge tables are operationally tricky.</li>
+<li>Some workloads (graphs, time series, blob storage) fit poorly.</li>
+</ul>
+
+<h2 id="nosql-four-distinct-families">NoSQL: four distinct families</h2>
+<p>"NoSQL" is a marketing term that hides four very different things. Confusing them is common.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">FOUR NoSQL FAMILIES</text>
+
+  <rect x="40" y="60" width="150" height="110" rx="10" fill="#11141b" stroke="#7c5cff"/>
+  <text x="115" y="85" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="13" font-weight="700">Key-Value</text>
+  <text x="115" y="105" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Redis</text>
+  <text x="115" y="120" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">DynamoDB</text>
+  <text x="115" y="145" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Sessions, caches</text>
+  <text x="115" y="160" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Lookup by key</text>
+
+  <rect x="210" y="60" width="150" height="110" rx="10" fill="#11141b" stroke="#22d3ee"/>
+  <text x="285" y="85" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="13" font-weight="700">Document</text>
+  <text x="285" y="105" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">MongoDB</text>
+  <text x="285" y="120" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">CouchDB</text>
+  <text x="285" y="145" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Nested JSON</text>
+  <text x="285" y="160" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Flexible schema</text>
+
+  <rect x="380" y="60" width="150" height="110" rx="10" fill="#11141b" stroke="#34d399"/>
+  <text x="455" y="85" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700">Wide-Column</text>
+  <text x="455" y="105" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Cassandra</text>
+  <text x="455" y="120" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">HBase, Bigtable</text>
+  <text x="455" y="145" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Massive scale</text>
+  <text x="455" y="160" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Time-series, logs</text>
+
+  <rect x="550" y="60" width="120" height="110" rx="10" fill="#11141b" stroke="#fbbf24"/>
+  <text x="610" y="85" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="13" font-weight="700">Graph</text>
+  <text x="610" y="105" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Neo4j</text>
+  <text x="610" y="120" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Neptune</text>
+  <text x="610" y="145" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Relationships</text>
+  <text x="610" y="160" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="10">Friend-of-friend</text>
+
+  <text x="350" y="220" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Each family solves a different access pattern. Pick by query shape.</text>
+
+  <rect x="100" y="240" width="500" height="50" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="350" y="260" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13" font-weight="700">SQL (relational)</text>
+  <text x="350" y="278" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Postgres, MySQL · Joins, transactions, mature · Default choice</text>
+</svg>
+<div class="caption">Five database families to know. SQL is still the default for most workloads.</div>
+</div>
+
+<h3 id="key-value-stores">Key-value stores</h3>
+<p>Store: a key maps to a blob of data. Get by key, set by key. That's it. Redis, Memcached (in memory), DynamoDB (durable). Built for fast lookups at huge scale. Bad at anything that requires querying by value.</p>
+
+<h3 id="document-stores">Document stores</h3>
+<p>Store: each record is a JSON-like document. Schema is flexible per document. MongoDB, CouchDB, Firestore. Good when records have nested structure or differ in shape (e.g., a product catalog where each category has different attributes).</p>
+
+<h3 id="wide-column-stores">Wide-column stores</h3>
+<p>Store: each row can have wildly different columns. Optimized for write-heavy workloads at planet scale. Cassandra, HBase, Bigtable. Used by Netflix, Apple, big telcos. Great for time series, event logs, sensor data. Cumbersome for ad-hoc queries.</p>
+
+<h3 id="graph-databases">Graph databases</h3>
+<p>Store: nodes and edges. Querying friend-of-friend relationships, fraud rings, dependency chains. Neo4j is the reference. Niche but unbeatable for the right problem.</p>
+
+<h2 id="the-honest-selection-guide">The honest selection guide</h2>
+<table>
+<tr><th>Need</th><th>Pick</th></tr>
+<tr><td>You're building a SaaS app and don't know yet</td><td>Postgres. Default. You will not regret it.</td></tr>
+<tr><td>You need ACID across multiple records</td><td>SQL.</td></tr>
+<tr><td>Cache or session store</td><td>Redis.</td></tr>
+<tr><td>Hierarchical or flexible product data</td><td>MongoDB or Postgres with JSONB.</td></tr>
+<tr><td>Billions of writes per day, time-ordered</td><td>Cassandra.</td></tr>
+<tr><td>Social graphs or recommendations</td><td>Graph DB.</td></tr>
+<tr><td>Massive read fanout, eventually consistent OK</td><td>DynamoDB or Cassandra.</td></tr>
+<tr><td>Search across text</td><td>Elasticsearch (alongside the primary DB).</td></tr>
+</table>
+
+<div class="callout tip">
+<strong>The boring advice</strong>
+Most teams should start with Postgres and stay there for a long time. It handles JSON now (JSONB), full-text search, geospatial, even time-series with extensions. Add NoSQL when you have a clear, measured access pattern that Postgres can't serve well, not because NoSQL is in the news.
+</div>
+
+<h2 id="the-polyglot-persistence-reality">The "polyglot persistence" reality</h2>
+<p>Mature systems use multiple databases. The orders table in Postgres for ACID. Redis for sessions and rate limit counters. Elasticsearch for search. Cassandra for click events. Each tool for its job. This adds operational complexity, but it stops happening when you try to force one DB to do everything.</p>
+
+<p>Pick by access pattern (how will you query?), scale (how big will it grow?), and consistency need (does staleness hurt?). Not by what's trendy. The boring database is usually the right one.</p>
+
+    <div class="prev-next">
+      <a href="websockets-realtime.html"><div class="label">← Previous</div><div class="title">WebSockets and Real-Time Communication</div></a>
+      <a class="right" href="database-indexing.html"><div class="label">Next →</div><div class="title">Database Indexing</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-decision-that-shapes-everything">The decision that shapes everything</a></li><li class="toc-h2"><a href="#sql-relational-databases">SQL (relational) databases</a></li><li class="toc-h2"><a href="#nosql-four-distinct-families">NoSQL: four distinct families</a></li><li class="toc-h3"><a href="#key-value-stores">Key-value stores</a></li><li class="toc-h3"><a href="#document-stores">Document stores</a></li><li class="toc-h3"><a href="#wide-column-stores">Wide-column stores</a></li><li class="toc-h3"><a href="#graph-databases">Graph databases</a></li><li class="toc-h2"><a href="#the-honest-selection-guide">The honest selection guide</a></li><li class="toc-h2"><a href="#the-polyglot-persistence-reality">The "polyglot persistence" reality</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Monolith vs Microservices | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Monolith means one deployable. Microservices means many small deployables. Both are valid choices. The right answer depends on team size, scaling needs, and operational maturity, not on what is fashionable.">
+<meta property="og:title" content="Monolith vs Microservices | System Design by DevNinja">
+<meta property="og:description" content="Monolith means one deployable. Microservices means many small deployables. Both are valid choices. The right answer depends on team size, scaling needs, and operational maturity, not on what is fashionable.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="active" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-microservices">Microservices and Architecture</a><span class="sep">/</span><span>Monolith vs Microservices</span></div>
+    <h1>Monolith vs Microservices</h1>
+    <div class="article-meta">Chapter 07 · Microservices and Architecture</div>
+    <p class="lede">Monolith means one deployable. Microservices means many small deployables. Both are valid choices. The right answer depends on team size, scaling needs, and operational maturity, not on what is fashionable.</p>
+    
+<h2 id="the-two-extremes">The two extremes</h2>
+<p>A monolith is one application. One codebase, one process, one deploy. Everything talks to everything via function calls. The classic Rails app, the classic Django app, most early-stage products.</p>
+<p>Microservices is the opposite: many small services, each with its own codebase, database, and deploy. They talk over the network. Each service owns one business capability.</p>
+<p>The world fell in love with microservices around 2014 because Netflix and Amazon evangelized them. Then half the teams that adopted them quietly went back to monoliths. The truth is in the middle.</p>
+
+<h2 id="what-monoliths-give-you">What monoliths give you</h2>
+<ul>
+<li><strong>Simple deploys.</strong> One artifact. One pipeline. One thing to monitor.</li>
+<li><strong>Easy refactoring.</strong> The compiler or IDE can rename across the whole codebase.</li>
+<li><strong>Strong consistency.</strong> One database, one transaction.</li>
+<li><strong>Fast local development.</strong> Run it once, see everything.</li>
+</ul>
+
+<h2 id="what-monoliths-cost-you-eventually">What monoliths cost you (eventually)</h2>
+<ul>
+<li><strong>One slow team blocks all teams.</strong> Every change goes through the same deploy.</li>
+<li><strong>Scaling is all-or-nothing.</strong> Need more capacity for one feature? You scale the whole thing.</li>
+<li><strong>One bug can take down everything.</strong> A memory leak in some forgotten cron job kills the API.</li>
+<li><strong>Tech stack lock-in.</strong> Whatever you started with, you live with for a long time.</li>
+</ul>
+
+<h2 id="what-microservices-give-you">What microservices give you</h2>
+<ul>
+<li><strong>Independent deploys.</strong> Teams ship on their own cadence.</li>
+<li><strong>Targeted scaling.</strong> The video service can run on 100 boxes; the auth service on 5.</li>
+<li><strong>Tech freedom.</strong> Each service picks its language and database.</li>
+<li><strong>Failure isolation.</strong> One service down doesn't take everything else.</li>
+</ul>
+
+<h2 id="what-microservices-cost-you">What microservices cost you</h2>
+<ul>
+<li><strong>Massive operational burden.</strong> 50 services means 50 deploys, 50 dashboards, 50 on-call rotations.</li>
+<li><strong>Distributed systems problems everywhere.</strong> Network failures, eventual consistency, partial deploys.</li>
+<li><strong>Cross-service refactoring is hard.</strong> Renaming a field touches multiple repos and APIs.</li>
+<li><strong>Debugging requires tracing.</strong> A single user request goes through 8 services.</li>
+</ul>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="180" y="30" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="14" font-weight="700">MONOLITH</text>
+
+  <rect x="60" y="60" width="240" height="180" rx="12" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>
+  <text x="180" y="90" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">one process</text>
+  <rect x="80" y="105" width="90" height="30" rx="4" fill="#161a23" stroke="#7c5cff"/>
+  <text x="125" y="125" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">orders</text>
+  <rect x="190" y="105" width="90" height="30" rx="4" fill="#161a23" stroke="#7c5cff"/>
+  <text x="235" y="125" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">payments</text>
+  <rect x="80" y="145" width="90" height="30" rx="4" fill="#161a23" stroke="#7c5cff"/>
+  <text x="125" y="165" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">users</text>
+  <rect x="190" y="145" width="90" height="30" rx="4" fill="#161a23" stroke="#7c5cff"/>
+  <text x="235" y="165" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">email</text>
+  <rect x="80" y="195" width="200" height="30" rx="4" fill="#161a23" stroke="#7c5cff"/>
+  <text x="180" y="215" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">shared database</text>
+
+  <text x="520" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">MICROSERVICES</text>
+
+  <rect x="380" y="60" width="80" height="60" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="420" y="80" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">orders</text>
+  <ellipse cx="420" cy="105" rx="20" ry="6" fill="none" stroke="#22d3ee"/>
+
+  <rect x="475" y="60" width="80" height="60" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="515" y="80" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">payments</text>
+  <ellipse cx="515" cy="105" rx="20" ry="6" fill="none" stroke="#22d3ee"/>
+
+  <rect x="570" y="60" width="80" height="60" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="610" y="80" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">users</text>
+  <ellipse cx="610" cy="105" rx="20" ry="6" fill="none" stroke="#22d3ee"/>
+
+  <rect x="380" y="135" width="80" height="60" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="420" y="155" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">email</text>
+  <ellipse cx="420" cy="180" rx="20" ry="6" fill="none" stroke="#22d3ee"/>
+
+  <rect x="475" y="135" width="80" height="60" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="515" y="155" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">search</text>
+  <ellipse cx="515" cy="180" rx="20" ry="6" fill="none" stroke="#22d3ee"/>
+
+  <rect x="570" y="135" width="80" height="60" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="610" y="155" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="11">analytics</text>
+  <ellipse cx="610" cy="180" rx="20" ry="6" fill="none" stroke="#22d3ee"/>
+
+  <text x="515" y="225" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">each owns its data, deploys independently</text>
+</svg>
+<div class="caption">Monolith puts everything in one box. Microservices split it. Both work; the cost profile differs.</div>
+</div>
+
+<h2 id="the-senior-decision-framework">The senior decision framework</h2>
+<p>Choose monolith if:</p>
+<ul>
+<li>The team is under 20 engineers.</li>
+<li>The product is not yet scaled (sub-million users).</li>
+<li>You don't yet have CI/CD, observability, container orchestration nailed.</li>
+<li>The domain is not well understood. Microservices boundaries are very expensive to redraw.</li>
+</ul>
+<p>Choose microservices if:</p>
+<ul>
+<li>You have multiple teams that want independent deploy cycles.</li>
+<li>Different parts of the system have wildly different scaling needs.</li>
+<li>The domain is mature with clear, stable boundaries.</li>
+<li>You have the operational maturity (Kubernetes, observability, on-call).</li>
+</ul>
+
+<div class="callout warn">
+<strong>The "modular monolith" middle ground</strong>
+A well-organized monolith with strict module boundaries gives you most of the benefits of microservices without the operational pain. Many successful companies (Shopify, Basecamp) run massive monoliths on purpose. Microservices later, if and when you need them.
+</div>
+
+<h2 id="migration-paths">Migration paths</h2>
+<p>The path most companies actually take: start with a monolith. Once one part of it has different scaling, ownership, or release cadence needs, extract just that part as a service. Repeat as needed. Don't try to "go microservices" in one big rewrite. That's the move that ends careers.</p>
+
+    <div class="prev-next">
+      <a href="event-driven-architecture.html"><div class="label">← Previous</div><div class="title">Event-Driven Architecture</div></a>
+      <a class="right" href="api-gateway.html"><div class="label">Next →</div><div class="title">API Gateway</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-two-extremes">The two extremes</a></li><li class="toc-h2"><a href="#what-monoliths-give-you">What monoliths give you</a></li><li class="toc-h2"><a href="#what-monoliths-cost-you-eventually">What monoliths cost you (eventually)</a></li><li class="toc-h2"><a href="#what-microservices-give-you">What microservices give you</a></li><li class="toc-h2"><a href="#what-microservices-cost-you">What microservices cost you</a></li><li class="toc-h2"><a href="#the-senior-decision-framework">The senior decision framework</a></li><li class="toc-h2"><a href="#migration-paths">Migration paths</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

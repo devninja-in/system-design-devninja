@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cache Eviction Policies | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Caches have limited memory. When full, you must evict something. The eviction policy decides what gets thrown out and is one of the highest-leverage tuning knobs in your system.">
+<meta property="og:title" content="Cache Eviction Policies | System Design by DevNinja">
+<meta property="og:description" content="Caches have limited memory. When full, you must evict something. The eviction policy decides what gets thrown out and is one of the highest-leverage tuning knobs in your system.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="active" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-caching">Caching</a><span class="sep">/</span><span>Cache Eviction Policies</span></div>
+    <h1>Cache Eviction Policies</h1>
+    <div class="article-meta">Chapter 05 · Caching</div>
+    <p class="lede">Caches have limited memory. When full, you must evict something. The eviction policy decides what gets thrown out and is one of the highest-leverage tuning knobs in your system.</p>
+    
+<h2 id="why-eviction-matters">Why eviction matters</h2>
+<p>A cache is a finite-size store. The point is to keep the most useful data in memory. As new data comes in and the cache fills up, something must leave. The eviction policy decides what.</p>
+<p>A bad eviction policy can wreck a cache's hit rate. Worst case, the cache evicts hot data and keeps cold data. Now every request misses, and the cache adds latency without saving any work.</p>
+
+<h2 id="the-classic-policies">The classic policies</h2>
+
+<h3 id="lru-least-recently-used">LRU (Least Recently Used)</h3>
+<p>Throw out the item that was accessed longest ago. The most popular default for a reason: it tracks "still being used" well. If something has been read in the last few minutes, keep it. If nothing has touched it in an hour, it's probably done.</p>
+<p>Implementation: a doubly-linked list combined with a hash map. Each access moves the item to the front of the list; eviction removes from the back. O(1) for both ops.</p>
+
+<h3 id="lfu-least-frequently-used">LFU (Least Frequently Used)</h3>
+<p>Throw out the item that has been accessed fewest times. Better than LRU when access frequency is the right signal (not recency). The classic example: the home page is hit a million times an hour and would be wrongly evicted by LRU during a quiet stretch.</p>
+<p>Cost: tracking frequencies has overhead, and "popular long ago" items can stick around forever (the cold start problem). Modern variants (LFU with aging, TinyLFU) fix this.</p>
+
+<h3 id="fifo-first-in-first-out">FIFO (First In, First Out)</h3>
+<p>Evict whatever entered the cache first. Simple, fast, but ignores how often items are used. Rare in real caches.</p>
+
+<h3 id="random">Random</h3>
+<p>Evict a random item. Sounds dumb, but at very high speeds with similar access distributions it performs surprisingly close to LRU and uses no extra memory. Used in some HW caches.</p>
+
+<h3 id="ttl-time-to-live">TTL (Time To Live)</h3>
+<p>Not really an eviction policy on its own; rather a time-based expiry. Each item has a max age. After that, it's gone whether memory is full or not. Combined with LRU/LFU for the eviction-on-pressure decision.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">LRU CACHE: ACCESS UPDATES POSITION</text>
+
+  <text x="60" y="70" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Initial</text>
+  <rect x="120" y="55" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="150" y="76" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">A</text>
+  <rect x="190" y="55" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="220" y="76" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">B</text>
+  <rect x="260" y="55" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="290" y="76" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">C</text>
+  <rect x="330" y="55" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="360" y="76" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">D</text>
+  <text x="450" y="76" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">A is most recent</text>
+
+  <text x="60" y="130" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Access C</text>
+  <rect x="120" y="115" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="150" y="136" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">C</text>
+  <rect x="190" y="115" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="220" y="136" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">A</text>
+  <rect x="260" y="115" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="290" y="136" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">B</text>
+  <rect x="330" y="115" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="360" y="136" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">D</text>
+  <text x="450" y="136" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">C moves to front</text>
+
+  <text x="60" y="190" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Insert E</text>
+  <rect x="120" y="175" width="60" height="34" rx="5" fill="#11141b" stroke="#34d399"/>
+  <text x="150" y="196" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12">E</text>
+  <rect x="190" y="175" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="220" y="196" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">C</text>
+  <rect x="260" y="175" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="290" y="196" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">A</text>
+  <rect x="330" y="175" width="60" height="34" rx="5" fill="#11141b" stroke="#22d3ee"/>
+  <text x="360" y="196" text-anchor="middle" fill="#e7ecf3" font-family="JetBrains Mono,monospace" font-size="12">B</text>
+  <rect x="400" y="175" width="60" height="34" rx="5" fill="#11141b" stroke="#f87171" stroke-dasharray="3 3"/>
+  <text x="430" y="196" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono,monospace" font-size="12">D ✗</text>
+  <text x="490" y="196" fill="#f87171" font-family="Inter,sans-serif" font-size="11">D evicted</text>
+</svg>
+<div class="caption">LRU keeps the recently used at the front. The oldest gets evicted when space runs out.</div>
+</div>
+
+<div class="simulation">
+  <div class="sim-title">Try it: LRU vs LFU vs FIFO on the same access pattern</div>
+  <div class="sim-desc">Three caches of size 4 receive the same sequence. Generate a skewed pattern (some keys are hot) and see hit rates diverge.</div>
+  <div class="sim-canvas" id="ev-canvas">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div><div style="text-align:center;font-weight:700;color:#7c5cff;margin-bottom:6px">LRU</div><div id="ev-lru" style="font-family:JetBrains Mono,monospace;font-size:13px;background:#0f1219;padding:10px;border-radius:6px;min-height:140px"></div></div>
+      <div><div style="text-align:center;font-weight:700;color:#22d3ee;margin-bottom:6px">LFU</div><div id="ev-lfu" style="font-family:JetBrains Mono,monospace;font-size:13px;background:#0f1219;padding:10px;border-radius:6px;min-height:140px"></div></div>
+      <div><div style="text-align:center;font-weight:700;color:#34d399;margin-bottom:6px">FIFO</div><div id="ev-fifo" style="font-family:JetBrains Mono,monospace;font-size:13px;background:#0f1219;padding:10px;border-radius:6px;min-height:140px"></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:10px">
+      <div style="text-align:center"><span class="sim-pill blue">Hit rate: <span id="ev-lru-hr">0%</span></span></div>
+      <div style="text-align:center"><span class="sim-pill blue">Hit rate: <span id="ev-lfu-hr">0%</span></span></div>
+      <div style="text-align:center"><span class="sim-pill blue">Hit rate: <span id="ev-fifo-hr">0%</span></span></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:#9aa3b2">Last access: <span id="ev-last" style="font-family:JetBrains Mono,monospace;color:#22d3ee">-</span></div>
+  </div>
+  <div class="sim-controls">
+    <button class="sim-btn primary" onclick="evRun('skewed')">Run skewed (hot keys)</button>
+    <button class="sim-btn" onclick="evRun('uniform')">Run uniform</button>
+    <button class="sim-btn" onclick="evRun('scan')">Run scan</button>
+    <button class="sim-btn" onclick="evReset()">Reset</button>
+  </div>
+</div>
+<script>
+(function(){
+  const SIZE = 4;
+  const state = { lru: [], lfuItems: {}, lfu: [], fifo: [], hits: {lru:0,lfu:0,fifo:0}, total: 0, busy:false };
+  function lruAccess(k){
+    const i = state.lru.indexOf(k);
+    if(i>=0){ state.lru.splice(i,1); state.lru.unshift(k); state.hits.lru++; return 'hit'; }
+    if(state.lru.length>=SIZE) state.lru.pop();
+    state.lru.unshift(k); return 'miss';
+  }
+  function lfuAccess(k){
+    if(state.lfuItems[k]){ state.lfuItems[k].count++; state.lfuItems[k].last = state.total; state.hits.lfu++; return 'hit'; }
+    if(state.lfu.length >= SIZE){
+      let evict = state.lfu[0];
+      for(const x of state.lfu){
+        if(state.lfuItems[x].count < state.lfuItems[evict].count) evict = x;
+        else if(state.lfuItems[x].count === state.lfuItems[evict].count && state.lfuItems[x].last < state.lfuItems[evict].last) evict = x;
+      }
+      state.lfu.splice(state.lfu.indexOf(evict),1);
+      delete state.lfuItems[evict];
+    }
+    state.lfu.push(k);
+    state.lfuItems[k] = {count:1, last: state.total};
+    return 'miss';
+  }
+  function fifoAccess(k){
+    if(state.fifo.includes(k)){ state.hits.fifo++; return 'hit'; }
+    if(state.fifo.length >= SIZE) state.fifo.shift();
+    state.fifo.push(k);
+    return 'miss';
+  }
+  function render(lastKey){
+    document.getElementById('ev-lru').innerHTML = state.lru.map((k,i)=>'<div style="padding:3px 8px;background:'+(i===0?'#7c5cff':'#1f2430')+';color:'+(i===0?'#fff':'#e7ecf3')+';margin-bottom:3px;border-radius:3px">'+k+'</div>').join('') || '<div style="color:#6b7280">empty</div>';
+    document.getElementById('ev-lfu').innerHTML = state.lfu.map(k=>'<div style="padding:3px 8px;background:#1f2430;color:#e7ecf3;margin-bottom:3px;border-radius:3px;display:flex;justify-content:space-between"><span>'+k+'</span><span style="color:#22d3ee;font-size:11px">×'+state.lfuItems[k].count+'</span></div>').join('') || '<div style="color:#6b7280">empty</div>';
+    document.getElementById('ev-fifo').innerHTML = state.fifo.map((k,i)=>'<div style="padding:3px 8px;background:'+(i===0?'#34d399':'#1f2430')+';color:'+(i===0?'#0b0d12':'#e7ecf3')+';margin-bottom:3px;border-radius:3px">'+k+'</div>').join('') || '<div style="color:#6b7280">empty</div>';
+    const pct = (n)=>state.total>0?Math.round(n/state.total*100)+'%':'0%';
+    document.getElementById('ev-lru-hr').textContent = pct(state.hits.lru);
+    document.getElementById('ev-lfu-hr').textContent = pct(state.hits.lfu);
+    document.getElementById('ev-fifo-hr').textContent = pct(state.hits.fifo);
+    if(lastKey !== undefined) document.getElementById('ev-last').textContent = 'access(' + lastKey + ')';
+  }
+  function genPattern(kind){
+    const seq = [];
+    for(let i=0;i<60;i++){
+      if(kind==='skewed'){ seq.push(Math.random() < 0.7 ? ['A','B','C'][Math.floor(Math.random()*3)] : ['D','E','F','G','H'][Math.floor(Math.random()*5)]); }
+      else if(kind==='uniform'){ seq.push('ABCDEFGH'[Math.floor(Math.random()*8)]); }
+      else { seq.push(String.fromCharCode(65 + (i%10))); }
+    }
+    return seq;
+  }
+  window.evRun = (kind)=>{
+    if(state.busy) return; state.busy=true;
+    evReset(true);
+    const seq = genPattern(kind);
+    let i = 0;
+    const tick = ()=>{
+      if(i>=seq.length){ state.busy=false; return; }
+      const k = seq[i++];
+      state.total++;
+      lruAccess(k); lfuAccess(k); fifoAccess(k);
+      render(k);
+      setTimeout(tick, 90);
+    };
+    tick();
+  };
+  window.evReset = (skipBusy)=>{
+    if(!skipBusy && state.busy) return;
+    state.lru=[]; state.lfu=[]; state.lfuItems={}; state.fifo=[];
+    state.hits={lru:0,lfu:0,fifo:0}; state.total=0;
+    render('');
+  };
+  evReset();
+})();
+</script>
+
+<h2 id="modern-algorithms-worth-knowing">Modern algorithms worth knowing</h2>
+<p><strong>ARC (Adaptive Replacement Cache).</strong> Balances recency and frequency. Used by ZFS. Patented (originally), but the patent has expired.</p>
+<p><strong>TinyLFU and W-TinyLFU.</strong> The current state of the art for in-memory caches. Used by Caffeine (Java) and other modern caches. Excellent hit rates with low memory overhead.</p>
+<p><strong>2Q.</strong> Two queues, one for first-time hits, one for repeat hits. Promotes from short to long. Decent compromise.</p>
+
+<h2 id="how-to-actually-choose">How to actually choose</h2>
+<table>
+<tr><th>Workload</th><th>Best policy</th></tr>
+<tr><td>General purpose web cache</td><td>LRU (or W-TinyLFU)</td></tr>
+<tr><td>Highly skewed access (a few hot items)</td><td>LFU or W-TinyLFU</td></tr>
+<tr><td>Time-windowed data</td><td>TTL primary, LRU secondary</td></tr>
+<tr><td>Streaming / scan-heavy</td><td>Random or FIFO (LRU performs poorly)</td></tr>
+</table>
+
+<div class="callout tip">
+<strong>Sizing the cache</strong>
+The right cache size is roughly the size of your hot working set. Watch hit rate as cache grows. Once doubling memory only nudges hit rate up by 1-2%, you've hit the curve's knee. Spending more is mostly waste.
+</div>
+
+<h2 id="redis-defaults">Redis defaults</h2>
+<p>Redis offers <code>noeviction</code> (default; refuses writes when full), <code>allkeys-lru</code>, <code>allkeys-lfu</code>, <code>volatile-lru</code> (only items with a TTL), and a few more. For a general cache, <code>allkeys-lru</code> is a sensible starting point. Set <code>maxmemory</code> and let Redis manage the rest.</p>
+
+    <div class="prev-next">
+      <a href="caching-strategies.html"><div class="label">← Previous</div><div class="title">Caching Strategies</div></a>
+      <a class="right" href="distributed-caching.html"><div class="label">Next →</div><div class="title">Distributed Caching</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-eviction-matters">Why eviction matters</a></li><li class="toc-h2"><a href="#the-classic-policies">The classic policies</a></li><li class="toc-h3"><a href="#lru-least-recently-used">LRU (Least Recently Used)</a></li><li class="toc-h3"><a href="#lfu-least-frequently-used">LFU (Least Frequently Used)</a></li><li class="toc-h3"><a href="#fifo-first-in-first-out">FIFO (First In, First Out)</a></li><li class="toc-h3"><a href="#random">Random</a></li><li class="toc-h3"><a href="#ttl-time-to-live">TTL (Time To Live)</a></li><li class="toc-h2"><a href="#modern-algorithms-worth-knowing">Modern algorithms worth knowing</a></li><li class="toc-h2"><a href="#how-to-actually-choose">How to actually choose</a></li><li class="toc-h2"><a href="#redis-defaults">Redis defaults</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

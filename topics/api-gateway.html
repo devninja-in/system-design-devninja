@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>API Gateway | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An API gateway is the single entry point for clients into a system of microservices. It handles auth, rate limiting, routing, and request shaping so individual services can stay focused on business logic.">
+<meta property="og:title" content="API Gateway | System Design by DevNinja">
+<meta property="og:description" content="An API gateway is the single entry point for clients into a system of microservices. It handles auth, rate limiting, routing, and request shaping so individual services can stay focused on business logic.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="active" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-microservices">Microservices and Architecture</a><span class="sep">/</span><span>API Gateway</span></div>
+    <h1>API Gateway</h1>
+    <div class="article-meta">Chapter 07 · Microservices and Architecture</div>
+    <p class="lede">An API gateway is the single entry point for clients into a system of microservices. It handles auth, rate limiting, routing, and request shaping so individual services can stay focused on business logic.</p>
+    
+<h2 id="the-need-for-a-gateway">The need for a gateway</h2>
+<p>You have 30 microservices. The mobile app needs data from 8 of them to render the home screen. Without a gateway, the app makes 8 calls, handles 8 different auth flows, deals with 8 retry strategies. Painful. Slow.</p>
+<p>The API gateway sits between clients and microservices. It does the cross-cutting work and forwards trimmed requests to the right backends. The client sees one well-shaped API; behind it, the swarm of services is hidden.</p>
+
+<h2 id="what-gateways-typically-do">What gateways typically do</h2>
+<ul>
+<li><strong>Routing.</strong> <code>/users/*</code> goes to the user service, <code>/orders/*</code> to the order service.</li>
+<li><strong>Authentication and authorization.</strong> Validate tokens once at the edge. Backend services don't reinvent auth.</li>
+<li><strong>Rate limiting.</strong> Per user, per IP, per API key.</li>
+<li><strong>Request/response transformation.</strong> Mobile clients see a leaner JSON than the wire protocol.</li>
+<li><strong>SSL termination.</strong> Terminate HTTPS once.</li>
+<li><strong>Caching.</strong> Cache GET responses for popular reads.</li>
+<li><strong>Circuit breaking and retries.</strong> Protect downstream services from being hammered.</li>
+<li><strong>API composition.</strong> Sometimes the gateway calls multiple services and merges the responses.</li>
+<li><strong>Logging and tracing.</strong> One place to capture request metadata.</li>
+</ul>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="80" cy="140" r="22" fill="none" stroke="#7c5cff" stroke-width="2"/>
+  <text x="80" y="180" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">clients</text>
+
+  <rect x="200" y="105" width="200" height="80" rx="10" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="300" y="130" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">API GATEWAY</text>
+  <text x="300" y="150" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">auth · rate limit · route</text>
+  <text x="300" y="167" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">SSL · cache · log</text>
+
+  <rect x="470" y="50" width="180" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="560" y="73" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">user service</text>
+
+  <rect x="470" y="95" width="180" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="560" y="118" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">order service</text>
+
+  <rect x="470" y="140" width="180" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="560" y="163" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">payment service</text>
+
+  <rect x="470" y="185" width="180" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="560" y="208" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">notification service</text>
+
+  <line x1="102" y1="140" x2="200" y2="140" stroke="#6b7280"/>
+  <line x1="400" y1="125" x2="470" y2="70" stroke="#22d3ee" marker-end="url(#agA)"/>
+  <line x1="400" y1="135" x2="470" y2="115" stroke="#22d3ee" marker-end="url(#agA)"/>
+  <line x1="400" y1="155" x2="470" y2="160" stroke="#22d3ee" marker-end="url(#agA)"/>
+  <line x1="400" y1="170" x2="470" y2="200" stroke="#22d3ee" marker-end="url(#agA)"/>
+
+  <defs><marker id="agA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+</svg>
+<div class="caption">One gateway, many services. Cross-cutting concerns live at the edge.</div>
+</div>
+
+<h2 id="gateway-vs-reverse-proxy-vs-load-balancer">Gateway vs reverse proxy vs load balancer</h2>
+<p>An API gateway is a specialized reverse proxy with API-aware features. NGINX in basic mode is a reverse proxy. NGINX with auth modules and rate limiting is closer to a gateway. Kong, Tyk, AWS API Gateway, and Envoy with custom filters are full-fledged gateways.</p>
+
+<h2 id="the-backend-for-frontend-bff-pattern">The Backend-for-Frontend (BFF) pattern</h2>
+<p>Some teams run multiple gateways: one for mobile, one for web, one for partners. Each shapes responses for its consumer. The mobile gateway returns thin payloads optimized for low bandwidth. The web gateway returns richer ones. Same backend services, different facade.</p>
+
+<div class="callout warn">
+<strong>Don't put business logic in the gateway</strong>
+The gateway is for cross-cutting concerns. Business rules belong in services. Once you start gating logic in the gateway ("if user is premium, route here"), you've created a hidden service nobody owns. Keep the gateway thin.
+</div>
+
+<h2 id="failure-modes">Failure modes</h2>
+<p>The gateway is on the critical path of every request. If it dies, everything dies. Run multiple instances, with health checks, load balancers in front, fast failover. Test what happens when a downstream service is slow; the gateway must not stall on it.</p>
+
+    <div class="prev-next">
+      <a href="monolith-vs-microservices.html"><div class="label">← Previous</div><div class="title">Monolith vs Microservices</div></a>
+      <a class="right" href="service-discovery.html"><div class="label">Next →</div><div class="title">Service Discovery</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-need-for-a-gateway">The need for a gateway</a></li><li class="toc-h2"><a href="#what-gateways-typically-do">What gateways typically do</a></li><li class="toc-h2"><a href="#gateway-vs-reverse-proxy-vs-load-balancer">Gateway vs reverse proxy vs load balancer</a></li><li class="toc-h2"><a href="#the-backend-for-frontend-bff-pattern">The Backend-for-Frontend (BFF) pattern</a></li><li class="toc-h2"><a href="#failure-modes">Failure modes</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

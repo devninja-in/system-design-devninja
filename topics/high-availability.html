@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>High Availability | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="High availability is about staying up when things break. We measure it in nines, design for it with redundancy and failover, and accept that perfect uptime is a myth.">
+<meta property="og:title" content="High Availability | System Design by DevNinja">
+<meta property="og:description" content="High availability is about staying up when things break. We measure it in nines, design for it with redundancy and failover, and accept that perfect uptime is a myth.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="active" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-reliability">Reliability and Performance</a><span class="sep">/</span><span>High Availability</span></div>
+    <h1>High Availability</h1>
+    <div class="article-meta">Chapter 08 · Reliability and Performance</div>
+    <p class="lede">High availability is about staying up when things break. We measure it in nines, design for it with redundancy and failover, and accept that perfect uptime is a myth.</p>
+    
+<h2 id="what-does-high-availability-actually-mean">What does high availability actually mean</h2>
+<p>When someone says a system is highly available, they mean it stays up almost all the time, even when individual pieces fail. The fancy way to describe this is in nines. Two nines means 99 percent uptime, which sounds great until you do the math and realize it allows for about three and a half days of downtime a year. Three nines is around 8 hours and 45 minutes per year. Four nines is roughly 52 minutes. Five nines, the gold standard most people throw around without understanding the cost, allows only 5 minutes and 15 seconds of downtime in a year. That includes planned maintenance, deploys, network blips, and that 3am page nobody wants.</p>
+
+<p>The point I want you to take away is this: every additional nine costs roughly ten times more to engineer. Going from 99 to 99.9 is a different game than going from 99.9 to 99.99. Most internal tools live happily at three nines. Payment systems, healthcare, anything where downtime means money or lives, push toward four or five.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ha-bar" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="760" height="360" fill="transparent"/>
+  <text x="380" y="32" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Availability in Nines, Visualized</text>
+  <text x="380" y="54" text-anchor="middle" fill="#9aa3b2" font-size="13">Allowed downtime per year</text>
+
+  <g font-family="Inter,sans-serif">
+    <text x="80" y="100" fill="#e6e8ee" font-size="14" font-weight="600">99%</text>
+    <rect x="140" y="86" width="540" height="22" rx="6" fill="url(#ha-bar)"/>
+    <text x="690" y="102" fill="#9aa3b2" font-size="13">3.65 days</text>
+
+    <text x="80" y="150" fill="#e6e8ee" font-size="14" font-weight="600">99.9%</text>
+    <rect x="140" y="136" width="180" height="22" rx="6" fill="url(#ha-bar)"/>
+    <text x="330" y="152" fill="#9aa3b2" font-size="13">8h 45m</text>
+
+    <text x="80" y="200" fill="#e6e8ee" font-size="14" font-weight="600">99.99%</text>
+    <rect x="140" y="186" width="60" height="22" rx="6" fill="url(#ha-bar)"/>
+    <text x="210" y="202" fill="#9aa3b2" font-size="13">52 min</text>
+
+    <text x="80" y="250" fill="#e6e8ee" font-size="14" font-weight="600">99.999%</text>
+    <rect x="140" y="236" width="14" height="22" rx="6" fill="url(#ha-bar)"/>
+    <text x="164" y="252" fill="#9aa3b2" font-size="13">5 min</text>
+  </g>
+  <text x="380" y="320" text-anchor="middle" fill="#6b7280" font-size="12">Each extra nine roughly 10x the engineering effort and infrastructure cost</text>
+</svg>
+</div>
+
+<h2 id="the-patterns-that-get-you-there">The patterns that get you there</h2>
+
+<h3 id="redundancy">Redundancy</h3>
+<p>You can not be highly available with one server. If that server dies, you are down. Redundancy means running multiple copies of every component that matters. Two web servers behind a load balancer. Two database replicas. Two availability zones. The math is simple: if one server has 99 percent uptime, two independent ones together have 99.99 percent (assuming failures are uncorrelated, which they often are not, but the principle holds).</p>
+
+<h3 id="failover">Failover</h3>
+<p>Redundancy is useless if traffic does not actually shift when something fails. Failover is the mechanism. In active-passive, one node serves traffic and the other sits warm waiting to take over. In active-active, both serve traffic and you just stop sending to the broken one. Active-active is more efficient but harder to build because both nodes need to handle writes safely.</p>
+
+<h3 id="health-checks-and-circuit-breakers">Health checks and circuit breakers</h3>
+<p>Failover only triggers if you can detect failure quickly. Load balancers ping each server every few seconds. If three checks fail in a row, that server is removed from the pool. Inside services, circuit breakers stop sending traffic to a downstream that is clearly broken, which prevents your healthy server from melting down trying to reach a dead one.</p>
+
+<h3 id="graceful-degradation">Graceful degradation</h3>
+<p>The best HA systems do not just stay up, they fall back gracefully. If the recommendation service is down, show a generic list. If the comments database is slow, hide comments but render the post. The user gets a slightly worse experience instead of a 500 page.</p>
+
+<div class="callout">
+<strong>Note:</strong> Most outages are not because the cloud went down. They are because someone deployed broken code at 4pm on a Friday, or a config change took down the load balancer. Redundancy does not save you from yourself. Canary deploys, feature flags, and rollback plans do.
+</div>
+
+<h2 id="failure-domains">Failure domains</h2>
+<p>When you design for HA, think about what is shared. Two servers in the same rack share a power cable. Two racks in the same datacenter share a generator. Two datacenters in the same region share a fiber path. The smaller your failure domain, the better your isolation. Cloud providers split this for you with zones and regions. A multi-zone deployment survives a single zone outage. A multi-region deployment survives an entire region going dark, but it costs more and adds latency to writes.</p>
+
+<h2 id="slas-slos-slis">SLAs, SLOs, SLIs</h2>
+<p>SLA is what you promise customers contractually, with money attached if you miss. SLO is your internal goal, usually slightly stricter than the SLA so you have a buffer. SLI is the actual measurement of what is happening right now. The error budget is the gap between your SLO and 100 percent. If your SLO is 99.9, you have 0.1 percent of error budget per month. Once you burn through it, you stop shipping risky features and focus on stability. This is the core idea behind site reliability engineering as Google practices it.</p>
+
+    <div class="prev-next">
+      <a href="saga-pattern.html"><div class="label">← Previous</div><div class="title">Saga Pattern</div></a>
+      <a class="right" href="rate-limiting.html"><div class="label">Next →</div><div class="title">Rate Limiting</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#what-does-high-availability-actually-mean">What does high availability actually mean</a></li><li class="toc-h2"><a href="#the-patterns-that-get-you-there">The patterns that get you there</a></li><li class="toc-h3"><a href="#redundancy">Redundancy</a></li><li class="toc-h3"><a href="#failover">Failover</a></li><li class="toc-h3"><a href="#health-checks-and-circuit-breakers">Health checks and circuit breakers</a></li><li class="toc-h3"><a href="#graceful-degradation">Graceful degradation</a></li><li class="toc-h2"><a href="#failure-domains">Failure domains</a></li><li class="toc-h2"><a href="#slas-slos-slis">SLAs, SLOs, SLIs</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

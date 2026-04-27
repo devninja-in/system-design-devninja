@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pub/Sub and Kafka | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pub/sub broadcasts a message to many interested consumers. Kafka takes that idea, makes it durable, partitioned, and replayable. It is the backbone of modern data pipelines.">
+<meta property="og:title" content="Pub/Sub and Kafka | System Design by DevNinja">
+<meta property="og:description" content="Pub/sub broadcasts a message to many interested consumers. Kafka takes that idea, makes it durable, partitioned, and replayable. It is the backbone of modern data pipelines.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="active" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-messaging">Async and Messaging</a><span class="sep">/</span><span>Pub/Sub and Kafka</span></div>
+    <h1>Pub/Sub and Kafka</h1>
+    <div class="article-meta">Chapter 06 · Async and Messaging</div>
+    <p class="lede">Pub/sub broadcasts a message to many interested consumers. Kafka takes that idea, makes it durable, partitioned, and replayable. It is the backbone of modern data pipelines.</p>
+    
+<h2 id="queue-vs-pub-sub">Queue vs pub/sub</h2>
+<p>A queue is one-to-one. A message put in by a producer is consumed by exactly one worker. Pub/sub is one-to-many. A message published to a topic is delivered to every subscriber.</p>
+<p>Pub/sub fits when many parts of your system care about the same event. A user signs up; the analytics service wants to know, the email service wants to know, the recommendation service wants to know. With pub/sub each one subscribes; the producer doesn't even know they exist.</p>
+
+<h2 id="kafka-pub-sub-on-steroids">Kafka: pub/sub on steroids</h2>
+<p>Kafka is the de facto pub/sub system at scale. It has three core ideas:</p>
+<ol>
+<li><strong>Topic.</strong> A named log of messages. Producers append; consumers read.</li>
+<li><strong>Partition.</strong> Each topic is split into partitions. Different partitions live on different brokers, enabling horizontal scale.</li>
+<li><strong>Offset.</strong> Each consumer tracks where it is in each partition. Messages aren't deleted on read; they expire by time or size.</li>
+</ol>
+
+<h2 id="the-append-only-log-mental-model">The append-only log mental model</h2>
+<p>Kafka is not a queue, despite being used like one. It is a distributed, replicated, append-only log. Producers add to the end. Consumers read from any position they like. Messages stick around for the retention period (often 7 days), so multiple consumers can read the same data at different speeds, even replay history.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">KAFKA TOPIC WITH PARTITIONS</text>
+
+  <text x="60" y="70" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">P0</text>
+  <rect x="90" y="55" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="128" y="55" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="166" y="55" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="204" y="55" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="242" y="55" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="280" y="55" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+
+  <text x="60" y="120" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">P1</text>
+  <rect x="90" y="105" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="128" y="105" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="166" y="105" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="204" y="105" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+
+  <text x="60" y="170" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">P2</text>
+  <rect x="90" y="155" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="128" y="155" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="166" y="155" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="204" y="155" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+  <rect x="242" y="155" width="36" height="30" rx="3" fill="#11141b" stroke="#22d3ee"/>
+
+  <text x="200" y="210" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11" text-anchor="middle">offset 0 → ∞ (append only)</text>
+
+  <rect x="430" y="55" width="200" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="530" y="78" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">Consumer A (offset 4)</text>
+
+  <rect x="430" y="100" width="200" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="530" y="123" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">Consumer B (offset 6)</text>
+
+  <rect x="430" y="145" width="200" height="36" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="530" y="168" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">Consumer C (offset 0, replay)</text>
+
+  <text x="530" y="220" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">each consumer tracks its own position</text>
+</svg>
+<div class="caption">Topic split into partitions. Each consumer group reads at its own pace.</div>
+</div>
+
+<h2 id="consumer-groups">Consumer groups</h2>
+<p>A consumer group is a set of consumers that cooperatively read a topic. Kafka assigns each partition to one consumer in the group. To scale, add more consumers (up to the partition count). Multiple consumer groups can independently read the same topic without affecting each other.</p>
+
+<h2 id="why-people-pick-kafka">Why people pick Kafka</h2>
+<ul>
+<li>Massive throughput (hundreds of MB/sec per broker).</li>
+<li>Durable, replicated, replayable.</li>
+<li>Excellent for event sourcing, audit logs, analytics pipelines, change data capture.</li>
+<li>Rich ecosystem (Connect, Streams, KSQL).</li>
+</ul>
+
+<h2 id="why-people-regret-picking-kafka">Why people regret picking Kafka</h2>
+<ul>
+<li>Operationally complex. Brokers, ZooKeeper or KRaft, partitions, replication factor.</li>
+<li>Overkill for low-volume work. RabbitMQ or SQS are easier.</li>
+<li>Rebalancing storms during deploys can stall consumers.</li>
+</ul>
+
+<div class="callout warn">
+<strong>Pick the partition key carefully</strong>
+The partition is decided by hashing the message key. Same key → same partition → guaranteed ordering. Pick a key that gives you ordering where you need it (user_id, order_id) and even distribution otherwise.
+</div>
+
+<h2 id="alternatives">Alternatives</h2>
+<p>AWS Kinesis, Google Pub/Sub, Apache Pulsar, Redpanda. Each has its angle. Pulsar separates compute from storage. Redpanda is Kafka-API-compatible without ZooKeeper. Kinesis is hosted simplicity. Pick by operational fit.</p>
+
+    <div class="prev-next">
+      <a href="message-queues.html"><div class="label">← Previous</div><div class="title">Message Queues</div></a>
+      <a class="right" href="event-driven-architecture.html"><div class="label">Next →</div><div class="title">Event-Driven Architecture</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#queue-vs-pub-sub">Queue vs pub/sub</a></li><li class="toc-h2"><a href="#kafka-pub-sub-on-steroids">Kafka: pub/sub on steroids</a></li><li class="toc-h2"><a href="#the-append-only-log-mental-model">The append-only log mental model</a></li><li class="toc-h2"><a href="#consumer-groups">Consumer groups</a></li><li class="toc-h2"><a href="#why-people-pick-kafka">Why people pick Kafka</a></li><li class="toc-h2"><a href="#why-people-regret-picking-kafka">Why people regret picking Kafka</a></li><li class="toc-h2"><a href="#alternatives">Alternatives</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

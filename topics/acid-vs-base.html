@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ACID vs BASE | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ACID guarantees mean transactions are airtight, at the cost of speed and scale. BASE relaxes those guarantees in exchange for performance and availability. Real systems pick by use case, not by ideology.">
+<meta property="og:title" content="ACID vs BASE | System Design by DevNinja">
+<meta property="og:description" content="ACID guarantees mean transactions are airtight, at the cost of speed and scale. BASE relaxes those guarantees in exchange for performance and availability. Real systems pick by use case, not by ideology.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="active" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-foundations">Foundations</a><span class="sep">/</span><span>ACID vs BASE</span></div>
+    <h1>ACID vs BASE</h1>
+    <div class="article-meta">Chapter 01 · Foundations</div>
+    <p class="lede">ACID guarantees mean transactions are airtight, at the cost of speed and scale. BASE relaxes those guarantees in exchange for performance and availability. Real systems pick by use case, not by ideology.</p>
+    
+<h2 id="two-philosophies-of-data-correctness">Two philosophies of data correctness</h2>
+<p>When databases first emerged, they were all built around one promise: when I commit a transaction, the data is correct. Period. This gave us ACID. Decades later, when web-scale applications hit limits that ACID-strict databases couldn't meet, a softer philosophy emerged: BASE. They are not enemies, they are different choices for different problems.</p>
+
+<h2 id="acid-in-plain-english">ACID, in plain English</h2>
+<p>ACID is the guarantee profile of traditional relational databases. Postgres, MySQL, Oracle, SQL Server. Four letters, four promises.</p>
+
+<h3 id="a-atomicity">A — Atomicity</h3>
+<p>A transaction is all-or-nothing. If you transfer $50 from Alice to Bob, both the debit and the credit happen, or neither does. There is no "Alice was debited but Bob was never credited" middle state. If anything fails, the database rolls back to the pre-transaction state.</p>
+
+<h3 id="c-consistency-database-flavor-not-cap-flavor">C — Consistency (database flavor, not CAP flavor)</h3>
+<p>The database moves from one valid state to another. Constraints (foreign keys, NOT NULL, CHECK) are never violated. If you have a constraint that account balances cannot be negative, no transaction is allowed to leave a balance negative. Note: the C in ACID is about constraints. The C in CAP is about replicas. Two different Cs. Confusing.</p>
+
+<h3 id="i-isolation">I — Isolation</h3>
+<p>Concurrent transactions do not see each other's intermediate state. If two transactions run at the same time, the result should be the same as if they ran one after the other in some order. Isolation has levels (Read Uncommitted, Read Committed, Repeatable Read, Serializable) that trade off correctness vs throughput.</p>
+
+<h3 id="d-durability">D — Durability</h3>
+<p>Once a transaction is committed, it survives crashes, power loss, anything. Usually achieved by writing to a write-ahead log (WAL) on disk before acknowledging the commit.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="700" height="280" fill="transparent"/>
+  <text x="180" y="30" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="14" font-weight="700">ACID</text>
+  <text x="180" y="48" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Strong, slow, safe</text>
+
+  <rect x="40" y="65" width="280" height="32" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="86" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Atomicity — all or nothing</text>
+  <rect x="40" y="105" width="280" height="32" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="126" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Consistency — constraints hold</text>
+  <rect x="40" y="145" width="280" height="32" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="166" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Isolation — no dirty reads</text>
+  <rect x="40" y="185" width="280" height="32" rx="6" fill="#11141b" stroke="#7c5cff"/>
+  <text x="180" y="206" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Durability — survives crash</text>
+  <text x="180" y="245" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Banks · Inventory · Bookings</text>
+
+  <text x="520" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">BASE</text>
+  <text x="520" y="48" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">Loose, fast, scalable</text>
+
+  <rect x="380" y="65" width="280" height="32" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="520" y="86" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Basically Available</text>
+  <rect x="380" y="105" width="280" height="32" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="520" y="126" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Soft state — may change over time</text>
+  <rect x="380" y="145" width="280" height="32" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="520" y="166" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">Eventually consistent</text>
+  <rect x="380" y="185" width="280" height="32" rx="6" fill="#11141b" stroke="#11141b"/>
+  <text x="520" y="206" text-anchor="middle" fill="#6b7280" font-family="Inter,sans-serif" font-size="12" font-style="italic">Trade safety for scale</text>
+  <text x="520" y="245" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">Feeds · Catalogs · Analytics</text>
+</svg>
+<div class="caption">ACID and BASE describe different priorities. Strict correctness vs scale and availability.</div>
+</div>
+
+<h2 id="base-in-plain-english">BASE, in plain English</h2>
+<p>BASE was coined when systems like Amazon's shopping platform realized that strict ACID across thousands of nodes was making their site unavailable too often. They softened the contract.</p>
+
+<h3 id="ba-basically-available">BA — Basically Available</h3>
+<p>The system answers most of the time, even during partial failures. It might give you a stale answer, but you get an answer.</p>
+
+<h3 id="s-soft-state">S — Soft state</h3>
+<p>The data may change over time without input, because of replication and reconciliation happening in the background.</p>
+
+<h3 id="e-eventually-consistent">E — Eventually consistent</h3>
+<p>If no new updates are made, given enough time, all replicas will converge to the same value. Reads in the meantime might be stale.</p>
+
+<p>BASE systems trade strict correctness for availability and scale. They scale horizontally beautifully because they do not need expensive coordination on every write.</p>
+
+<h2 id="the-honest-trade-off-table">The honest trade-off table</h2>
+<table>
+<tr><th>Property</th><th>ACID</th><th>BASE</th></tr>
+<tr><td>Consistency</td><td>Strong, immediate</td><td>Eventual, possibly delayed</td></tr>
+<tr><td>Availability</td><td>Lower (will refuse on partition)</td><td>Higher (keeps serving)</td></tr>
+<tr><td>Throughput</td><td>Lower (locks, coordination)</td><td>Higher (no global locks)</td></tr>
+<tr><td>Scale</td><td>Vertical or sharded</td><td>Horizontal, easy</td></tr>
+<tr><td>Reasoning</td><td>Easy (linear timeline)</td><td>Hard (concurrent versions)</td></tr>
+<tr><td>Typical engine</td><td>Postgres, MySQL, Oracle</td><td>Cassandra, Dynamo, Couch</td></tr>
+</table>
+
+<h2 id="how-to-actually-choose">How to actually choose</h2>
+<p>Forget ideology. Look at the operation, not the system. A single application uses both, deliberately.</p>
+<p><strong>Pick ACID when:</strong> money is involved, inventory is involved, regulatory compliance is involved, the business cost of a wrong answer is high. Bank transactions, e-commerce orders, medical records, plane bookings.</p>
+<p><strong>Pick BASE when:</strong> staleness is tolerable, scale is large, availability matters more than precision. Social feeds, like counts, view counts, product reviews, real-time analytics dashboards.</p>
+
+<h2 id="hybrid-in-the-wild">Hybrid in the wild</h2>
+<p>Amazon famously runs an ACID database for the order/payment write path and a BASE eventually-consistent system for product reviews and "customers who bought this also bought" recommendations. Same company, both styles, on purpose.</p>
+<p>Many modern databases let you mix per query. Cassandra lets you use a CONSISTENCY level of QUORUM (almost ACID-like for that operation) or ONE (full BASE). Spanner offers ACID at planetary scale by using atomic clocks and Paxos, but pays in latency.</p>
+
+<div class="callout tip">
+<strong>The senior decision</strong>
+The question is rarely "should our database be ACID or BASE". It's "for this specific operation, what is the cost if a user reads stale data, and what is the cost if the operation is rejected during a problem?" Walk those two costs and the right level of consistency falls out.
+</div>
+
+<h2 id="misconception-nosql-means-base">Misconception: NoSQL means BASE</h2>
+<p>Not anymore. Many modern NoSQL databases (MongoDB, DynamoDB) offer ACID-like guarantees within a document or with explicit transaction support. The line between SQL and NoSQL has blurred. Pay attention to the consistency model the database actually offers, not the marketing label.</p>
+
+<h2 id="the-simplest-way-to-remember-it">The simplest way to remember it</h2>
+<p>ACID is what your bank wants. BASE is what your Twitter feed needs. Most real systems pick ACID for the small set of money-and-inventory operations and BASE for the rest. The skill is knowing which is which without thinking about it.</p>
+
+    <div class="prev-next">
+      <a href="cap-theorem.html"><div class="label">← Previous</div><div class="title">CAP Theorem</div></a>
+      <a class="right" href="client-server-model.html"><div class="label">Next →</div><div class="title">Client-Server Model</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#two-philosophies-of-data-correctness">Two philosophies of data correctness</a></li><li class="toc-h2"><a href="#acid-in-plain-english">ACID, in plain English</a></li><li class="toc-h3"><a href="#a-atomicity">A — Atomicity</a></li><li class="toc-h3"><a href="#c-consistency-database-flavor-not-cap-flavor">C — Consistency (database flavor, not CAP flavor)</a></li><li class="toc-h3"><a href="#i-isolation">I — Isolation</a></li><li class="toc-h3"><a href="#d-durability">D — Durability</a></li><li class="toc-h2"><a href="#base-in-plain-english">BASE, in plain English</a></li><li class="toc-h3"><a href="#ba-basically-available">BA — Basically Available</a></li><li class="toc-h3"><a href="#s-soft-state">S — Soft state</a></li><li class="toc-h3"><a href="#e-eventually-consistent">E — Eventually consistent</a></li><li class="toc-h2"><a href="#the-honest-trade-off-table">The honest trade-off table</a></li><li class="toc-h2"><a href="#how-to-actually-choose">How to actually choose</a></li><li class="toc-h2"><a href="#hybrid-in-the-wild">Hybrid in the wild</a></li><li class="toc-h2"><a href="#misconception-nosql-means-base">Misconception: NoSQL means BASE</a></li><li class="toc-h2"><a href="#the-simplest-way-to-remember-it">The simplest way to remember it</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

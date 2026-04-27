@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design a Twitter-like News Feed | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Design a Twitter-style news feed. The fanout-on-write vs fanout-on-read trade-off is the heart of every social media system. Get this right and you understand how feeds at scale actually work.">
+<meta property="og:title" content="Design a Twitter-like News Feed | System Design by DevNinja">
+<meta property="og:description" content="Design a Twitter-style news feed. The fanout-on-write vs fanout-on-read trade-off is the heart of every social media system. Get this right and you understand how feeds at scale actually work.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="active" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-case-studies">Case Studies and Interview Designs</a><span class="sep">/</span><span>Design a Twitter-like News Feed</span></div>
+    <h1>Design a Twitter-like News Feed</h1>
+    <div class="article-meta">Chapter 11 · Case Studies and Interview Designs</div>
+    <p class="lede">Design a Twitter-style news feed. The fanout-on-write vs fanout-on-read trade-off is the heart of every social media system. Get this right and you understand how feeds at scale actually work.</p>
+    
+<h2 id="the-problem">The problem</h2>
+<p>Users post tweets. Users follow other users. When a user opens the app, show them a reverse-chronological feed of tweets from people they follow. Stretch: ranked feed, retweets, media, real-time updates.</p>
+
+<h2 id="numbers-to-reason-about">Numbers to reason about</h2>
+<p>Assume 300 million daily active users, average 200 follows each, 100 million tweets per day, average user reads their feed 5 times a day. That is 1.5 billion feed reads daily, around 17 thousand per second. The write volume is much smaller (1000 tweets per second), but the read amplification is massive — every tweet might be shown to millions of followers.</p>
+
+<h2 id="the-two-strategies">The two strategies</h2>
+
+<h3 id="fanout-on-read-pull-model">Fanout on read (pull model)</h3>
+<p>When a user opens their feed, query "give me the latest tweets from the 200 people they follow", merge, sort, return. Simple and storage-efficient. Each tweet stored once. The downside is feed read is expensive — you are doing 200 queries on hot data and merging on the fly. At 17K reads per second, this kills your database.</p>
+
+<h3 id="fanout-on-write-push-model">Fanout on write (push model)</h3>
+<p>When a user posts, copy the tweet ID to the feed inboxes of every follower. Reading the feed is now just "give me the last 100 entries from my inbox", which is one fast query. Writes get expensive, especially for users with millions of followers. Storage explodes — a tweet from someone with 10 million followers takes 10 million inbox writes.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="380" fill="transparent"/>
+  <text x="400" y="28" text-anchor="middle" fill="#e6e8ee" font-size="18" font-weight="700">Fanout on Read vs Fanout on Write</text>
+
+  <!-- Left side: read fanout -->
+  <text x="200" y="70" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="700">Fanout on Read</text>
+  <circle cx="200" cy="120" r="22" fill="rgba(124,92,255,0.15)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="200" y="125" text-anchor="middle" fill="#e6e8ee" font-size="11">User</text>
+
+  <text x="200" y="160" text-anchor="middle" fill="#9aa3b2" font-size="11">opens feed →</text>
+
+  <g>
+    <rect x="80" y="180" width="60" height="30" rx="4" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="110" y="200" text-anchor="middle" fill="#e6e8ee" font-size="11">user 1</text>
+    <rect x="150" y="180" width="60" height="30" rx="4" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="180" y="200" text-anchor="middle" fill="#e6e8ee" font-size="11">user 2</text>
+    <rect x="220" y="180" width="60" height="30" rx="4" fill="rgba(34,211,238,0.1)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="250" y="200" text-anchor="middle" fill="#e6e8ee" font-size="11">user 3</text>
+    <text x="320" y="200" fill="#9aa3b2" font-size="11">... 200 queries</text>
+  </g>
+
+  <text x="200" y="245" text-anchor="middle" fill="#9aa3b2" font-size="11">merge + sort</text>
+  <rect x="140" y="260" width="120" height="30" rx="4" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="200" y="280" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="600">feed</text>
+
+  <text x="200" y="320" text-anchor="middle" fill="#fbbf24" font-size="11">✓ cheap writes</text>
+  <text x="200" y="340" text-anchor="middle" fill="#ef4444" font-size="11">✗ expensive reads</text>
+
+  <!-- Vertical divider -->
+  <line x1="400" y1="60" x2="400" y2="350" stroke="#3a3f4b" stroke-dasharray="3,3"/>
+
+  <!-- Right side: write fanout -->
+  <text x="600" y="70" text-anchor="middle" fill="#22c55e" font-size="14" font-weight="700">Fanout on Write</text>
+
+  <circle cx="600" cy="120" r="22" fill="rgba(124,92,255,0.15)" stroke="#7c5cff" stroke-width="2"/>
+  <text x="600" y="125" text-anchor="middle" fill="#e6e8ee" font-size="11">posts</text>
+
+  <text x="600" y="165" text-anchor="middle" fill="#9aa3b2" font-size="11">→ copy to all follower inboxes</text>
+
+  <g>
+    <rect x="460" y="190" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="530" y="190" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="600" y="190" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="670" y="190" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="460" y="218" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="530" y="218" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="600" y="218" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+    <rect x="670" y="218" width="60" height="22" rx="4" fill="rgba(124,92,255,0.1)"/>
+  </g>
+
+  <text x="600" y="270" text-anchor="middle" fill="#9aa3b2" font-size="11">read = SELECT inbox</text>
+  <rect x="540" y="285" width="120" height="30" rx="4" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="600" y="305" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="600">feed (instant)</text>
+
+  <text x="600" y="335" text-anchor="middle" fill="#22c55e" font-size="11">✓ instant reads</text>
+  <text x="600" y="350" text-anchor="middle" fill="#ef4444" font-size="11">✗ celebrity problem</text>
+</svg>
+</div>
+
+<h2 id="the-hybrid-approach-what-twitter-actually-did">The hybrid approach (what Twitter actually did)</h2>
+<p>Use fanout on write for normal users (most people have under 1000 followers, fanout is cheap). For celebrities (millions of followers), use fanout on read instead. When a normal user reads their feed, they get most of it from their inbox plus a separate query against the small set of celebrities they follow, then merge.</p>
+
+<p>The threshold is tunable. Twitter's old number was around 10K followers. Below that, fanout. Above, pull. This avoids the worst case of either model.</p>
+
+<h2 id="architecture">Architecture</h2>
+<p>Tweet service stores tweets in a sharded data store, sharded by user_id. User graph service stores follow relationships. Fanout service is a queue consumer that, on every tweet by a non-celebrity, pushes the tweet ID to each follower's inbox. Inbox is a per-user list capped at 800 entries (the typical max feed depth a user scrolls), stored in Redis or a similar fast KV store. Feed service reads inbox + celebrity tweets and assembles the response.</p>
+
+<h2 id="other-interesting-bits">Other interesting bits</h2>
+<ul>
+<li><strong>Feed size cap:</strong> Cap inboxes at a few hundred. Older tweets fall off; if a user wants ancient history, do a fallback query.</li>
+<li><strong>Real-time updates:</strong> Use websockets or long-polling. New tweet from someone you follow pushes a notification or auto-prepends to the feed.</li>
+<li><strong>Ranking:</strong> Reverse-chronological is easy. Engagement-ranked feeds (Twitter's "Home" tab) require a ML scoring service that re-ranks each pull. That is a whole other system.</li>
+<li><strong>Media:</strong> Images and videos go to object storage (S3) with a CDN in front. Tweets only store the URL.</li>
+</ul>
+
+    <div class="prev-next">
+      <a href="design-url-shortener.html"><div class="label">← Previous</div><div class="title">Design a URL Shortener</div></a>
+      <a class="right" href="design-rate-limiter.html"><div class="label">Next →</div><div class="title">Design a Distributed Rate Limiter</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-problem">The problem</a></li><li class="toc-h2"><a href="#numbers-to-reason-about">Numbers to reason about</a></li><li class="toc-h2"><a href="#the-two-strategies">The two strategies</a></li><li class="toc-h3"><a href="#fanout-on-read-pull-model">Fanout on read (pull model)</a></li><li class="toc-h3"><a href="#fanout-on-write-push-model">Fanout on write (push model)</a></li><li class="toc-h2"><a href="#the-hybrid-approach-what-twitter-actually-did">The hybrid approach (what Twitter actually did)</a></li><li class="toc-h2"><a href="#architecture">Architecture</a></li><li class="toc-h2"><a href="#other-interesting-bits">Other interesting bits</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

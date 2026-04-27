@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Load Balancing | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A load balancer is the traffic cop of your system. It spreads requests across servers, hides failed servers, and is the place you implement most cross-cutting concerns. Critical, often invisible.">
+<meta property="og:title" content="Load Balancing | System Design by DevNinja">
+<meta property="og:description" content="A load balancer is the traffic cop of your system. It spreads requests across servers, hides failed servers, and is the place you implement most cross-cutting concerns. Critical, often invisible.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="active" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-scaling">Scaling Systems</a><span class="sep">/</span><span>Load Balancing</span></div>
+    <h1>Load Balancing</h1>
+    <div class="article-meta">Chapter 04 · Scaling Systems</div>
+    <p class="lede">A load balancer is the traffic cop of your system. It spreads requests across servers, hides failed servers, and is the place you implement most cross-cutting concerns. Critical, often invisible.</p>
+    
+<h2 id="what-a-load-balancer-does">What a load balancer does</h2>
+<p>A load balancer sits in front of your application servers. Every client request hits the LB first; the LB picks a healthy server and forwards the request. To the client, it looks like there is one big server. Behind the scenes, work is distributed.</p>
+<p>Three jobs:</p>
+<ol>
+<li><strong>Distribute load.</strong> Spread requests so no server is overwhelmed.</li>
+<li><strong>Health check.</strong> If a server fails, stop sending it traffic.</li>
+<li><strong>Cross-cutting concerns.</strong> SSL termination, rate limiting, request logging.</li>
+</ol>
+
+<h2 id="l4-vs-l7-load-balancers">L4 vs L7 load balancers</h2>
+<p>The difference is where in the network stack the LB looks at traffic.</p>
+<p><strong>L4 (transport layer).</strong> Operates on TCP/UDP. Looks at IP addresses and ports. Fast, simple, but doesn't understand HTTP. Examples: AWS NLB, HAProxy in TCP mode.</p>
+<p><strong>L7 (application layer).</strong> Operates on HTTP. Sees URLs, headers, cookies. Can route based on path or hostname, do SSL termination, content-based routing. Heavier than L4 but vastly more flexible. Examples: NGINX, Envoy, AWS ALB, HAProxy in HTTP mode.</p>
+<p>Modern systems usually use L7 for everything except very high-throughput TCP traffic.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="80" cy="140" r="22" fill="none" stroke="#7c5cff" stroke-width="2"/>
+  <text x="80" y="180" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">clients</text>
+
+  <rect x="200" y="115" width="140" height="50" rx="8" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="270" y="135" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="13" font-weight="700">Load Balancer</text>
+  <text x="270" y="153" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">health checks · routing</text>
+
+  <rect x="430" y="60" width="140" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="500" y="85" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">server 1 ✓</text>
+
+  <rect x="430" y="115" width="140" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="500" y="140" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">server 2 ✓</text>
+
+  <rect x="430" y="170" width="140" height="40" rx="6" fill="#11141b" stroke="#f87171"/>
+  <text x="500" y="195" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="12">server 3 ✗</text>
+
+  <rect x="430" y="225" width="140" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="500" y="250" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">server 4 ✓</text>
+
+  <line x1="102" y1="140" x2="200" y2="140" stroke="#6b7280" stroke-width="1.5"/>
+  <line x1="340" y1="135" x2="430" y2="80" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#lbA)"/>
+  <line x1="340" y1="140" x2="430" y2="135" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#lbA)"/>
+  <line x1="340" y1="155" x2="430" y2="190" stroke="#f87171" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="340" y1="160" x2="430" y2="245" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#lbA)"/>
+
+  <defs><marker id="lbA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+</svg>
+<div class="caption">A load balancer routes around failed servers and spreads traffic across the healthy ones.</div>
+</div>
+
+<h2 id="routing-algorithms">Routing algorithms</h2>
+<table>
+<tr><th>Algorithm</th><th>How it picks</th><th>When to use</th></tr>
+<tr><td>Round robin</td><td>Cycle through servers in order</td><td>Simple, default, fine when servers are equal</td></tr>
+<tr><td>Least connections</td><td>Server with fewest active connections</td><td>When request times vary widely</td></tr>
+<tr><td>Weighted</td><td>Round robin with weights for bigger servers</td><td>Heterogeneous fleet</td></tr>
+<tr><td>IP hash</td><td>Hash of client IP picks server</td><td>Sticky sessions without cookies</td></tr>
+<tr><td>Least response time</td><td>Fastest-responding server</td><td>Mixed performance servers</td></tr>
+<tr><td>Consistent hash</td><td>Hash of request key</td><td>Cache affinity, stateful systems</td></tr>
+</table>
+
+<div class="simulation">
+  <div class="sim-title">Try it: watch routing algorithms in action</div>
+  <div class="sim-desc">Switch between round robin, least connections, and random. Send a burst of requests with varying durations and see how loads end up.</div>
+  <div class="sim-canvas" id="lb-canvas">
+    <svg viewBox="0 0 700 240" id="lb-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:auto"></svg>
+  </div>
+  <div class="sim-controls">
+    <button class="sim-btn primary" id="lb-rr" onclick="lbSetAlgo('rr')">Round Robin</button>
+    <button class="sim-btn" id="lb-lc" onclick="lbSetAlgo('lc')">Least Connections</button>
+    <button class="sim-btn" id="lb-rand" onclick="lbSetAlgo('rand')">Random</button>
+    <button class="sim-btn" onclick="lbBurst(20)">Send 20 requests</button>
+    <button class="sim-btn" onclick="lbBurst(50)">Send 50 requests</button>
+    <button class="sim-btn" onclick="lbReset()">Reset</button>
+  </div>
+</div>
+<script>
+(function(){
+  const state = { algo: 'rr', rrIdx: 0, servers: [], reqId: 0 };
+  function init(){ state.servers = [
+    {id:1, active:0, total:0, cap:5},
+    {id:2, active:0, total:0, cap:5},
+    {id:3, active:0, total:0, cap:5},
+    {id:4, active:0, total:0, cap:5},
+  ]; }
+  function pick(){
+    if(state.algo==='rr'){ const s = state.servers[state.rrIdx % state.servers.length]; state.rrIdx++; return s; }
+    if(state.algo==='lc'){ return state.servers.slice().sort((a,b)=>a.active-b.active)[0]; }
+    return state.servers[Math.floor(Math.random()*state.servers.length)];
+  }
+  function render(){
+    const svg = document.getElementById('lb-svg');
+    let html = '<rect x="20" y="100" width="120" height="40" rx="8" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>';
+    html += '<text x="80" y="125" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">Load Balancer</text>';
+    state.servers.forEach((s,i)=>{
+      const y = 30 + i*50;
+      const loadPct = Math.min(s.active / s.cap, 1);
+      const color = loadPct > 0.8 ? '#f87171' : loadPct > 0.5 ? '#fbbf24' : '#34d399';
+      html += '<rect x="200" y="'+y+'" width="200" height="36" rx="6" fill="#11141b" stroke="'+color+'" stroke-width="2"/>';
+      html += '<text x="220" y="'+(y+22)+'" fill="#e7ecf3" font-size="12" font-weight="600">Server '+s.id+'</text>';
+      html += '<rect x="280" y="'+(y+10)+'" width="100" height="16" rx="3" fill="#1f2430"/>';
+      html += '<rect x="280" y="'+(y+10)+'" width="'+(loadPct*100)+'" height="16" rx="3" fill="'+color+'"/>';
+      html += '<text x="330" y="'+(y+22)+'" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">'+s.active+'/'+s.cap+'</text>';
+      html += '<text x="430" y="'+(y+22)+'" fill="#9aa3b2" font-size="11" font-family="JetBrains Mono">total: '+s.total+'</text>';
+      html += '<line x1="140" y1="120" x2="200" y2="'+(y+18)+'" stroke="#3a3f4b" stroke-width="1"/>';
+    });
+    svg.innerHTML = html;
+    document.getElementById('lb-rr').classList.toggle('primary', state.algo==='rr');
+    document.getElementById('lb-lc').classList.toggle('primary', state.algo==='lc');
+    document.getElementById('lb-rand').classList.toggle('primary', state.algo==='rand');
+  }
+  function sendOne(){
+    const s = pick();
+    s.active++; s.total++;
+    render();
+    const dur = 600 + Math.random()*2400;
+    setTimeout(()=>{ s.active = Math.max(0, s.active-1); render(); }, dur);
+  }
+  window.lbSetAlgo = (a)=>{ state.algo = a; state.rrIdx = 0; render(); };
+  window.lbBurst = (n)=>{ for(let i=0;i<n;i++) setTimeout(sendOne, i*60); };
+  window.lbReset = ()=>{ init(); state.rrIdx=0; render(); };
+  init(); render();
+})();
+</script>
+
+<h2 id="health-checks">Health checks</h2>
+<p>Health checks are how the LB knows which servers are alive. Two flavors:</p>
+<ul>
+<li><strong>Active.</strong> LB pings each server every few seconds (often <code>GET /health</code>). If it fails N times in a row, server is marked unhealthy.</li>
+<li><strong>Passive.</strong> LB watches actual traffic. Too many failures or timeouts → server pulled.</li>
+</ul>
+<p>Make your health endpoint deep enough to detect real problems (DB connection works, dependencies reachable) but shallow enough to be fast. A common mistake is making the health check itself fail under load, taking down healthy servers.</p>
+
+<h2 id="ssl-termination">SSL termination</h2>
+<p>The LB decrypts HTTPS, talks plain HTTP to backend servers, then re-encrypts the response. Why? Each server doesn't need to do TLS, which is CPU-heavy. The LB has hardware acceleration. Centralized cert management.</p>
+<p>Trade-off: traffic between LB and backend is plain text. Fine inside a private network; not fine across the internet.</p>
+
+<h2 id="sticky-sessions">Sticky sessions</h2>
+<p>Sometimes you need the same user to keep hitting the same backend server (in-memory session, websocket connection). Sticky sessions (session affinity) bind a user to one server, usually via a cookie.</p>
+<p>Sticky sessions are a smell. They prevent free horizontal scaling and make rollouts harder. Prefer stateless services with shared session storage. Use stickiness only when you must (websockets, some legacy apps).</p>
+
+<div class="callout warn">
+<strong>The single point of failure</strong>
+A single load balancer is itself a SPOF. Run them in pairs (active-passive or active-active) with health monitoring between them. Cloud LBs (AWS ELB, GCP LB) do this for you under the hood.
+</div>
+
+<h2 id="where-the-lb-fits">Where the LB fits</h2>
+<p>Most production systems have multiple layers:</p>
+<ol>
+<li><strong>DNS / global LB:</strong> routes users to the nearest region.</li>
+<li><strong>Edge LB:</strong> per-region public-facing LB. SSL termination, DDoS protection, public IP.</li>
+<li><strong>Internal LB:</strong> in front of each service tier. L7 routing.</li>
+</ol>
+<p>Each layer has its own scaling and failure characteristics. Skip a layer at your peril.</p>
+
+    <div class="prev-next">
+      <a href="horizontal-vertical-scaling.html"><div class="label">← Previous</div><div class="title">Horizontal vs Vertical Scaling</div></a>
+      <a class="right" href="reverse-proxy.html"><div class="label">Next →</div><div class="title">Reverse Proxy and Forward Proxy</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#what-a-load-balancer-does">What a load balancer does</a></li><li class="toc-h2"><a href="#l4-vs-l7-load-balancers">L4 vs L7 load balancers</a></li><li class="toc-h2"><a href="#routing-algorithms">Routing algorithms</a></li><li class="toc-h2"><a href="#health-checks">Health checks</a></li><li class="toc-h2"><a href="#ssl-termination">SSL termination</a></li><li class="toc-h2"><a href="#sticky-sessions">Sticky sessions</a></li><li class="toc-h2"><a href="#where-the-lb-fits">Where the LB fits</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

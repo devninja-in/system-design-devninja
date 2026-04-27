@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Content Delivery Networks (CDN) | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A CDN (Content Delivery Network) caches your content at edge servers around the world. Users get content from the nearest edge instead of your origin. Cheaper, faster, more resilient.">
+<meta property="og:title" content="Content Delivery Networks (CDN) | System Design by DevNinja">
+<meta property="og:description" content="A CDN (Content Delivery Network) caches your content at edge servers around the world. Users get content from the nearest edge instead of your origin. Cheaper, faster, more resilient.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="active" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-scaling">Scaling Systems</a><span class="sep">/</span><span>Content Delivery Networks (CDN)</span></div>
+    <h1>Content Delivery Networks (CDN)</h1>
+    <div class="article-meta">Chapter 04 · Scaling Systems</div>
+    <p class="lede">A CDN (Content Delivery Network) caches your content at edge servers around the world. Users get content from the nearest edge instead of your origin. Cheaper, faster, more resilient.</p>
+    
+<h2 id="the-latency-of-light-problem">The latency-of-light problem</h2>
+<p>Light goes about 300,000 km/sec. Round-trip from New York to Sydney: roughly 200ms minimum, before any server even processes the request. If your origin server is in Virginia and your user is in Mumbai, every request pays this tax. Always.</p>
+<p>A CDN moves your content closer to the user. Edge servers spread across hundreds of cities cache static assets. The user fetches from the nearest edge instead of the origin. Latency drops from 200ms to 20ms.</p>
+
+<h2 id="what-gets-cached">What gets cached</h2>
+<p>Anything that doesn't change per user, ideally with a long lifetime:</p>
+<ul>
+<li>Images, videos, JS bundles, CSS, fonts.</li>
+<li>HTML for pages that are the same for all visitors (marketing sites, blog posts).</li>
+<li>API responses for slowly-changing data (product catalog, public profiles).</li>
+</ul>
+<p>What does <em>not</em> get cached: per-user data (your inbox), real-time data (current stock prices), data with strong consistency requirements (account balance).</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">CDN ARCHITECTURE</text>
+
+  <ellipse cx="100" cy="130" rx="36" ry="20" fill="none" stroke="#7c5cff"/>
+  <text x="100" y="135" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="11" font-weight="700">EU users</text>
+
+  <ellipse cx="100" cy="200" rx="36" ry="20" fill="none" stroke="#7c5cff"/>
+  <text x="100" y="205" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="11" font-weight="700">US users</text>
+
+  <ellipse cx="100" cy="80" rx="36" ry="20" fill="none" stroke="#7c5cff"/>
+  <text x="100" y="85" text-anchor="middle" fill="#7c5cff" font-family="Inter,sans-serif" font-size="11" font-weight="700">APAC users</text>
+
+  <rect x="220" y="60" width="100" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="270" y="85" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">edge SG</text>
+  <rect x="220" y="115" width="100" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="270" y="140" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">edge FRA</text>
+  <rect x="220" y="175" width="100" height="40" rx="6" fill="#11141b" stroke="#34d399"/>
+  <text x="270" y="200" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="12">edge NYC</text>
+
+  <line x1="136" y1="80" x2="220" y2="80" stroke="#6b7280"/>
+  <line x1="136" y1="130" x2="220" y2="135" stroke="#6b7280"/>
+  <line x1="136" y1="200" x2="220" y2="195" stroke="#6b7280"/>
+
+  <rect x="500" y="115" width="160" height="50" rx="8" fill="#11141b" stroke="#22d3ee" stroke-width="2"/>
+  <text x="580" y="135" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="13" font-weight="700">ORIGIN</text>
+  <text x="580" y="153" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">your server</text>
+
+  <line x1="320" y1="80" x2="500" y2="135" stroke="#6b7280" stroke-dasharray="3 3"/>
+  <line x1="320" y1="135" x2="500" y2="135" stroke="#6b7280" stroke-dasharray="3 3"/>
+  <line x1="320" y1="195" x2="500" y2="135" stroke="#6b7280" stroke-dasharray="3 3"/>
+
+  <text x="410" y="245" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">cache miss → fetch from origin (rare)</text>
+</svg>
+<div class="caption">CDN edge servers absorb most traffic. The origin only sees cache misses.</div>
+</div>
+
+<h2 id="how-a-cdn-actually-works">How a CDN actually works</h2>
+<ol>
+<li>User makes a request. DNS routes them to the nearest CDN edge.</li>
+<li>Edge checks its cache. If hit, return immediately.</li>
+<li>If miss, edge fetches from origin (or another regional cache), stores it, returns it.</li>
+<li>Subsequent users at that edge get the cached copy.</li>
+</ol>
+<p>The cache lifetime is controlled by HTTP <code>Cache-Control</code> headers. <code>max-age=3600</code> means the edge can serve this for an hour without checking with origin.</p>
+
+<h2 id="push-vs-pull-cdn">Push vs pull CDN</h2>
+<p><strong>Pull (most common):</strong> the CDN fetches from your origin on first request. Lazy. Auto-updates when origin changes (after expiration).</p>
+<p><strong>Push:</strong> you upload content to the CDN proactively. More control, used for video and large file distribution.</p>
+
+<h2 id="cache-invalidation">Cache invalidation</h2>
+<p>Phil Karlton's famous quote: there are only two hard things in computer science, cache invalidation and naming things. CDN edges may serve stale content for hours unless you invalidate. Three approaches:</p>
+<ul>
+<li><strong>TTL expiry.</strong> Set short TTLs and accept some staleness.</li>
+<li><strong>Manual purge.</strong> When something changes, call the CDN API to evict that URL.</li>
+<li><strong>Versioned URLs.</strong> Embed a hash in the URL (<code>app.4f8a2b.js</code>). New version, new URL, no invalidation needed. The standard for static assets.</li>
+</ul>
+
+<h2 id="beyond-static-content">Beyond static content</h2>
+<p>Modern CDNs (Cloudflare, Fastly, AWS CloudFront with Lambda@Edge) run code at the edge. You can do auth, A/B testing, request transformation, even render full pages, all milliseconds from the user. This blurs the line between CDN and application server.</p>
+
+<div class="callout tip">
+<strong>The first thing to add when traffic grows</strong>
+CDN should be the first piece of infrastructure you add as soon as you have global users. The latency win is huge, the cost is low (often cheaper than serving from origin), and the protection from traffic spikes is a bonus. Cloudflare's free tier is enough for most small sites.
+</div>
+
+<h2 id="what-to-remember">What to remember</h2>
+<p>A CDN reduces latency by serving from edges close to users, reduces cost by absorbing traffic before it hits your origin, and adds resilience because your origin can be down briefly while users still hit the cache. For any serious public-facing system, a CDN is not optional.</p>
+
+    <div class="prev-next">
+      <a href="reverse-proxy.html"><div class="label">← Previous</div><div class="title">Reverse Proxy and Forward Proxy</div></a>
+      <a class="right" href="caching-strategies.html"><div class="label">Next →</div><div class="title">Caching Strategies</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-latency-of-light-problem">The latency-of-light problem</a></li><li class="toc-h2"><a href="#what-gets-cached">What gets cached</a></li><li class="toc-h2"><a href="#how-a-cdn-actually-works">How a CDN actually works</a></li><li class="toc-h2"><a href="#push-vs-pull-cdn">Push vs pull CDN</a></li><li class="toc-h2"><a href="#cache-invalidation">Cache invalidation</a></li><li class="toc-h2"><a href="#beyond-static-content">Beyond static content</a></li><li class="toc-h2"><a href="#what-to-remember">What to remember</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

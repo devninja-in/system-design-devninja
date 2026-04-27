@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circuit Breaker Pattern | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When a downstream service is failing, hammering it harder makes things worse. A circuit breaker stops calls from going through, gives the failing service time to recover, and protects your own system from cascading failure.">
+<meta property="og:title" content="Circuit Breaker Pattern | System Design by DevNinja">
+<meta property="og:description" content="When a downstream service is failing, hammering it harder makes things worse. A circuit breaker stops calls from going through, gives the failing service time to recover, and protects your own system from cascading failure.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="active" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-microservices">Microservices and Architecture</a><span class="sep">/</span><span>Circuit Breaker Pattern</span></div>
+    <h1>Circuit Breaker Pattern</h1>
+    <div class="article-meta">Chapter 07 · Microservices and Architecture</div>
+    <p class="lede">When a downstream service is failing, hammering it harder makes things worse. A circuit breaker stops calls from going through, gives the failing service time to recover, and protects your own system from cascading failure.</p>
+    
+<h2 id="the-cascading-failure-problem">The cascading failure problem</h2>
+<p>Service A calls service B. B is slow. A's threads start piling up waiting on B. A runs out of threads. A starts failing too. C calls A; same thing happens to C. Within minutes, half the system is down because of one slow service.</p>
+<p>The circuit breaker cuts the chain. When A notices B is failing, A stops calling B for a while. A's threads stay free. A degrades gracefully (returns a default, errors quickly, falls back). B gets breathing room.</p>
+
+<h2 id="the-three-states">The three states</h2>
+<ol>
+<li><strong>Closed.</strong> Normal operation. Calls pass through. The breaker counts failures.</li>
+<li><strong>Open.</strong> Failure threshold exceeded. Calls fail immediately without trying. Breaker waits.</li>
+<li><strong>Half-open.</strong> After a timeout, the breaker lets a few calls through to test the waters. If they succeed, go back to closed. If they fail, back to open.</li>
+</ol>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">CIRCUIT BREAKER STATES</text>
+
+  <circle cx="150" cy="150" r="60" fill="#11141b" stroke="#34d399" stroke-width="2"/>
+  <text x="150" y="145" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="14" font-weight="700">CLOSED</text>
+  <text x="150" y="165" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">calls pass</text>
+
+  <circle cx="350" cy="150" r="60" fill="#11141b" stroke="#f87171" stroke-width="2"/>
+  <text x="350" y="145" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="14" font-weight="700">OPEN</text>
+  <text x="350" y="165" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">calls fail fast</text>
+
+  <circle cx="550" cy="150" r="60" fill="#11141b" stroke="#fbbf24" stroke-width="2"/>
+  <text x="550" y="145" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="14" font-weight="700">HALF-OPEN</text>
+  <text x="550" y="165" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">test calls</text>
+
+  <line x1="210" y1="135" x2="290" y2="135" stroke="#f87171" marker-end="url(#cbA)"/>
+  <text x="250" y="125" text-anchor="middle" fill="#f87171" font-family="Inter,sans-serif" font-size="11">N failures</text>
+
+  <line x1="410" y1="135" x2="490" y2="135" stroke="#fbbf24" marker-end="url(#cbB)"/>
+  <text x="450" y="125" text-anchor="middle" fill="#fbbf24" font-family="Inter,sans-serif" font-size="11">timeout</text>
+
+  <path d="M 540 215 Q 350 250 165 215" stroke="#34d399" fill="none" marker-end="url(#cbC)"/>
+  <text x="350" y="255" text-anchor="middle" fill="#34d399" font-family="Inter,sans-serif" font-size="11">test calls succeed</text>
+
+  <path d="M 560 210 Q 450 230 360 210" stroke="#f87171" fill="none" marker-end="url(#cbA)"/>
+
+  <defs>
+    <marker id="cbA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f87171"/></marker>
+    <marker id="cbB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#fbbf24"/></marker>
+    <marker id="cbC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#34d399"/></marker>
+  </defs>
+</svg>
+<div class="caption">The circuit breaker oscillates between closed (normal), open (failing fast), and half-open (testing).</div>
+</div>
+
+<div class="simulation">
+  <div class="sim-title">Try it: drive the breaker through its three states</div>
+  <div class="sim-desc">Toggle the downstream's health and send calls. Watch the breaker count failures, open, time out, and probe in half-open.</div>
+  <div class="sim-canvas" id="cb-canvas">
+    <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:auto" id="cb-svg"></svg>
+  </div>
+  <div class="sim-controls">
+    <button class="sim-btn primary" onclick="cbCall()">Call downstream</button>
+    <button class="sim-btn" onclick="cbBurst(10)">Send 10 calls</button>
+    <span class="sim-toggle"><label><input type="checkbox" id="cb-down" onchange="cbToggle(this.checked)"> Downstream broken</label></span>
+    <span class="sim-stat"><span class="lbl">State</span><span class="val" id="cb-state-val">CLOSED</span></span>
+    <span class="sim-stat warn"><span class="lbl">Failures</span><span class="val" id="cb-fails">0</span></span>
+    <button class="sim-btn" onclick="cbReset()">Reset</button>
+  </div>
+</div>
+<script>
+(function(){
+  const THRESHOLD = 3, OPEN_MS = 4000;
+  const state = { state: 'CLOSED', fails: 0, openedAt: 0, broken: false, halfOpenProbed: false };
+  function render(){
+    const svg = document.getElementById('cb-svg');
+    const stateColor = state.state === 'CLOSED' ? '#34d399' : state.state === 'OPEN' ? '#f87171' : '#fbbf24';
+    let html = '';
+    html += '<rect x="50" y="60" width="120" height="80" rx="10" fill="#11141b" stroke="#7c5cff" stroke-width="2"/>';
+    html += '<text x="110" y="95" text-anchor="middle" fill="#e7ecf3" font-size="13" font-weight="700">Service</text>';
+    html += '<text x="110" y="115" text-anchor="middle" fill="#9aa3b2" font-size="11">caller</text>';
+    html += '<rect x="240" y="60" width="160" height="80" rx="10" fill="#11141b" stroke="'+stateColor+'" stroke-width="3"/>';
+    html += '<text x="320" y="92" text-anchor="middle" fill="'+stateColor+'" font-size="14" font-weight="700">'+state.state+'</text>';
+    html += '<text x="320" y="112" text-anchor="middle" fill="#9aa3b2" font-size="11">circuit breaker</text>';
+    html += '<text x="320" y="130" text-anchor="middle" fill="#9aa3b2" font-size="10">fails: '+state.fails+'/'+THRESHOLD+'</text>';
+    const downColor = state.broken ? '#f87171' : '#34d399';
+    html += '<rect x="470" y="60" width="180" height="80" rx="10" fill="#11141b" stroke="'+downColor+'" stroke-width="2"/>';
+    html += '<text x="560" y="92" text-anchor="middle" fill="'+downColor+'" font-size="13" font-weight="700">Downstream '+(state.broken?'✗':'✓')+'</text>';
+    html += '<text x="560" y="112" text-anchor="middle" fill="#9aa3b2" font-size="11">'+(state.broken?'broken':'healthy')+'</text>';
+    const lineColor = state.state === 'OPEN' ? '#f87171' : stateColor;
+    html += '<line x1="170" y1="100" x2="240" y2="100" stroke="'+lineColor+'" stroke-width="2"' + (state.state === 'OPEN' ? ' stroke-dasharray="6 4"' : '') + '/>';
+    html += '<line x1="400" y1="100" x2="470" y2="100" stroke="'+lineColor+'" stroke-width="2"' + (state.state === 'OPEN' ? ' stroke-dasharray="6 4"' : '') + '/>';
+    html += '<text x="350" y="180" text-anchor="middle" fill="#9aa3b2" font-size="12">Last: <tspan id="cb-last-r" font-family="JetBrains Mono,monospace" fill="'+stateColor+'">' + (state.last || '-') + '</tspan></text>';
+    svg.innerHTML = html;
+    document.getElementById('cb-state-val').textContent = state.state;
+    document.getElementById('cb-fails').textContent = state.fails;
+  }
+  window.cbCall = ()=>{
+    const now = Date.now();
+    if(state.state === 'OPEN'){
+      if(now - state.openedAt >= OPEN_MS){
+        state.state = 'HALF_OPEN'; state.halfOpenProbed = false;
+      } else {
+        state.last = 'rejected (OPEN, fail-fast)';
+        render(); return;
+      }
+    }
+    if(state.state === 'HALF_OPEN' && state.halfOpenProbed){
+      state.last = 'rejected (probing)';
+      render(); return;
+    }
+    if(state.state === 'HALF_OPEN') state.halfOpenProbed = true;
+    setTimeout(()=>{
+      const ok = !state.broken;
+      if(ok){
+        state.last = 'success ✓';
+        if(state.state === 'HALF_OPEN'){ state.state = 'CLOSED'; state.fails = 0; }
+        else state.fails = Math.max(0, state.fails-1);
+      } else {
+        state.last = 'failure ✗';
+        if(state.state === 'HALF_OPEN'){
+          state.state = 'OPEN'; state.openedAt = Date.now(); state.halfOpenProbed = false;
+        } else {
+          state.fails++;
+          if(state.fails >= THRESHOLD){ state.state = 'OPEN'; state.openedAt = Date.now(); }
+        }
+      }
+      render();
+    }, 250);
+  };
+  window.cbBurst = (n)=>{ for(let i=0;i<n;i++) setTimeout(cbCall, i*350); };
+  window.cbToggle = (b)=>{ state.broken = b; render(); };
+  window.cbReset = ()=>{ state.state='CLOSED'; state.fails=0; state.openedAt=0; state.halfOpenProbed=false; state.last=''; render(); };
+  setInterval(()=>{
+    if(state.state === 'OPEN' && Date.now() - state.openedAt >= OPEN_MS){
+      state.state = 'HALF_OPEN'; state.halfOpenProbed = false;
+      state.last = 'timeout → HALF_OPEN';
+      render();
+    }
+  }, 500);
+  render();
+})();
+</script>
+
+<h2 id="tuning">Tuning</h2>
+<ul>
+<li><strong>Failure threshold:</strong> N failures in M seconds before opening. Too aggressive → flickers; too lax → cascade.</li>
+<li><strong>Open duration:</strong> how long to stay open before testing. Long enough for the downstream to recover; short enough to test recovery promptly.</li>
+<li><strong>Half-open allowance:</strong> how many test calls to send.</li>
+</ul>
+
+<h2 id="pair-with-fallbacks">Pair with fallbacks</h2>
+<p>When the breaker is open, what does your service return? Three options:</p>
+<ul>
+<li><strong>Fail fast.</strong> Return an error. Acceptable for non-critical paths.</li>
+<li><strong>Cached response.</strong> Show stale data. Better than nothing for read-heavy paths.</li>
+<li><strong>Default value.</strong> A reasonable placeholder (zero items in cart, default avatar).</li>
+</ul>
+
+<div class="callout tip">
+<strong>Hystrix and successors</strong>
+Netflix's Hystrix popularized the circuit breaker. It is now in maintenance mode. Modern alternatives: resilience4j (Java), Polly (.NET), Failsafe (Java). Service meshes like Istio do it at the proxy level.
+</div>
+
+<h2 id="bulkhead-pattern-worth-pairing">Bulkhead pattern (worth pairing)</h2>
+<p>Isolate resources so one slow dependency can't drain everything. Allocate separate thread pools or connection pools per downstream. If service B exhausts its pool, A's pool to service C is unaffected. Often deployed alongside circuit breakers.</p>
+
+<p>Circuit breakers prevent cascading failure. They're not magic; they're an explicit choice to fail fast when something is sick. Combined with retries, timeouts, and bulkheads, they keep your system robust under partial failure.</p>
+
+    <div class="prev-next">
+      <a href="service-discovery.html"><div class="label">← Previous</div><div class="title">Service Discovery</div></a>
+      <a class="right" href="saga-pattern.html"><div class="label">Next →</div><div class="title">Saga Pattern</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#the-cascading-failure-problem">The cascading failure problem</a></li><li class="toc-h2"><a href="#the-three-states">The three states</a></li><li class="toc-h2"><a href="#tuning">Tuning</a></li><li class="toc-h2"><a href="#pair-with-fallbacks">Pair with fallbacks</a></li><li class="toc-h2"><a href="#bulkhead-pattern-worth-pairing">Bulkhead pattern (worth pairing)</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Distributed Caching | System Design by DevNinja</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When one cache node is not enough, you spread the cache across many. Sharding by key, dealing with hot keys, and surviving node failures are the three main concerns.">
+<meta property="og:title" content="Distributed Caching | System Design by DevNinja">
+<meta property="og:description" content="When one cache node is not enough, you spread the cache across many. Sharding by key, dealing with hot keys, and surviving node failures are the three main concerns.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-base="../">
+<header class="site-header">
+  <nav class="nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">SD</span>
+      <span>System Design <span style="color:var(--text-faint);font-weight:500;">by DevNinja</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#chapters">Chapters</a>
+      <a href="../topics/what-is-system-design.html">Start Reading</a>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="sidebar"><div class="sidebar-section"><div class="sidebar-title">01 — Foundations</div><a class="" href="../topics/what-is-system-design.html">What is System Design?</a><a class="" href="../topics/functional-non-functional-requirements.html">Functional vs Non-Functional Requirements</a><a class="" href="../topics/back-of-envelope-estimation.html">Back-of-the-Envelope Estimation</a><a class="" href="../topics/cap-theorem.html">CAP Theorem</a><a class="" href="../topics/acid-vs-base.html">ACID vs BASE</a></div><div class="sidebar-section"><div class="sidebar-title">02 — Networking and Communication</div><a class="" href="../topics/client-server-model.html">Client-Server Model</a><a class="" href="../topics/http-https.html">HTTP and HTTPS</a><a class="" href="../topics/rest-api-design.html">REST API Design</a><a class="" href="../topics/grpc-graphql.html">gRPC and GraphQL</a><a class="" href="../topics/websockets-realtime.html">WebSockets and Real-Time Communication</a></div><div class="sidebar-section"><div class="sidebar-title">03 — Databases</div><a class="" href="../topics/sql-vs-nosql.html">SQL vs NoSQL</a><a class="" href="../topics/database-indexing.html">Database Indexing</a><a class="" href="../topics/database-sharding.html">Database Sharding</a><a class="" href="../topics/database-replication.html">Database Replication</a><a class="" href="../topics/consistent-hashing.html">Consistent Hashing</a><a class="" href="../topics/normalization-denormalization.html">Normalization and Denormalization</a></div><div class="sidebar-section"><div class="sidebar-title">04 — Scaling Systems</div><a class="" href="../topics/horizontal-vertical-scaling.html">Horizontal vs Vertical Scaling</a><a class="" href="../topics/load-balancing.html">Load Balancing</a><a class="" href="../topics/reverse-proxy.html">Reverse Proxy and Forward Proxy</a><a class="" href="../topics/cdn.html">Content Delivery Networks (CDN)</a></div><div class="sidebar-section"><div class="sidebar-title">05 — Caching</div><a class="" href="../topics/caching-strategies.html">Caching Strategies</a><a class="" href="../topics/cache-eviction-policies.html">Cache Eviction Policies</a><a class="active" href="../topics/distributed-caching.html">Distributed Caching</a></div><div class="sidebar-section"><div class="sidebar-title">06 — Async and Messaging</div><a class="" href="../topics/message-queues.html">Message Queues</a><a class="" href="../topics/pub-sub-kafka.html">Pub/Sub and Kafka</a><a class="" href="../topics/event-driven-architecture.html">Event-Driven Architecture</a></div><div class="sidebar-section"><div class="sidebar-title">07 — Microservices and Architecture</div><a class="" href="../topics/monolith-vs-microservices.html">Monolith vs Microservices</a><a class="" href="../topics/api-gateway.html">API Gateway</a><a class="" href="../topics/service-discovery.html">Service Discovery</a><a class="" href="../topics/circuit-breaker.html">Circuit Breaker Pattern</a><a class="" href="../topics/saga-pattern.html">Saga Pattern</a></div><div class="sidebar-section"><div class="sidebar-title">08 — Reliability and Performance</div><a class="" href="../topics/high-availability.html">High Availability</a><a class="" href="../topics/rate-limiting.html">Rate Limiting</a><a class="" href="../topics/idempotency.html">Idempotency</a><a class="" href="../topics/retries-backoff.html">Retries and Exponential Backoff</a></div><div class="sidebar-section"><div class="sidebar-title">09 — Security</div><a class="" href="../topics/auth-vs-authz.html">Authentication vs Authorization</a><a class="" href="../topics/oauth-jwt.html">OAuth 2.0 and JWT</a><a class="" href="../topics/api-security.html">API Security</a></div><div class="sidebar-section"><div class="sidebar-title">10 — Observability</div><a class="" href="../topics/logging-metrics-tracing.html">Logging, Metrics, and Tracing</a><a class="" href="../topics/monitoring-alerting.html">Monitoring and Alerting</a></div><div class="sidebar-section"><div class="sidebar-title">11 — Case Studies and Interview Designs</div><a class="" href="../topics/design-url-shortener.html">Design a URL Shortener</a><a class="" href="../topics/design-twitter-feed.html">Design a Twitter-like News Feed</a><a class="" href="../topics/design-rate-limiter.html">Design a Distributed Rate Limiter</a><a class="" href="../topics/design-whatsapp.html">Design WhatsApp / Messaging Service</a><a class="" href="../topics/design-youtube.html">Design YouTube / Video Streaming</a><a class="" href="../topics/design-uber.html">Design Uber / Ride Sharing</a><a class="" href="../topics/design-notification-system.html">Design a Notification System</a></div></aside>
+  <main class="article">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../index.html#ch-caching">Caching</a><span class="sep">/</span><span>Distributed Caching</span></div>
+    <h1>Distributed Caching</h1>
+    <div class="article-meta">Chapter 05 · Caching</div>
+    <p class="lede">When one cache node is not enough, you spread the cache across many. Sharding by key, dealing with hot keys, and surviving node failures are the three main concerns.</p>
+    
+<h2 id="why-distribute-the-cache">Why distribute the cache</h2>
+<p>One Redis instance can hold tens of GBs in memory and serve hundreds of thousands of ops per second. Plenty for many systems. But once you cross those limits, or once you need redundancy in case the cache box dies, you split the cache across multiple nodes.</p>
+
+<h2 id="the-two-distribution-strategies">The two distribution strategies</h2>
+<p><strong>Client-side sharding.</strong> The application chooses which node to talk to (often via consistent hashing). Simple, no extra hops, but every client must know the topology. Memcached works this way.</p>
+<p><strong>Server-side cluster.</strong> The cache nodes form a cluster. The client sends to any node; the cluster routes internally if needed. Redis Cluster, DynamoDB DAX. More moving parts, easier client.</p>
+
+<h2 id="hot-keys">Hot keys</h2>
+<p>The single biggest problem in distributed caches. One key gets 10x more traffic than all others combined (think: the front-page article). The node owning that key is overloaded, the rest are idle.</p>
+<p>Mitigations:</p>
+<ul>
+<li><strong>Key replication.</strong> Store hot keys on multiple nodes. Reads can hit any of them.</li>
+<li><strong>Local cache layer.</strong> Cache hot keys in the application process for a few seconds. Massive read volume becomes local.</li>
+<li><strong>Key splitting.</strong> Append a random suffix when reading (<code>article:42:rand0</code> through <code>article:42:rand9</code>) and write to all variants. Spreads the load.</li>
+</ul>
+
+<h2 id="what-happens-when-a-node-dies">What happens when a node dies</h2>
+<p>Two scenarios.</p>
+<p><strong>Cache is just a performance layer.</strong> Losing a node means a temporary spike in DB queries while keys re-warm on other nodes. Annoying, survivable.</p>
+<p><strong>Cache holds critical data with no DB backing.</strong> Now data is gone forever. Don't do this. Always treat the cache as derivable from a source of truth.</p>
+<p>Production caches usually run with replicas (Redis Sentinel or Cluster) so a node failure triggers failover, not data loss.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="14" font-weight="700">DISTRIBUTED CACHE WITH CONSISTENT HASHING</text>
+
+  <rect x="40" y="80" width="120" height="50" rx="8" fill="#11141b" stroke="#7c5cff"/>
+  <text x="100" y="110" text-anchor="middle" fill="#e7ecf3" font-family="Inter,sans-serif" font-size="13">App tier</text>
+
+  <rect x="240" y="60" width="100" height="40" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="290" y="85" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="12">Node A</text>
+
+  <rect x="240" y="115" width="100" height="40" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="290" y="140" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="12">Node B</text>
+
+  <rect x="240" y="170" width="100" height="40" rx="6" fill="#11141b" stroke="#22d3ee"/>
+  <text x="290" y="195" text-anchor="middle" fill="#22d3ee" font-family="Inter,sans-serif" font-size="12">Node C</text>
+
+  <rect x="430" y="60" width="100" height="40" rx="6" fill="#161a23" stroke="#7c5cff" stroke-dasharray="4 4"/>
+  <text x="480" y="85" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">replica A</text>
+
+  <rect x="430" y="115" width="100" height="40" rx="6" fill="#161a23" stroke="#7c5cff" stroke-dasharray="4 4"/>
+  <text x="480" y="140" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">replica B</text>
+
+  <rect x="430" y="170" width="100" height="40" rx="6" fill="#161a23" stroke="#7c5cff" stroke-dasharray="4 4"/>
+  <text x="480" y="195" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="12">replica C</text>
+
+  <line x1="160" y1="100" x2="240" y2="80" stroke="#22d3ee" marker-end="url(#dcA)"/>
+  <line x1="160" y1="105" x2="240" y2="135" stroke="#22d3ee" marker-end="url(#dcA)"/>
+  <line x1="160" y1="115" x2="240" y2="190" stroke="#22d3ee" marker-end="url(#dcA)"/>
+
+  <line x1="340" y1="80" x2="430" y2="80" stroke="#7c5cff" stroke-dasharray="3 3"/>
+  <line x1="340" y1="135" x2="430" y2="135" stroke="#7c5cff" stroke-dasharray="3 3"/>
+  <line x1="340" y1="190" x2="430" y2="190" stroke="#7c5cff" stroke-dasharray="3 3"/>
+
+  <text x="400" y="240" text-anchor="middle" fill="#9aa3b2" font-family="Inter,sans-serif" font-size="11">key → consistent hash → node owner; replica takes over on failure</text>
+
+  <defs><marker id="dcA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#22d3ee"/></marker></defs>
+</svg>
+<div class="caption">Each key lives on its primary node and a replica. Consistent hashing decides ownership.</div>
+</div>
+
+<h2 id="redis-vs-memcached-the-eternal-question">Redis vs Memcached: the eternal question</h2>
+<table>
+<tr><th></th><th>Redis</th><th>Memcached</th></tr>
+<tr><td>Data structures</td><td>Strings, hashes, lists, sets, sorted sets, streams</td><td>Strings only</td></tr>
+<tr><td>Persistence</td><td>Optional (RDB, AOF)</td><td>None</td></tr>
+<tr><td>Replication</td><td>Built-in</td><td>Client-side or via add-ons</td></tr>
+<tr><td>Pub/Sub</td><td>Yes</td><td>No</td></tr>
+<tr><td>Performance</td><td>Single-threaded, ~100K ops/sec</td><td>Multi-threaded, can scale a single node</td></tr>
+<tr><td>Use case</td><td>General purpose, cache + queue + leaderboards</td><td>Plain key-value cache</td></tr>
+</table>
+<p>Today, Redis wins almost every "we need a cache" decision. Memcached is still around for very simple, very high-throughput scenarios.</p>
+
+<div class="callout tip">
+<strong>The first thing to monitor</strong>
+Hit rate. Cache hit rate is the single most important cache metric. If it drops, your DB load goes up and latency follows. Alert on hit rate below threshold (say 90% for production). Investigate before performance degrades visibly.
+</div>
+
+<h2 id="common-architectures">Common architectures</h2>
+<p><strong>Single Redis with replica.</strong> Plenty for most teams. Redis Sentinel handles failover.</p>
+<p><strong>Redis Cluster.</strong> 3-6+ shards, each with a replica. Scales out as needed.</p>
+<p><strong>Tiered cache.</strong> In-process cache (per-app instance) plus Redis. Hot keys served from process; warm keys from Redis. Best latency, cost in complexity.</p>
+
+<p>Distributed caching is one of those topics where the implementation looks fine until traffic shifts and you discover hot keys, replication lag, or a missed invalidation. Build for failure modes from day one. Monitor hit rate. Have a runbook for "cache is down".</p>
+
+    <div class="prev-next">
+      <a href="cache-eviction-policies.html"><div class="label">← Previous</div><div class="title">Cache Eviction Policies</div></a>
+      <a class="right" href="message-queues.html"><div class="label">Next →</div><div class="title">Message Queues</div></a>
+    </div>
+  </main>
+  <aside class="toc-rail">
+  <div class="toc-title">On this page</div>
+  <ul><li class="toc-h2"><a href="#why-distribute-the-cache">Why distribute the cache</a></li><li class="toc-h2"><a href="#the-two-distribution-strategies">The two distribution strategies</a></li><li class="toc-h2"><a href="#hot-keys">Hot keys</a></li><li class="toc-h2"><a href="#what-happens-when-a-node-dies">What happens when a node dies</a></li><li class="toc-h2"><a href="#redis-vs-memcached-the-eternal-question">Redis vs Memcached: the eternal question</a></li><li class="toc-h2"><a href="#common-architectures">Common architectures</a></li></ul>
+</aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">System Design by DevNinja</div>
+  <div>A senior architect's guide to building systems that scale.</div>
+  <div style="margin-top:12px;font-size:13px;">
+    <a href="https://devninja.in" target="_blank">devninja.in</a> &nbsp;·&nbsp;
+    <a href="../index.html">All chapters</a>
+  </div>
+</footer>
+<script src="../assets/script.js"></script>
+</body>
+</html>
